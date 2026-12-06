@@ -1,28 +1,110 @@
 name: Governance audit
 on:
   workflow_dispatch:
+    inputs:
+      operation:
+        description: Governance capability
+        type: choice
+        options: [audit, status, reconcile, advisory]
+        default: audit
+      repository:
+        description: Optional repository name
+        type: string
   repository_dispatch:
     types: [governance-changed]
   push:
-    branches: [main]
-    paths:
-      - 'governance/**'
-      - '.github/workflows/**'
+    paths: ['governance/**', '.github/workflows/**']
   schedule:
     - cron: '31 5 * * *'
 permissions:
   contents: read
 concurrency:
   group: governance-audit
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   audit:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    env:
+      OPERATION: ${{ inputs.operation || 'audit' }}
+      TARGET_REPOSITORY: ${{ inputs.repository || '' }}
+      OWNER: ${{ github.repository_owner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Inspect public repositories
+      - name: Mint read-only installation token
+        id: reader
+        if: vars.GOVERNANCE_APP_CLIENT_ID != '' && (env.OPERATION == 'audit' || env.OPERATION == 'status')
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.GOVERNANCE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-contents: read
+          permission-actions: read
+      - name: Mint reconciliation token
+        id: writer
+        if: vars.GOVERNANCE_APP_CLIENT_ID != '' && github.event_name == 'workflow_dispatch' && env.OPERATION == 'reconcile'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.GOVERNANCE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-contents: write
+          permission-workflows: write
+      - name: Mint advisory token
+        id: adviser
+        if: vars.GOVERNANCE_APP_CLIENT_ID != '' && github.event_name == 'workflow_dispatch' && env.OPERATION == 'advisory'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.GOVERNANCE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GOVERNANCE_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-contents: read
+          permission-checks: write
+      - name: Execute governance capability
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: python governance/inventory.py --public-owner "${{ github.repository_owner }}"
+          APP_CONFIGURED: ${{ vars.GOVERNANCE_APP_CLIENT_ID != '' }}
+          GH_TOKEN: ${{ steps.reader.outputs.token || steps.writer.outputs.token || steps.adviser.outputs.token || github.token }}
+          GOVERNANCE_APP_SLUG: ${{ steps.adviser.outputs.app-slug }}
+        shell: bash
+        run: |
+          args=()
+          if [[ "$APP_CONFIGURED" == "true" ]]; then
+            args+=(--installation-owner "$OWNER")
+          elif [[ "$OPERATION" == "audit" ]]; then
+            args+=(--public-owner "$OWNER")
+          else
+            echo "Register the GitHub App before requesting $OPERATION." >&2
+            exit 1
+          fi
+          if [[ -n "$TARGET_REPOSITORY" ]]; then
+            args+=(--repository "$TARGET_REPOSITORY")
+          fi
+          case "$OPERATION" in
+            audit) ;;
+            status) args+=(--observe-ci) ;;
+            reconcile) args+=(--apply) ;;
+            advisory) args+=(--publish-checks) ;;
+            *) exit 1 ;;
+          esac
+          python governance/inventory.py "${args[@]}" > governance-report.json
+          python - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+          import os
+          records = json.loads(Path("governance-report.json").read_text())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print("## Governance", file=summary)
+              for state, count in sorted(Counter(r["state"] for r in records).items()):
+                  print(f"- {state}: {count}", file=summary)
+              print("\n| Repository | Decision | Practices | CI |", file=summary)
+              print("| --- | --- | ---: | --- |", file=summary)
+              for record in records:
+                  ci = Counter(run.get("conclusion") or run["status"] for run in record.get("ci", []))
+                  status = ", ".join(f"{key}: {value}" for key, value in sorted(ci.items()))
+                  print(f"| {record['repository']} | {record['decision']} | {len(record['practices'])} | {status} |", file=summary)
+          PY
+          cat governance-report.json

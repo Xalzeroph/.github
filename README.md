@@ -17,6 +17,10 @@ To opt in, adapt [the configuration example](templates/governance.json) into a p
 
 Reusable workflows are pinned to the last commit changing each workflow. The [public audit](.github/workflows/audit.yml) runs on policy changes, a daily schedule and explicit dispatch. It never reads private repositories or writes project settings. Authenticated local execution can include private projects; its cache and reports must not be published.
 
+## Native GitHub App
+
+The existing [governance workflow](.github/workflows/audit.yml) supports four operations: audit, status, reconcile and advisory. App authentication is optional for public audit and required for other cloud operations. See [App setup](standards/github-app.md). The cloud controller processes only public repositories, uses the installation's repository list, and never executes project-provided commands in a privileged job. No external service is required.
+
 ## Policy extension
 
 [Policy data](governance/policy.json) defines manifest signatures, tool evidence, implied tools, reusable workflow inputs, managed paths and structural signals. [Practice data](governance/practices.json) maps those signals to advice. Adding a recognized tool or changing a signal's paths, topics or workflow tokens does not require modifying the engine.
