@@ -19,7 +19,7 @@ The [Engineering fleet](../.github/workflows/audit.yml) workflow runs one shared
 | --- | --- |
 | audit | Coordinator inventory only |
 | inspect | Parallel read-only observations by all selected workers |
-| advisory | Worker observations plus neutral checks where the project declares `"advisory_checks": true` |
+| advisory | Worker observations plus neutral checks where the central authorization registry declares `"advisory_checks": true` |
 | reconcile | Workflow worker atomically reconciles explicitly opted-in shared workflows |
 
 Without an App, public read-only analysis uses the workflow token; no independent identity is claimed. Write operations require the worker's own installed App. Workers intersect the shared public snapshot with their installation repository list. Tokens are revoked by the official action after the job. The public workflow never scans private repositories and never executes downstream code. Local inventory continues to support authorized private repositories.
@@ -28,4 +28,6 @@ Security reports literal workflow references and event-expression review signals
 
 ## Explicit maintenance
 
-The `maintain` operation is manual only: select one repository and either `workflow` or `community`. The repository must explicitly declare `maintenance.retry_workflow_ids` (numeric native workflow IDs) or `maintenance.issue_labels` (existing label to literal title terms). Workflow only submits failed-job reruns for first-attempt failed runs at the observed default-branch HEAD; Community adds existing labels to matching open issues and never removes labels. No scheduled write operation is enabled. Actual App-token writes remain untested until registration. Code reports AST structure of Python files changed in the observed head commit; this is not full semantic review. Workflow observes failed job/step metadata, without downloading logs. Dependency reports explicit GitHub repository references in supported manifests; the aggregate links only observed owned repositories.
+The `maintain` operation is manual only: select one repository and either `workflow` or `community`. The central authorization entry for the repository must explicitly declare `maintenance.retry_workflow_ids` (numeric native workflow IDs) or `maintenance.issue_labels` (existing label to literal title terms). Workflow only submits failed-job reruns for first-attempt failed runs at the observed default-branch HEAD; Community adds existing labels to matching open issues and never removes labels. No scheduled write operation is enabled. Actual App-token writes remain untested until registration. Code reports AST structure of Python files changed in the observed head commit; this is not full semantic review. Workflow observes failed job/step metadata, without downloading logs. Dependency reports explicit GitHub repository references in supported manifests; the aggregate links only observed owned repositories.
+
+Central authorization is kept in [authorizations.json](../governance/authorizations.json); the default is empty. No local configuration is necessary for observation. Shared quality reconciliation remains an optional project-owned declaration. No App is registered by these operations.

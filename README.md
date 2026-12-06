@@ -62,3 +62,5 @@ Direct main commits remain suitable for solo maintenance and generated assets; u
 Community defaults are inherited by eligible repositories without local overrides. All other capabilities require explicit integration. Each project retains its architecture, dependencies, license and execution interface.
 
 The fleet keeps project-specific Actions and domain commands in their own repositories. Shared immutable evidence is cached separately from live observations. The `impact` subcommand traverses the observed cross-repository graph from a changed dependency without running downstream workflows.
+
+Projects need no governance adapter or configuration for read-only observation. Central authorization is declared in `governance/authorizations.json`; project Actions remain autonomous. The native Actions projection and object graph are available in the fleet report.

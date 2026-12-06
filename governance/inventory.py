@@ -327,7 +327,7 @@ def collect(owner, *, installation=False, public_only=False, target=None, worker
             "has_issues", "has_projects", "has_wiki", "has_discussions",
             "has_pages", "is_template", "archived", "disabled", "fork",
             "created_at", "pushed_at", "updated_at", "open_issues_count",
-            "language", "size", "stargazers_count", "forks_count", "subscribers_count",
+            "language", "size", "topics", "stargazers_count", "forks_count", "subscribers_count",
         )}
     return records
 

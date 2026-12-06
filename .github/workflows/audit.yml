@@ -54,12 +54,21 @@ jobs:
             .fleet-coordinator-evidence.json
           key: fleet-public-${{ runner.os }}-${{ hashFiles('governance/*.py', 'governance/*.json') }}-${{ github.run_id }}
           restore-keys: fleet-public-${{ runner.os }}-${{ hashFiles('governance/*.py', 'governance/*.json') }}-
+      - name: Load pinned YAML parser
+        if: inputs.operation == '' || inputs.operation == 'inspect' || inputs.operation == 'advisory'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: yaml/pyyaml
+          ref: 49790e73684bebad1df05ef8d828fa12f685bffb
+          path: .fleet-libs/pyyaml
+          persist-credentials: false
       - name: Plan shared inventory
         id: plan
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
           INSTALLED: ${{ steps.app.outputs.token != '' }}
           OWNER: ${{ github.repository_owner }}
+          PYTHONPATH: ${{ github.workspace }}/.fleet-libs/pyyaml/lib
           OPERATION: ${{ inputs.operation || 'inspect' }}
           TARGET: ${{ inputs.repository || '' }}
           ROLE: ${{ inputs.role || '' }}
@@ -99,6 +108,8 @@ jobs:
           private-key: ${{ secrets[format('{0}_PRIVATE_KEY', matrix.credential)] }}
           owner: ${{ github.repository_owner }}
           permission-metadata: ${{ matrix.permissions.metadata }}
+          permission-statuses: ${{ matrix.permissions.statuses }}
+          permission-pages: ${{ matrix.permissions.pages }}
           permission-deployments: ${{ matrix.permissions.deployments }}
           permission-contents: ${{ matrix.permissions.contents }}
           permission-actions: ${{ matrix.permissions.actions }}

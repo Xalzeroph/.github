@@ -47,7 +47,7 @@ No AI review equivalence, malware-free certification, or complete product covera
 
 ## Incremental Marketplace index
 
-The public [listing snapshot](../research/marketplace-catalog.json) contains 739 unique listings from 37 of the 71 observed pages, with one repeated listing across pages. It preserves IDs, names, slugs, verified-owner flags and heuristic role hints, not copied product descriptions. 241 listings have no role hint. The remaining pages returned HTTP errors; no further requests were attempted after the first run. The resumable [collector](../governance/marketplace.py) now stops on an HTTP error and defaults to a bounded batch. This is a partial, non-atomic index; a listing hint is not a verified feature.
+The public [listing snapshot](../research/marketplace-catalog.json) now includes all 71 observed pages: 1414 entries and 1378 unique App IDs. 469 listings have no role hint. Collection resumed the existing checkpoint after earlier HTTP errors and finished without missing pages. This remains a non-atomic snapshot, so ordering changes may produce omissions or repeated listings. Product-level details and source studies are not complete. The [collector](../governance/marketplace.py) stops on HTTP errors; a listing hint is not a verified feature.
 
 ```sh
 python governance/marketplace.py --checkpoint marketplace-checkpoint.json --output marketplace-catalog.json
@@ -80,3 +80,7 @@ Aggregated fleet reports now retain the full observed inventory state, assigned 
 - `maintain` is a targeted, opt-in operation; never scheduled. See [workflow runs](https://docs.github.com/en/rest/actions/workflow-runs) and [labels](https://docs.github.com/en/rest/issues/labels). Independent App authentication is still required for actual writes.
 
 Immutable observation caching now extends beyond repository trees to parsed lockfiles, workflow security signals, Python AST observations, manifests, documentation and tracked coverage reports. Live advisory and operational state remains uncached. Reverse dependency traversal includes explicit GitHub Actions and reusable workflow references, not only manifest references.
+
+The native Actions projection now reads structured YAML, including job-level reusable calls, events, permissions, declared matrix axes and needs topology, replacing the literal workflow scan. Security and Workflow share the projection. Static shell expression findings remain review signals, not a proof of exploitable injection. The fleet report includes a typed native object graph. The [native surface ledger](../research/native-surfaces.json) tracks implemented and remaining GitHub App capability families separately from Marketplace products.
+
+Additional native surfaces: default-branch rules, topic metadata, combined commit statuses, Pages state, contributor summaries and workflow registry IDs. Each optional surface reports unavailability separately. The object graph links native workflow IDs to definitions and check/status records to commits.

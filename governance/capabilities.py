@@ -10,7 +10,7 @@ import tomllib
 from xml.etree import ElementTree
 import subprocess
 from datetime import datetime, timezone
-from urllib.parse import quote_plus, unquote, urlencode, urlsplit
+from urllib.parse import quote, quote_plus, unquote, urlencode, urlsplit
 
 import inventory as g
 from evidence import immutable
@@ -87,46 +87,14 @@ def code(record):
             "api_spec_paths": api_specs, "diff_scope": "live pull request file metadata, not semantic code review"}
 
 
-ACTION = re.compile(r"""^\s*(?:-\s*)?uses:\s*['"]?([^\s'"#]+)""")
-ACTION_NAME = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?")
-UNTRUSTED = re.compile(r"\$\{\{[^}]*github\.event\.(?:issue\.(?:title|body)|pull_request\.(?:title|body|head\.ref)|comment\.body|review\.body|discussion\.(?:title|body)|head_commit\.message|commits\b)")
-
-
-@immutable(lambda record: {path: record['files'][path] for path in record['workflows']})
-def workflow_security(record):
-    references, findings = [], []
-    for path in record["workflows"]:
-        content = g.blob(record["repository"], record["files"][path])
-        def finding(line, rule):
-            findings.append({"file": path, "line": line, "rule": rule})
-        for line, text in enumerate(content.splitlines(), 1):
-            if found := ACTION.match(text):
-                value = found.group(1)
-                if not value.startswith("./"):
-                    source, sep, revision = value.rpartition("@")
-                    immutable = bool(sep and re.fullmatch(r"[0-9a-fA-F]{40}", revision) and ACTION_NAME.fullmatch(source))
-                    if value.startswith("docker://"):
-                        immutable = bool(re.search(r"@sha256:[0-9a-fA-F]{64}$", value))
-                    references.append({"file": path, "line": line, "source": source if ACTION_NAME.fullmatch(source) else "external", "immutable": immutable,
-                                       "revision": revision if ACTION_NAME.fullmatch(source) and immutable else None})
-                    if not immutable:
-                        finding(line, "mutable-or-unresolved-action-reference")
-            if re.match(r"^\s*permissions:\s*write-all\s*(?:#.*)?$", text):
-                finding(line, "write-all-permissions")
-            if re.match(r"^\s*pull_request_target\s*:", text) or re.match(r"^\s*on:\s*.*\bpull_request_target\b", text):
-                finding(line, "privileged-pull-request-trigger")
-            if UNTRUSTED.search(text):
-                finding(line, "untrusted-event-expression-review")
-    return {"references": references, "unpinned": sum(not item["immutable"] for item in references), "findings": findings}
-
-
 def security(record):
     locked = record["lock_evidence"]["packages"]
-    return {**workflow_security(record),
+    return {**{key: record['workflow_evidence'][key] for key in ('references', 'findings', 'unpinned')},
+            "unavailable_definitions": [model["file"] for model in record["workflow_evidence"]["models"] if model.get("state") == "unavailable"],
             "advisories": advisory_matches(locked),
             "queried_versions": {ecosystem: len(packages) for ecosystem, packages in locked.items()},
             "lock_sources": record["lock_evidence"]["locks"],
-            "scope": "literal workflow text signals and reviewed advisories for supported resolved versions; not a malware verdict"}
+            "scope": "YAML-structured workflow signals and reviewed advisories for supported resolved versions; not a malware verdict"}
 
 
 LOCK_ECOSYSTEMS = {"uv.lock": "pip", "poetry.lock": "pip", "Cargo.lock": "rust", "package-lock.json": "npm"}
@@ -278,7 +246,7 @@ def dependency(record):
 
 def retry_plan(record, runs):
     """Only propose reruns of explicitly selected native workflows at the observed HEAD."""
-    selected = set(record["config"].get("maintenance", {}).get("retry_workflow_ids", []))
+    selected = set(record["authorization"].get("maintenance", {}).get("retry_workflow_ids", []))
     return [{"run_id": run["id"], "workflow_id": run["workflow_id"], "attempt": run["attempt"], "head": run["head"]}
             for run in runs if run["workflow_id"] in selected and run["head"] == record["head"]
             and run["conclusion"] in ("failure", "timed_out") and run["attempt"] == 1]
@@ -303,7 +271,8 @@ def retry_failed(record):
 
 def workflow(record):
     repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
-    result = {"runs": g.ci_status(repo), "decision": record["decision"]}
+    result = {"runs": g.ci_status(repo), "decision": record["decision"],
+              "definitions": record["workflow_evidence"]}
     endpoint = f"repos/{record['repository']}/actions/"
     # Resource metadata can require additional authorization on some repositories.
     for name, suffix, keys in (
@@ -332,6 +301,9 @@ def workflow(record):
                                for j in jobs if j["conclusion"] in ("failure", "timed_out")]})
         except (subprocess.CalledProcessError, KeyError) as error:
             failed.append({"run_id": run["id"], "state": "unavailable", "error": type(error).__name__})
+    result["registry"] = optional_observation(
+        lambda: g.pages(endpoint + "workflows?per_page=100", "workflows"),
+        lambda rows: [{"id": row["id"], "path": row["path"], "state": row["state"]} for row in rows])
     result["failed_jobs"] = failed
     result["maintenance_plan"] = retry_plan(record, result["runs"]["latest"])
     return result
@@ -450,7 +422,7 @@ def docs(record):
 
 def label_plan(record, items):
     """Use explicit project rules and add labels only; never remove existing labels."""
-    rules = record["config"].get("maintenance", {}).get("issue_labels", {})
+    rules = record["authorization"].get("maintenance", {}).get("issue_labels", {})
     if not rules:
         return []
     patterns = {label: tuple(word.casefold() for word in words if word)
@@ -504,12 +476,24 @@ def community(record):
         titles[number] = terms
         for term in terms:
             inverted[term].add(number)
-    return {"sampled_open_issues": sum("pull_request" not in item for item in items),
+    contributors = optional_observation(
+        lambda: g.api(f"repos/{record['repository']}/contributors?per_page=100"),
+        lambda rows: {"sampled_contributors": len(rows or []),
+                      "sampled_contributions": sum(row["contributions"] for row in rows or []),
+                      "scope": "first page of public contributor records"})
+    return {"contributors": contributors, "sampled_open_issues": sum("pull_request" not in item for item in items),
             "label_plan": label_plan(record, items),
             "open_pull_requests": len(record["pull_evidence"]),
             "draft_pull_requests": sum(p["draft"] for p in record["pull_evidence"]),
             "labels": dict(Counter(label["name"] for item in items for label in item.get("labels", []))),
             "similar_issue_pairs": pairs, "window": "up to 100 open items; title similarity is advisory"}
+
+
+def optional_observation(read, project):
+    try:
+        return {"state": "observed", "data": project(read())}
+    except (subprocess.CalledProcessError, ValueError, KeyError, TypeError) as error:
+        return {"state": "unavailable", "error": type(error).__name__}
 
 
 def repository(record):
@@ -518,7 +502,10 @@ def repository(record):
     tags = g.api(endpoint + "tags")
     refs = [{"ref": item["ref"], "oid": item["object"]["sha"], "type": item["object"]["type"]}
             for item in branches + tags]
-    return {"metadata": record["metadata"], "engineering_practices": record["practices"],
+    rules = optional_observation(
+        lambda: g.api(f"repos/{record['repository']}/rules/branches/{quote(record['default_branch'], safe='')}"),
+        lambda rows: [{"type": item["type"]} for item in rows])
+    return {"branch_rules": rules, "metadata": record["metadata"], "engineering_practices": record["practices"],
             "project_policy_present": bool(record["config"]), "default_branch": record["default_branch"],
             "refs": refs, "ref_scope": "Git reference inventory only; not a backup or recovery guarantee"}
 
@@ -577,10 +564,15 @@ def quality_evidence(record):
 
 def quality(record):
     checks = g.pages(f"repos/{record['repository']}/commits/{record['head']}/check-runs?filter=latest&per_page=100", "check_runs")
-    checks = [{"name": item["name"], "status": item["status"], "conclusion": item["conclusion"],
+    checks = [{"id": item["id"], "name": item["name"], "status": item["status"], "conclusion": item["conclusion"],
                "annotations": (item.get("output") or {}).get("annotations_count")}
               for item in checks if not item["name"].startswith("Engineering / ")]
-    return {**quality_evidence(record), "head_checks": checks,
+    statuses = optional_observation(
+        lambda: g.api(f"repos/{record['repository']}/commits/{record['head']}/status?per_page=100"),
+        lambda data: {"state": data["state"] if data["total_count"] else "no-statuses",
+                      "total_count": data["total_count"],
+                      "contexts": [{"context": row["context"], "state": row["state"]} for row in data["statuses"]]})
+    return {**quality_evidence(record), "head_checks": checks, "commit_statuses": statuses,
             "scope": "tracked reports and existing head check results; does not execute tests or infer coverage from filenames"}
 
 
@@ -597,7 +589,11 @@ def deploy(record):
         environments.append({"environment": environment, "deployment_id": item["id"], "sha": item["sha"],
                              "state": statuses[0]["state"] if statuses else "unreported",
                              "created_at": item["created_at"]})
-    return {"environments": environments, "sampled_deployments": len(deployments),
+    pages = (optional_observation(
+        lambda: g.api(endpoint + "/pages"),
+        lambda data: {key: data.get(key) for key in ("status", "build_type", "source", "https_enforced")})
+        if record["metadata"].get("has_pages") else {"state": "not-enabled"})
+    return {"pages": pages, "environments": environments, "sampled_deployments": len(deployments),
             "scope": "latest deployment per environment in the most recent 100 GitHub deployments; no external monitoring"}
 
 

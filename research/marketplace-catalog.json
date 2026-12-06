@@ -1,45 +1,10 @@
 {
   "source": "https://github.com/marketplace?type=apps",
-  "updated_at": "2026-12-06T19:38:13.572726+00:00",
+  "updated_at": "2026-12-06T20:10:50.708035+00:00",
   "total_pages": 71,
-  "missing_pages": [
-    38,
-    39,
-    40,
-    41,
-    42,
-    43,
-    44,
-    45,
-    46,
-    47,
-    48,
-    49,
-    50,
-    51,
-    52,
-    53,
-    54,
-    55,
-    56,
-    57,
-    58,
-    59,
-    60,
-    61,
-    62,
-    63,
-    64,
-    65,
-    66,
-    67,
-    68,
-    69,
-    70,
-    71
-  ],
-  "observed_entries": 740,
-  "unique_listings": 739,
+  "missing_pages": [],
+  "observed_entries": 1414,
+  "unique_listings": 1378,
   "categories": [
     {
       "name": "Agent apps",
@@ -182,12 +147,37 @@
       ]
     },
     {
+      "id": 13357,
+      "slug": "2review-app",
+      "name": "2review.app",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 11099,
       "slug": "a-byte-of-coding",
       "name": "A Byte of Coding",
       "verified_owner": false,
       "role_hints": [
         "code"
+      ]
+    },
+    {
+      "id": 17832,
+      "slug": "a-mike-app",
+      "name": "Two Mike Apps",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 27838,
+      "slug": "aamp-github-bridge",
+      "name": "AAMP GitHub Bridge",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
       ]
     },
     {
@@ -201,9 +191,33 @@
       ]
     },
     {
+      "id": 7482,
+      "slug": "abtcode-com",
+      "name": "abtcode.com",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 28560,
+      "slug": "acc-autofix",
+      "name": "ACC Autofix",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
       "id": 13216,
       "slug": "access-manager-for-github-actions",
       "name": "Access Tokens for GitHub Actions ",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 28548,
+      "slug": "accessibility-devtools",
+      "name": "Accessibility DevTools",
       "verified_owner": false,
       "role_hints": []
     },
@@ -228,6 +242,36 @@
       ]
     },
     {
+      "id": 20269,
+      "slug": "aceiss-for-github",
+      "name": "Aceiss for GitHub",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 25781,
+      "slug": "acticly",
+      "name": "Acticly",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 24120,
+      "slug": "actions-editor",
+      "name": "Actions Editor",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 27872,
+      "slug": "adaguard-accessibility",
+      "name": "ADAGuard Accessibility",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 16026,
       "slug": "adaptly",
       "name": "Adaptly",
@@ -235,6 +279,65 @@
       "role_hints": [
         "dependency"
       ]
+    },
+    {
+      "id": 17142,
+      "slug": "aforabbasi-com",
+      "name": "aforabbasi.com",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 14313,
+      "slug": "agba-merger",
+      "name": "agba-merger",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 28522,
+      "slug": "agent-block",
+      "name": "Agent-Block",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 27430,
+      "slug": "agenticmail",
+      "name": "AgenticMail",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 26322,
+      "slug": "agentmeter",
+      "name": "AgentMeter",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 8587,
+      "slug": "agile-sprints",
+      "name": "Agile Sprints",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 26611,
+      "slug": "agnixa-com",
+      "name": "agnixa.com",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 21190,
@@ -265,6 +368,15 @@
       ]
     },
     {
+      "id": 17854,
+      "slug": "aijs-browser-ide",
+      "name": "AIJS - Browser IDE",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
       "id": 14380,
       "slug": "aikido-security",
       "name": "Aikido Security",
@@ -281,6 +393,15 @@
       "verified_owner": false,
       "role_hints": [
         "deploy"
+      ]
+    },
+    {
+      "id": 26251,
+      "slug": "airbyte-agent-engine",
+      "name": "Airbyte Agent Engine",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
       ]
     },
     {
@@ -307,6 +428,39 @@
       "role_hints": []
     },
     {
+      "id": 27002,
+      "slug": "all-quiet",
+      "name": "All Quiet",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "workflow",
+        "deploy",
+        "community"
+      ]
+    },
+    {
+      "id": 27167,
+      "slug": "all-quiet-eu",
+      "name": "All Quiet EU",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "workflow",
+        "deploy",
+        "community"
+      ]
+    },
+    {
+      "id": 23222,
+      "slug": "alloy-ai-prototyping",
+      "name": "Alloy - AI Prototyping",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 13209,
       "slug": "allstacks-analytics",
       "name": "Allstacks Analytics",
@@ -323,9 +477,35 @@
       "role_hints": []
     },
     {
+      "id": 24924,
+      "slug": "alpha-coding-assistant",
+      "name": "Alpha Coding Assistant",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "code"
+      ]
+    },
+    {
+      "id": 18565,
+      "slug": "alpha-team-hng-bot",
+      "name": "alpha-team-hng-bot",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
       "id": 6394,
       "slug": "altostra",
       "name": "Altostra",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 14264,
+      "slug": "amblyopiatreatment",
+      "name": "AmblyopiaTreatment",
       "verified_owner": false,
       "role_hints": []
     },
@@ -348,6 +528,23 @@
       ]
     },
     {
+      "id": 22642,
+      "slug": "api-craftpro",
+      "name": "API CraftPro",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 17208,
+      "slug": "apico-api-development-platform",
+      "name": "Apico - API Development Platform",
+      "verified_owner": false,
+      "role_hints": [
+        "security",
+        "workflow"
+      ]
+    },
+    {
       "id": 6074,
       "slug": "apiflash",
       "name": "ApiFlash",
@@ -366,6 +563,16 @@
       ]
     },
     {
+      "id": 20589,
+      "slug": "apimatic-openapi-linter",
+      "name": "APIMatic OpenAPI Linter",
+      "verified_owner": true,
+      "role_hints": [
+        "quality",
+        "docs"
+      ]
+    },
+    {
       "id": 1822,
       "slug": "apollo-studio",
       "name": "Apollo Studio",
@@ -377,6 +584,15 @@
       ]
     },
     {
+      "id": 20119,
+      "slug": "appbnr-bot",
+      "name": "appbnr-bot",
+      "verified_owner": false,
+      "role_hints": [
+        "docs"
+      ]
+    },
+    {
       "id": 10761,
       "slug": "appcircle-mobile-ci-cd",
       "name": "Appcircle Mobile CI/CD",
@@ -384,6 +600,15 @@
       "role_hints": [
         "coordinator",
         "workflow"
+      ]
+    },
+    {
+      "id": 27267,
+      "slug": "approvalops",
+      "name": "ApprovalOps",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
       ]
     },
     {
@@ -417,6 +642,15 @@
       ]
     },
     {
+      "id": 26776,
+      "slug": "arca-app",
+      "name": "Arca App",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 10356,
       "slug": "archbee",
       "name": "Archbee",
@@ -427,12 +661,33 @@
       ]
     },
     {
+      "id": 28029,
+      "slug": "arcus-by-testsigma",
+      "name": "Arcus By Testsigma",
+      "verified_owner": false,
+      "role_hints": [
+        "quality",
+        "release",
+        "community"
+      ]
+    },
+    {
       "id": 291,
       "slug": "argos-ci",
       "name": "Argos Visual Testing",
       "verified_owner": true,
       "role_hints": [
         "quality"
+      ]
+    },
+    {
+      "id": 15127,
+      "slug": "aristiun-aribot",
+      "name": "Aristiun aribot",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "security"
       ]
     },
     {
@@ -458,6 +713,15 @@
       "name": "Asana App for GitHub",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 6355,
+      "slug": "asana-github-sync",
+      "name": "Sync GitHub with Asana",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
     },
     {
       "id": 29661,
@@ -486,11 +750,40 @@
       ]
     },
     {
+      "id": 6939,
+      "slug": "aspose-pdf-exporter",
+      "name": "Aspose Cloud for GitHub",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 26468,
+      "slug": "assay-by-the-meridian-lab",
+      "name": "Assay by The Meridian Lab",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
       "id": 17286,
       "slug": "assembly-git",
       "name": "Assembly Git",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 27769,
+      "slug": "astriguard",
+      "name": "Astriguard",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "security"
+      ]
     },
     {
       "id": 16081,
@@ -501,6 +794,73 @@
         "coordinator",
         "code",
         "community"
+      ]
+    },
+    {
+      "id": 27652,
+      "slug": "athena-ci-cd",
+      "name": "Athena CI/CD",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "workflow",
+        "community"
+      ]
+    },
+    {
+      "id": 17940,
+      "slug": "atomicwork-inc",
+      "name": "Atomicwork Inc",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 18499,
+      "slug": "aude-for-github",
+      "name": "Aude for GitHub",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 28063,
+      "slug": "auditdude-com",
+      "name": "auditdude.com",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "security"
+      ]
+    },
+    {
+      "id": 11784,
+      "slug": "auditech-integration",
+      "name": "AudITech Integration",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 27316,
+      "slug": "auraone-rubric-pr-bot",
+      "name": "AuraOne Rubric PR Bot",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 25376,
+      "slug": "aurora-coach-for-github",
+      "name": "Aurora Coach for GitHub",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "deploy"
       ]
     },
     {
@@ -534,6 +894,15 @@
       ]
     },
     {
+      "id": 27787,
+      "slug": "auto-package-badges",
+      "name": "auto-package-badges",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 24030,
       "slug": "autochangelog",
       "name": "AutoChangelog",
@@ -541,6 +910,13 @@
       "role_hints": [
         "release"
       ]
+    },
+    {
+      "id": 16066,
+      "slug": "autocommit-ai",
+      "name": "AutoCommit AI",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 13580,
@@ -561,6 +937,26 @@
       "role_hints": [
         "coordinator",
         "workflow",
+        "community"
+      ]
+    },
+    {
+      "id": 18932,
+      "slug": "autokitteh",
+      "name": "AutoKitteh",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "workflow"
+      ]
+    },
+    {
+      "id": 21848,
+      "slug": "automaintainer-bot",
+      "name": "AutoMaintainer-bot",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
         "community"
       ]
     },
@@ -641,6 +1037,15 @@
       ]
     },
     {
+      "id": 25555,
+      "slug": "ax-prover-base",
+      "name": "ax-prover-base",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 7049,
       "slug": "axe-linter",
       "name": "axe Linter",
@@ -673,6 +1078,15 @@
       "name": " Azure Boards OAuth",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 28582,
+      "slug": "azure-devops-enterprise-live-migrations",
+      "name": "Azure DevOps ELM",
+      "verified_owner": true,
+      "role_hints": [
+        "repository"
+      ]
     },
     {
       "id": 11782,
@@ -736,6 +1150,31 @@
         "coordinator",
         "repository"
       ]
+    },
+    {
+      "id": 13273,
+      "slug": "badging-bot",
+      "name": "badging-bot",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 26567,
+      "slug": "bar-ticket",
+      "name": "Bar Ticket",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 17413,
+      "slug": "bartholomew-smith",
+      "name": "Bartholomew Smith",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 18983,
@@ -802,6 +1241,22 @@
       ]
     },
     {
+      "id": 23104,
+      "slug": "bidirectional-github-and-jira-integration",
+      "name": "Bidirectional GitHub and Jira Integration",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 27115,
+      "slug": "binomial-network",
+      "name": "Binomial Network",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 20145,
       "slug": "bito-s-ai-code-review-agent",
       "name": "Bito's AI Code Review Agent",
@@ -832,6 +1287,40 @@
       ]
     },
     {
+      "id": 15136,
+      "slug": "blitz-public-roadmap",
+      "name": "blitz - community-driven backlog",
+      "verified_owner": false,
+      "role_hints": [
+        "project"
+      ]
+    },
+    {
+      "id": 15982,
+      "slug": "bloomfilter-platform",
+      "name": "Bloomfilter Platform",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 23828,
+      "slug": "blue-cave-toolbox",
+      "name": "Blue Cave",
+      "verified_owner": true,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
+      "id": 22966,
+      "slug": "blueoptima-secrets-detection",
+      "name": "BlueOptima Secrets Detection",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
       "id": 5945,
       "slug": "board-genius-sync",
       "name": "Board Genius Sync",
@@ -839,6 +1328,13 @@
       "role_hints": [
         "community"
       ]
+    },
+    {
+      "id": 10528,
+      "slug": "bootgen",
+      "name": "BootGen",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 6342,
@@ -860,12 +1356,30 @@
       ]
     },
     {
+      "id": 26994,
+      "slug": "bountic-app",
+      "name": "Bountic App",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 18992,
       "slug": "bountyhub-app",
       "name": "BountyHub App",
       "verified_owner": false,
       "role_hints": [
         "community"
+      ]
+    },
+    {
+      "id": 28394,
+      "slug": "bpfcompat-by-kernel-guard",
+      "name": "BPFCompat by Kernel Guard",
+      "verified_owner": false,
+      "role_hints": [
+        "release"
       ]
     },
     {
@@ -876,6 +1390,50 @@
       "role_hints": [
         "deploy",
         "community"
+      ]
+    },
+    {
+      "id": 25235,
+      "slug": "branch-guard",
+      "name": "Branch Guard",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 17406,
+      "slug": "branch-guardian",
+      "name": "Branch Guardian",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 16371,
+      "slug": "branchboard",
+      "name": "Branchboard",
+      "verified_owner": false,
+      "role_hints": [
+        "docs",
+        "community"
+      ]
+    },
+    {
+      "id": 25198,
+      "slug": "brandlint",
+      "name": "Brandlint",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
+      "id": 29139,
+      "slug": "breakwatch-ai",
+      "name": "Breakwatch.ai",
+      "verified_owner": false,
+      "role_hints": [
+        "dependency"
       ]
     },
     {
@@ -909,6 +1467,13 @@
       ]
     },
     {
+      "id": 4986,
+      "slug": "bside-app",
+      "name": "BSide",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 248,
       "slug": "buddy",
       "name": "Buddy",
@@ -916,6 +1481,13 @@
       "role_hints": [
         "coordinator"
       ]
+    },
+    {
+      "id": 26169,
+      "slug": "bug-shot",
+      "name": "Bug Shot",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 26496,
@@ -934,6 +1506,35 @@
       "role_hints": []
     },
     {
+      "id": 14014,
+      "slug": "bugpilot",
+      "name": "Bugpilot",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 20239,
+      "slug": "build2-stage-ci",
+      "name": "build2 stage CI",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "community"
+      ]
+    },
+    {
+      "id": 21522,
+      "slug": "build2-stage-ci-warnings-as-errors",
+      "name": "build2 stage CI - warnings as errors",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "community"
+      ]
+    },
+    {
       "id": 19122,
       "slug": "buildalon",
       "name": "Buildalon",
@@ -941,6 +1542,15 @@
       "role_hints": [
         "workflow",
         "deploy"
+      ]
+    },
+    {
+      "id": 9656,
+      "slug": "buildbuddy-io",
+      "name": "BuildBuddy.io",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
       ]
     },
     {
@@ -966,6 +1576,26 @@
       "verified_owner": true,
       "role_hints": [
         "workflow"
+      ]
+    },
+    {
+      "id": 19544,
+      "slug": "buildnote",
+      "name": "buildnote",
+      "verified_owner": true,
+      "role_hints": [
+        "workflow",
+        "docs"
+      ]
+    },
+    {
+      "id": 19649,
+      "slug": "buildnote-auth",
+      "name": "buildnote-auth",
+      "verified_owner": true,
+      "role_hints": [
+        "workflow",
+        "docs"
       ]
     },
     {
@@ -998,6 +1628,20 @@
       ]
     },
     {
+      "id": 24646,
+      "slug": "buoy-design",
+      "name": "Buoy",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 15154,
+      "slug": "burden-bot",
+      "name": "burden-bot",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 9931,
       "slug": "butterb0t",
       "name": "butterb0t",
@@ -1007,6 +1651,22 @@
         "deploy",
         "community"
       ]
+    },
+    {
+      "id": 17830,
+      "slug": "byrnu-primefactor",
+      "name": "Byrnu PrimeFactor",
+      "verified_owner": true,
+      "role_hints": [
+        "project"
+      ]
+    },
+    {
+      "id": 16813,
+      "slug": "byte-bot-app",
+      "name": "Byte Bot App",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 8351,
@@ -1034,6 +1694,29 @@
       "role_hints": []
     },
     {
+      "id": 17348,
+      "slug": "caddie-code-monitoring",
+      "name": "Caddie - Code Monitoring",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
+      "id": 17502,
+      "slug": "caddie-oauth",
+      "name": "Caddie OAuth",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 10890,
+      "slug": "capacity-meter",
+      "name": "Capacity Meter",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 15490,
       "slug": "catana-todo-management",
       "name": "Catana TODO management",
@@ -1048,6 +1731,20 @@
       "role_hints": [
         "community"
       ]
+    },
+    {
+      "id": 11172,
+      "slug": "catwalk-code-creator",
+      "name": "Catwalk Code Creator",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 6467,
+      "slug": "cee-studio",
+      "name": "cee.studio",
+      "verified_owner": true,
+      "role_hints": []
     },
     {
       "id": 30361,
@@ -1075,11 +1772,28 @@
       ]
     },
     {
+      "id": 7491,
+      "slug": "change-default-branch",
+      "name": "Change Default Branch",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 19609,
       "slug": "chartdb",
       "name": "ChartDB",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 27713,
+      "slug": "chatasist",
+      "name": "Chatasist",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
     },
     {
       "id": 14343,
@@ -1136,6 +1850,15 @@
       "role_hints": []
     },
     {
+      "id": 26044,
+      "slug": "cicd-watch",
+      "name": "cicd.watch",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
       "id": 19144,
       "slug": "cicube-github-actions-monitoring",
       "name": "CICube -  AI DevOps Agents",
@@ -1160,6 +1883,15 @@
       "verified_owner": true,
       "role_hints": [
         "workflow"
+      ]
+    },
+    {
+      "id": 26502,
+      "slug": "cla-bot-by-fiveonefour",
+      "name": "CLA Bot by fiveonefour",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
       ]
     },
     {
@@ -1214,6 +1946,15 @@
       "role_hints": []
     },
     {
+      "id": 16117,
+      "slug": "climate-warrior-official",
+      "name": "Climate Warrior Official",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 4539,
       "slug": "close-label",
       "name": "close-label",
@@ -1223,9 +1964,88 @@
       ]
     },
     {
+      "id": 28145,
+      "slug": "closot-github-integration",
+      "name": "Closot GitHub Integration",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 11733,
       "slug": "cloud-66-deployments",
       "name": "Cloud 66 Deployments",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
+      "id": 527,
+      "slug": "cloud-66-for-rails",
+      "name": "Cloud 66 for Rails ",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "deploy"
+      ]
+    },
+    {
+      "id": 491,
+      "slug": "cloud-66-skycap",
+      "name": "Cloud 66 Skycap",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 12528,
+      "slug": "cloud-authenticator",
+      "name": "Cloud Authenticator",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 19968,
+      "slug": "cloud-avenue-data-stack-insights",
+      "name": "Cloud Avenue Data Stack Insights",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 8801,
+      "slug": "cloud-browser",
+      "name": "Cloud Browser",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 16298,
+      "slug": "cloud-concierge",
+      "name": "cloud-concierge",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "community"
+      ]
+    },
+    {
+      "id": 19475,
+      "slug": "cloudaeye-devprod",
+      "name": "CloudAEye DevProd",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
+      "id": 15529,
+      "slug": "cloudaeye-powered-observability",
+      "name": "CloudAEye-powered observability",
       "verified_owner": false,
       "role_hints": [
         "deploy"
@@ -1242,6 +2062,31 @@
       ]
     },
     {
+      "id": 23644,
+      "slug": "cloudburn-io",
+      "name": "CloudBurn",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 18638,
+      "slug": "cloudeagle-ai",
+      "name": "cloudeagle.ai",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 8998,
+      "slug": "cloudenv-hq",
+      "name": "CloudEnv HQ",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
       "id": 6353,
       "slug": "cloudsynth-inbox",
       "name": "CloudSynth Inbox",
@@ -1253,6 +2098,30 @@
       "slug": "cloudzilla-launcher",
       "name": "Cloudzilla Launcher",
       "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 12375,
+      "slug": "cnp-for-devops",
+      "name": "CNP for DevOps",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 27765,
+      "slug": "co-tower",
+      "name": "Co-Tower",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "deploy"
+      ]
+    },
+    {
+      "id": 14749,
+      "slug": "cobrella",
+      "name": "cobrella",
+      "verified_owner": false,
       "role_hints": []
     },
     {
@@ -1292,6 +2161,27 @@
       ]
     },
     {
+      "id": 5378,
+      "slug": "code-clips",
+      "name": "Code Clips",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 17112,
+      "slug": "code-companion-ai",
+      "name": "Code Companion AI",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 2542,
+      "slug": "code-expander",
+      "name": "Code Expander",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 16351,
       "slug": "code-genius-code-coverage",
       "name": "Code Genius Testing | React",
@@ -1309,6 +2199,22 @@
       "role_hints": []
     },
     {
+      "id": 14336,
+      "slug": "code-pipes",
+      "name": "Code Pipes",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 16975,
+      "slug": "code-prime-ai",
+      "name": "Code Prime AI",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
       "id": 15512,
       "slug": "code-review-ai",
       "name": "Code Review AI",
@@ -1316,6 +2222,15 @@
       "role_hints": [
         "code",
         "community"
+      ]
+    },
+    {
+      "id": 25798,
+      "slug": "code-reviewr",
+      "name": "Code Reviewr",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
       ]
     },
     {
@@ -1366,6 +2281,22 @@
       ]
     },
     {
+      "id": 26809,
+      "slug": "codeclocker-for-github",
+      "name": "CodeClocker for GitHub",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 24790,
+      "slug": "codecloud-agent",
+      "name": "Codecloud Agent",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 17311,
       "slug": "codeconverse-ai",
       "name": "CodeConverse AI",
@@ -1385,6 +2316,22 @@
         "workflow",
         "community"
       ]
+    },
+    {
+      "id": 23689,
+      "slug": "codectopus",
+      "name": "Codectopus",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
+      "id": 13305,
+      "slug": "codefaceapp",
+      "name": "codefaceapp",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 704,
@@ -1438,6 +2385,27 @@
       "role_hints": []
     },
     {
+      "id": 27690,
+      "slug": "codelantern-ai",
+      "name": "CodeLantern AI",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 24460,
+      "slug": "codelens-ai",
+      "name": "CodeLens AI",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "code",
+        "security",
+        "community"
+      ]
+    },
+    {
       "id": 2128,
       "slug": "codelingo",
       "name": "CodeLingo",
@@ -1464,6 +2432,15 @@
       ]
     },
     {
+      "id": 21192,
+      "slug": "codenudge",
+      "name": "Codenudge",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 17535,
       "slug": "coder-labeler",
       "name": "AI Issue Labeler",
@@ -1480,6 +2457,41 @@
       "role_hints": [
         "code",
         "security"
+      ]
+    },
+    {
+      "id": 20135,
+      "slug": "codereviewgen",
+      "name": "CodeReviewGen",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 25314,
+      "slug": "coderifts",
+      "name": "CodeRifts",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 25497,
+      "slug": "coderocket-deploy",
+      "name": "CodeRocket Deploy",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "deploy"
+      ]
+    },
+    {
+      "id": 14488,
+      "slug": "codersguild-net",
+      "name": "CodersGuild.Net",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
       ]
     },
     {
@@ -1517,11 +2529,37 @@
       ]
     },
     {
+      "id": 13426,
+      "slug": "codespread-prod",
+      "name": "CodeSpread",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
       "id": 21558,
       "slug": "codespy-ai-detector",
       "name": "Codespy AI Detector",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 24523,
+      "slug": "codesummaryio",
+      "name": "CodeSummaryIO",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "docs"
+      ]
+    },
+    {
+      "id": 17193,
+      "slug": "codesync-playback",
+      "name": "CodeSync Playback",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
     },
     {
       "id": 15168,
@@ -1533,6 +2571,24 @@
       ]
     },
     {
+      "id": 18645,
+      "slug": "codety-official",
+      "name": "Codety Official",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 18048,
+      "slug": "codevbots",
+      "name": "CodevBots",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 7143,
       "slug": "coding-rooms",
       "name": "Coding Rooms",
@@ -1540,6 +2596,13 @@
       "role_hints": [
         "code"
       ]
+    },
+    {
+      "id": 17685,
+      "slug": "codo-todo",
+      "name": "Codo: TODO",
+      "verified_owner": true,
+      "role_hints": []
     },
     {
       "id": 13807,
@@ -1557,6 +2620,15 @@
       "verified_owner": false,
       "role_hints": [
         "code"
+      ]
+    },
+    {
+      "id": 7561,
+      "slug": "com-cleverchuk-doers",
+      "name": "com.cleverchuk.doers",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
       ]
     },
     {
@@ -1586,6 +2658,13 @@
       ]
     },
     {
+      "id": 19395,
+      "slug": "commit-collab",
+      "name": "commit-collab",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 8504,
       "slug": "commit-graph-by-mergebase",
       "name": "Commit Graph",
@@ -1593,11 +2672,87 @@
       "role_hints": []
     },
     {
+      "id": 4934,
+      "slug": "commit-karma",
+      "name": "Commit Karma",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "community"
+      ]
+    },
+    {
+      "id": 19480,
+      "slug": "commit-kit",
+      "name": "Commit Kit",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 4693,
       "slug": "commitcheck",
       "name": "CommitCheck",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 23887,
+      "slug": "commitclarity-dev",
+      "name": "CommitClarity.dev",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 23596,
+      "slug": "commitlyzer",
+      "name": "Commitlyzer",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 20220,
+      "slug": "commitments-bot",
+      "name": "Commitments Bot",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 18980,
+      "slug": "commitpower",
+      "name": "CommitPower",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
+      "id": 13462,
+      "slug": "compada",
+      "name": "compada",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 27444,
+      "slug": "comparedge",
+      "name": "ComparEdge",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 25969,
+      "slug": "compliance-shield",
+      "name": "Compliance Shield",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "security",
+        "community"
+      ]
     },
     {
       "id": 21926,
@@ -1639,6 +2794,22 @@
       ]
     },
     {
+      "id": 10494,
+      "slug": "contribeautiful",
+      "name": "Contribeautiful",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 21034,
+      "slug": "copilot-license-monitor",
+      "name": "Copilot License Monitor",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
       "id": 18785,
       "slug": "copilot-metrics-viewer",
       "name": "Copilot Metrics Viewer",
@@ -1658,6 +2829,39 @@
       ]
     },
     {
+      "id": 30027,
+      "slug": "cortia-codebase-maintenance",
+      "name": "Cortia Codebase Maintenance",
+      "verified_owner": false,
+      "role_hints": [
+        "security",
+        "dependency"
+      ]
+    },
+    {
+      "id": 25939,
+      "slug": "cosign-pr-risk-review",
+      "name": "Cosign PR Risk Review",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 18420,
+      "slug": "cosmo-alpaca",
+      "name": "COSMO Alpaca",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 11934,
+      "slug": "cottage-freelancing",
+      "name": "Cottage Freelancing",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 318,
       "slug": "coveralls",
       "name": "Coveralls",
@@ -1666,6 +2870,45 @@
         "quality",
         "workflow"
       ]
+    },
+    {
+      "id": 16232,
+      "slug": "coverpulse",
+      "name": "CoverPulse",
+      "verified_owner": true,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
+      "id": 23603,
+      "slug": "cozy-watch",
+      "name": "Cozy Watch",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 6821,
+      "slug": "cpods-devops",
+      "name": "CPods-DevOps",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 8667,
+      "slug": "cpods-saas-solution-delivery-environment-for-incubation",
+      "name": "CPods - SaaS Solution Delivery Environment For Incubation",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 6829,
+      "slug": "cpods_oauth",
+      "name": "CPods Falcon",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 14533,
@@ -1694,11 +2937,37 @@
       ]
     },
     {
+      "id": 10131,
+      "slug": "createstructure",
+      "name": "createstructure",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
       "id": 10677,
       "slug": "creating-github-branches-from-jira",
       "name": "Creating GitHub branches from Jira",
       "verified_owner": false,
       "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 30648,
+      "slug": "crocotaste",
+      "name": "Crocotaste",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 20260,
+      "slug": "crowchat-me",
+      "name": "CrowChat.me",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
         "community"
       ]
     },
@@ -1710,6 +2979,20 @@
       "role_hints": [
         "docs"
       ]
+    },
+    {
+      "id": 15654,
+      "slug": "cruz-code",
+      "name": "CRUZ Code",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 16395,
+      "slug": "cube-cloud-integration",
+      "name": "Cube Cloud Integration",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 23593,
@@ -1737,6 +3020,52 @@
       "role_hints": []
     },
     {
+      "id": 15533,
+      "slug": "current-github",
+      "name": "Current + Github",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 13456,
+      "slug": "custom-notebook-image-build-bot",
+      "name": "Custom Notebook Image Build Bot",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 9413,
+      "slug": "cybench-explorer",
+      "name": "CyBench Explorer",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
+      "id": 18147,
+      "slug": "cypress-image-diff",
+      "name": "Cypress Image Diff",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
+      "id": 27708,
+      "slug": "cyscale-security",
+      "name": "Cyscale Security",
+      "verified_owner": true,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
       "id": 11636,
       "slug": "d-comments",
       "name": "D Comments",
@@ -1746,9 +3075,37 @@
       ]
     },
     {
+      "id": 16192,
+      "slug": "d2x-launchpad",
+      "name": "D2X Launchpad",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 10721,
       "slug": "d7-8-5",
       "name": "D7.8.5",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 13882,
+      "slug": "dailylepedia",
+      "name": "MIKHMON V3",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 19767,
+      "slug": "daisytuner",
+      "name": "Daisytuner",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 18708,
+      "slug": "darkest-pr",
+      "name": "Darkest-PR",
       "verified_owner": false,
       "role_hints": []
     },
@@ -1766,6 +3123,15 @@
       "verified_owner": true,
       "role_hints": [
         "deploy"
+      ]
+    },
+    {
+      "id": 19686,
+      "slug": "dashgen-web-app",
+      "name": "Dashgen Web App",
+      "verified_owner": true,
+      "role_hints": [
+        "security"
       ]
     },
     {
@@ -1799,6 +3165,29 @@
       "role_hints": []
     },
     {
+      "id": 23963,
+      "slug": "daxtack",
+      "name": "Daxtack",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 26705,
+      "slug": "daylee-work",
+      "name": "Daylee AI",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 26021,
+      "slug": "deariary",
+      "name": "deariary",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 3768,
       "slug": "debricked",
       "name": "Debricked",
@@ -1807,6 +3196,25 @@
         "coordinator",
         "security",
         "dependency"
+      ]
+    },
+    {
+      "id": 27809,
+      "slug": "debugbundle",
+      "name": "DebugBundle",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "deploy"
+      ]
+    },
+    {
+      "id": 27882,
+      "slug": "debuggix",
+      "name": "Debuggix",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
       ]
     },
     {
@@ -1836,6 +3244,16 @@
       ]
     },
     {
+      "id": 22832,
+      "slug": "deeployed-peer",
+      "name": "Deeployed Peer",
+      "verified_owner": true,
+      "role_hints": [
+        "code",
+        "community"
+      ]
+    },
+    {
       "id": 1466,
       "slug": "deepscan",
       "name": "DeepScan",
@@ -1853,6 +3271,16 @@
       "verified_owner": true,
       "role_hints": [
         "code"
+      ]
+    },
+    {
+      "id": 20294,
+      "slug": "deeptest-for-github",
+      "name": "Deeptest for GitHub",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "quality"
       ]
     },
     {
@@ -1900,6 +3328,15 @@
       "verified_owner": true,
       "role_hints": [
         "coordinator",
+        "deploy"
+      ]
+    },
+    {
+      "id": 26800,
+      "slug": "deploylens",
+      "name": "DeployLens",
+      "verified_owner": false,
+      "role_hints": [
         "deploy"
       ]
     },
@@ -1982,6 +3419,24 @@
       ]
     },
     {
+      "id": 11542,
+      "slug": "devmarks-io",
+      "name": "devmarks.io",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 27813,
+      "slug": "devopness",
+      "name": "Devopness",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
       "id": 9360,
       "slug": "devops-kpi-collector",
       "name": "DevOps KPI Collector",
@@ -1996,12 +3451,76 @@
       "role_hints": []
     },
     {
+      "id": 17609,
+      "slug": "devoro-for-slack",
+      "name": "Devoro for Slack",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "quality",
+        "community"
+      ]
+    },
+    {
+      "id": 24826,
+      "slug": "devseerai",
+      "name": "DevSeerAI",
+      "verified_owner": true,
+      "role_hints": [
+        "project",
+        "community"
+      ]
+    },
+    {
+      "id": 17629,
+      "slug": "devtodos",
+      "name": "DevTodoS",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 28668,
+      "slug": "deway-ai",
+      "name": "Deway AI",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "release",
+        "docs"
+      ]
+    },
+    {
+      "id": 12316,
+      "slug": "didww-api",
+      "name": "DIDWW API",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 12004,
       "slug": "difflens",
       "name": "DiffLens",
       "verified_owner": true,
       "role_hints": [
         "code"
+      ]
+    },
+    {
+      "id": 17511,
+      "slug": "diffy-notebook-reviews",
+      "name": "Diffy - Enhanced Jupyter Notebook Diffs and Reviews",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 30543,
+      "slug": "digitsec-security-for-salesforce",
+      "name": "DigitSec - Security for Salesforce",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "quality",
+        "security"
       ]
     },
     {
@@ -2012,6 +3531,13 @@
       "role_hints": [
         "community"
       ]
+    },
+    {
+      "id": 14165,
+      "slug": "disbug-io",
+      "name": "Disbug.io",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 8291,
@@ -2036,6 +3562,46 @@
       "verified_owner": false,
       "role_hints": [
         "security"
+      ]
+    },
+    {
+      "id": 21231,
+      "slug": "docs-alot",
+      "name": "docsalot",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 25499,
+      "slug": "docs-coverage-bot",
+      "name": "Docs Coverage Bot",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "quality",
+        "docs",
+        "community"
+      ]
+    },
+    {
+      "id": 20980,
+      "slug": "doctor-pr",
+      "name": "Proton",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 26832,
+      "slug": "docugardener",
+      "name": "DocuGardener",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "docs"
       ]
     },
     {
@@ -2068,12 +3634,28 @@
       ]
     },
     {
+      "id": 16816,
+      "slug": "doria-helpdesk",
+      "name": "Doria Helpdesk",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 15591,
       "slug": "dosu-app",
       "name": "Dosu App",
       "verified_owner": false,
       "role_hints": [
         "docs"
+      ]
+    },
+    {
+      "id": 7355,
+      "slug": "dplyr-dev",
+      "name": "DPLYR.dev",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
       ]
     },
     {
@@ -2086,12 +3668,30 @@
       ]
     },
     {
+      "id": 26306,
+      "slug": "draft-product-manager-agent",
+      "name": "Draft Product Manager Agent",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 8922,
       "slug": "drata-version-control",
       "name": "Drata (Version Control)",
       "verified_owner": true,
       "role_hints": [
         "security"
+      ]
+    },
+    {
+      "id": 28402,
+      "slug": "driftguard-app",
+      "name": "driftguard-app",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
       ]
     },
     {
@@ -2111,6 +3711,29 @@
       "role_hints": []
     },
     {
+      "id": 13700,
+      "slug": "ducalis-io-prioritization-estimation-poker-user-feedback",
+      "name": "Ducalis.io: Prioritization, Estimation Poker, User Feedback",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 26757,
+      "slug": "dunebot",
+      "name": "DuneBot",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 12427,
+      "slug": "easymemo",
+      "name": "EasyMemo",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 24923,
       "slug": "ecc-tools",
       "name": "ECC Tools",
@@ -2119,6 +3742,57 @@
         "coordinator",
         "code"
       ]
+    },
+    {
+      "id": 28536,
+      "slug": "ecz-id-agent-trust",
+      "name": "ECZ-ID Agent Trust",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 28537,
+      "slug": "ecz-id-mcp-agent-check",
+      "name": "ECZ-ID MCP & Agent Check",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 26178,
+      "slug": "edamame-hub",
+      "name": "EDAMAME Hub",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 16139,
+      "slug": "edgebit-security",
+      "name": "EdgeBit Security",
+      "verified_owner": false,
+      "role_hints": [
+        "security",
+        "community"
+      ]
+    },
+    {
+      "id": 28945,
+      "slug": "elasticscale-devops",
+      "name": "ElasticScale DevOps",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 21513,
+      "slug": "emailforge",
+      "name": "EmailForge",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 9233,
@@ -2147,6 +3821,15 @@
       ]
     },
     {
+      "id": 15045,
+      "slug": "enhancedocs",
+      "name": "EnhanceDocs",
+      "verified_owner": false,
+      "role_hints": [
+        "docs"
+      ]
+    },
+    {
       "id": 9294,
       "slug": "enlightn-for-laravel",
       "name": "Enlightn for Laravel",
@@ -2164,6 +3847,15 @@
       "role_hints": []
     },
     {
+      "id": 28007,
+      "slug": "envgrid",
+      "name": "EnvGrid",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 7512,
       "slug": "epsagon",
       "name": "Epsagon",
@@ -2178,6 +3870,13 @@
       "role_hints": [
         "security"
       ]
+    },
+    {
+      "id": 14290,
+      "slug": "ernestechdotcom",
+      "name": "ErnesTechDotCom",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 14743,
@@ -2198,6 +3897,41 @@
       ]
     },
     {
+      "id": 24683,
+      "slug": "evidenttrail",
+      "name": "EvidentTrail",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 26377,
+      "slug": "evil-merge-detector",
+      "name": "Evil Merge Detector",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 18023,
+      "slug": "evolvedev-io",
+      "name": "EvolveDev.io",
+      "verified_owner": true,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 28005,
+      "slug": "ewake-ai",
+      "name": "Ewake.ai",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
       "id": 5939,
       "slug": "exalate-issue-sync",
       "name": "Exalate AI-Assisted Two-Way Issue Sync [Jira, ServiceNow, Azure DevOps, Zendesk, Salesforce & More]",
@@ -2205,6 +3939,22 @@
       "role_hints": [
         "community"
       ]
+    },
+    {
+      "id": 27058,
+      "slug": "exlogare-ci-failure-analyzer",
+      "name": "Exlogare CI Failure Analyzer",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 15387,
+      "slug": "exo-github-app-uses-llms-to-write-a-test-for-all-files-when-a-pr-is-opened",
+      "name": "Exo AI - Writes tests using LLMs for all files when a PR is opened",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 4738,
@@ -2217,6 +3967,13 @@
       ]
     },
     {
+      "id": 18213,
+      "slug": "extra-tools-for-github",
+      "name": "Extra Tools for GitHub",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 9184,
       "slug": "faable-cloud",
       "name": "Faable Deploy",
@@ -2224,6 +3981,13 @@
       "role_hints": [
         "deploy"
       ]
+    },
+    {
+      "id": 16809,
+      "slug": "factotum-by-rebecker",
+      "name": "Factotum by Rebecker",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 11678,
@@ -2253,6 +4017,13 @@
       "role_hints": []
     },
     {
+      "id": 24945,
+      "slug": "feature1-ai",
+      "name": "Feature1.ai",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 18151,
       "slug": "featurebase-for-github",
       "name": "Featurebase for GitHub",
@@ -2262,9 +4033,48 @@
       ]
     },
     {
+      "id": 18871,
+      "slug": "feedbackchimp",
+      "name": "Feedbackchimp",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 13302,
+      "slug": "fermionics",
+      "name": "Fermionics",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 23978,
+      "slug": "fernand-for-github",
+      "name": "Fernand for GitHub",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 26395,
+      "slug": "ferris-love",
+      "name": "Ferris.love",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 10902,
       "slug": "figstack",
       "name": "Figstack",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 18875,
+      "slug": "findr-ai",
+      "name": "Findr AI",
       "verified_owner": false,
       "role_hints": []
     },
@@ -2278,9 +4088,32 @@
       ]
     },
     {
+      "id": 22435,
+      "slug": "fintune-team-manager",
+      "name": "Fintune Team Manager",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 3896,
       "slug": "fire-ci",
       "name": "Fire CI",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 7987,
+      "slug": "fixcache",
+      "name": "FixCache",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 25777,
+      "slug": "fixsense-ai-ci-failure-analysis-auto-fix",
+      "name": "FixSense - AI CI Failure Analysis & Auto-Fix  ",
       "verified_owner": false,
       "role_hints": [
         "workflow"
@@ -2299,6 +4132,13 @@
       "id": 27552,
       "slug": "flakiness-io",
       "name": "flakiness.io",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 16280,
+      "slug": "flakytest-dev",
+      "name": "FlakyTest.dev",
       "verified_owner": false,
       "role_hints": []
     },
@@ -2327,6 +4167,16 @@
       "role_hints": []
     },
     {
+      "id": 18970,
+      "slug": "flotiq-aws-staging",
+      "name": "Flotiq - headless API-first CMS",
+      "verified_owner": true,
+      "role_hints": [
+        "release",
+        "docs"
+      ]
+    },
+    {
       "id": 7282,
       "slug": "flowui",
       "name": "FlowUI",
@@ -2336,6 +4186,31 @@
       ]
     },
     {
+      "id": 28630,
+      "slug": "flowver-bpmn-dmn-diff-review",
+      "name": "Flowver - BPMN & DMN Diff Review",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 15994,
+      "slug": "flyle-integration",
+      "name": "Flyle Integration",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 11455,
+      "slug": "fmsports",
+      "name": "@fmsports",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 9266,
       "slug": "follow-your-tribe",
       "name": "Follow Your Tribe",
@@ -2343,6 +4218,13 @@
       "role_hints": [
         "code"
       ]
+    },
+    {
+      "id": 25875,
+      "slug": "followrabbit-ai",
+      "name": "FollowRabbit AI",
+      "verified_owner": true,
+      "role_hints": []
     },
     {
       "id": 8633,
@@ -2362,11 +4244,68 @@
       ]
     },
     {
+      "id": 26435,
+      "slug": "foxshield-ai",
+      "name": "FoxShield AI",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "code",
+        "security"
+      ]
+    },
+    {
       "id": 12152,
       "slug": "freshsales-api-webtechnicom",
       "name": "Freshsales API Webtechnicom",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 15851,
+      "slug": "friendly-fire-pr-assignment",
+      "name": "Friendly Fire Pull Requests",
+      "verified_owner": true,
+      "role_hints": [
+        "code",
+        "community"
+      ]
+    },
+    {
+      "id": 25224,
+      "slug": "frost-incident-aware-merge-protection",
+      "name": "Frost - Incident-aware merge protection",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "deploy"
+      ]
+    },
+    {
+      "id": 19201,
+      "slug": "frp-testing",
+      "name": "FRP (Testing)",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
+      "id": 19707,
+      "slug": "fullstack-next-templates",
+      "name": "Next Boilerplate",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 19960,
+      "slug": "fusedrill",
+      "name": "FuseDrill",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "quality"
+      ]
     },
     {
       "id": 5369,
@@ -2383,6 +4322,15 @@
       "name": "G7.8.5",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 19732,
+      "slug": "gaffer-sh",
+      "name": "Gaffer.sh",
+      "verified_owner": true,
+      "role_hints": [
+        "deploy"
+      ]
     },
     {
       "id": 14740,
@@ -2410,6 +4358,15 @@
       ]
     },
     {
+      "id": 18968,
+      "slug": "gawg-workflow-generator",
+      "name": "Workflow Generator GitHub Actions",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
       "id": 10242,
       "slug": "gendocu-grpc-ci-cd-beta",
       "name": "gRPC SDK and Documentation Builder",
@@ -2430,9 +4387,48 @@
       ]
     },
     {
+      "id": 15743,
+      "slug": "get-documentation",
+      "name": "Get Documentation",
+      "verified_owner": false,
+      "role_hints": [
+        "docs"
+      ]
+    },
+    {
+      "id": 21469,
+      "slug": "get-snappy",
+      "name": "Get Snappy",
+      "verified_owner": true,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
       "id": 11700,
       "slug": "getaddress",
       "name": "getAddress()",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 8832,
+      "slug": "gg-cli",
+      "name": "gg CLI",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 19356,
+      "slug": "ghadaam-cli",
+      "name": "ghadaam-cli",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 7737,
+      "slug": "ghweekly",
+      "name": "GHWeekly",
       "verified_owner": false,
       "role_hints": []
     },
@@ -2441,6 +4437,15 @@
       "slug": "giscus",
       "name": "giscus",
       "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 17122,
+      "slug": "git-greetings",
+      "name": "git-greetings",
+      "verified_owner": false,
       "role_hints": [
         "community"
       ]
@@ -2471,6 +4476,17 @@
       ]
     },
     {
+      "id": 27216,
+      "slug": "git2docs",
+      "name": "Git2Docs",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "release",
+        "docs"
+      ]
+    },
+    {
       "id": 17536,
       "slug": "gitauto-ai",
       "name": "GitAuto AI",
@@ -2483,6 +4499,15 @@
       "name": "GitBook",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 20364,
+      "slug": "gitbooster-integrate-github-jira",
+      "name": "ControlFreak for Github by GitBoost",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
     },
     {
       "id": 21425,
@@ -2514,6 +4539,31 @@
         "coordinator",
         "quality"
       ]
+    },
+    {
+      "id": 16255,
+      "slug": "gitfleet-app",
+      "name": "GitFleet App",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 15257,
+      "slug": "gitgab-bot",
+      "name": "GitGab Bot",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 16958,
+      "slug": "gitginie",
+      "name": "GitGinie",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 6758,
@@ -2587,6 +4637,15 @@
       "role_hints": []
     },
     {
+      "id": 21720,
+      "slug": "gitlights-actions-analytics",
+      "name": "Gitlights Actions Analytics",
+      "verified_owner": true,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
       "id": 16163,
       "slug": "gitlights-analytics",
       "name": "Analytics & Insights tool",
@@ -2610,11 +4669,37 @@
       "role_hints": []
     },
     {
+      "id": 9129,
+      "slug": "gitnews-tech",
+      "name": "GitNews.tech",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 14831,
       "slug": "gitnotebooks",
       "name": "Notebook Reviews Done Right",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 22748,
+      "slug": "gitnotifier-for-slack",
+      "name": "GitNotifier for Slack",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 11607,
+      "slug": "gitpal-io",
+      "name": "GitPal.io",
+      "verified_owner": false,
+      "role_hints": [
+        "repository",
+        "security"
+      ]
     },
     {
       "id": 16004,
@@ -2651,12 +4736,70 @@
       ]
     },
     {
+      "id": 24663,
+      "slug": "gitpulse-analytics",
+      "name": "GitPulse Analytics",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 21048,
+      "slug": "gitrecap-gitpages",
+      "name": "GitRecap - GitPages",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 27831,
+      "slug": "gitreplica",
+      "name": "GitReplica",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 18769,
+      "slug": "gitrepofetcher",
+      "name": "CAST Highlight GitHub Automator",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 15522,
       "slug": "gitrev-game",
       "name": "GitRev Game",
       "verified_owner": false,
       "role_hints": [
         "code"
+      ]
+    },
+    {
+      "id": 27579,
+      "slug": "gitsentry-dev",
+      "name": "GitSentry.dev",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 27616,
+      "slug": "gitsnitch-app",
+      "name": "GitSnitch App",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 28362,
+      "slug": "gitspider-ci",
+      "name": "GitSpider CI",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "deploy"
       ]
     },
     {
@@ -2685,6 +4828,13 @@
       ]
     },
     {
+      "id": 18215,
+      "slug": "gitunion-product-companion",
+      "name": "GitUnion Product Companion",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
       "id": 4746,
       "slug": "gitview-insights",
       "name": "GitView ",
@@ -2708,6 +4858,13 @@
       "role_hints": []
     },
     {
+      "id": 24130,
+      "slug": "gitwrapped-io",
+      "name": "Git-Brief.app",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 6949,
       "slug": "globalyzer-express",
       "name": "Globalyzer i18n Express",
@@ -2725,6 +4882,16 @@
       "verified_owner": true,
       "role_hints": [
         "quality"
+      ]
+    },
+    {
+      "id": 17864,
+      "slug": "golang-code-scanner",
+      "name": "Golang Code Scanner",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "security"
       ]
     },
     {
@@ -2789,6 +4956,13 @@
       "role_hints": []
     },
     {
+      "id": 14227,
+      "slug": "graftr",
+      "name": "Graftr",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 31500,
       "slug": "graphify-labs",
       "name": "Graphify Labs",
@@ -2832,6 +5006,35 @@
       ]
     },
     {
+      "id": 20807,
+      "slug": "gravity-ci",
+      "name": "Gravity CI",
+      "verified_owner": true,
+      "role_hints": [
+        "workflow",
+        "release"
+      ]
+    },
+    {
+      "id": 26449,
+      "slug": "greenlight-actions",
+      "name": "Greenlight Actions",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 30243,
+      "slug": "greenlit-sh",
+      "name": "Greenlit.sh",
+      "verified_owner": true,
+      "role_hints": [
+        "security",
+        "community"
+      ]
+    },
+    {
       "id": 17824,
       "slug": "greptile-apps",
       "name": "Greptile Apps",
@@ -2839,6 +5042,13 @@
       "role_hints": [
         "code"
       ]
+    },
+    {
+      "id": 11558,
+      "slug": "grgate",
+      "name": "GRGate",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 18173,
@@ -2863,6 +5073,26 @@
       "verified_owner": false,
       "role_hints": [
         "coordinator"
+      ]
+    },
+    {
+      "id": 17435,
+      "slug": "gstraccini-bot",
+      "name": "GStraccini-bot",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 10934,
+      "slug": "gtiploy",
+      "name": "Gtiploy",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "deploy"
       ]
     },
     {
@@ -2905,6 +5135,54 @@
       ]
     },
     {
+      "id": 25758,
+      "slug": "hackrate-issues",
+      "name": "Hackrate (Issues and Security Advisories)",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "security",
+        "community"
+      ]
+    },
+    {
+      "id": 24653,
+      "slug": "haiec-compliance",
+      "name": "HAIEC - No AI Testing AI - Deterministic AI Security and Assurance ",
+      "verified_owner": false,
+      "role_hints": [
+        "quality",
+        "security"
+      ]
+    },
+    {
+      "id": 26346,
+      "slug": "hall-of-automata",
+      "name": "Hall of Automata",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "deploy"
+      ]
+    },
+    {
+      "id": 27265,
+      "slug": "hands-claws",
+      "name": "Hands&Claws",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 16544,
+      "slug": "hard-captcha",
+      "name": "Hard Captcha",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 11929,
       "slug": "harden-runner-app",
       "name": "StepSecurity Actions Security",
@@ -2913,6 +5191,13 @@
         "security",
         "workflow"
       ]
+    },
+    {
+      "id": 24028,
+      "slug": "harmony-it",
+      "name": "Harmony IT",
+      "verified_owner": true,
+      "role_hints": []
     },
     {
       "id": 15265,
@@ -3011,6 +5296,13 @@
       "role_hints": []
     },
     {
+      "id": 26996,
+      "slug": "hotbot-sh",
+      "name": "HotBot.sh",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 506,
       "slug": "hound",
       "name": "Hound",
@@ -3044,6 +5336,16 @@
       "role_hints": []
     },
     {
+      "id": 28517,
+      "slug": "hydra-maintainer",
+      "name": "Hydra Maintainer",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
       "id": 27861,
       "slug": "hyrax-app",
       "name": "Hyrax",
@@ -3051,6 +5353,13 @@
       "role_hints": [
         "code"
       ]
+    },
+    {
+      "id": 29269,
+      "slug": "iaap-guard",
+      "name": "IaaP Guard",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 9699,
@@ -3070,11 +5379,46 @@
       ]
     },
     {
+      "id": 27407,
+      "slug": "ibis-flow-story-studio",
+      "name": "Ibis Flow Story Studio",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 24280,
+      "slug": "ibyok",
+      "name": "IBYOK",
+      "verified_owner": true,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 14432,
+      "slug": "icd-authorization-portal",
+      "name": "Morningstar",
+      "verified_owner": true,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
       "id": 12675,
       "slug": "iftrue-co",
       "name": "iftrue.co",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 25863,
+      "slug": "ignitedx-code-review",
+      "name": "IgniteDX Code Review",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "community"
+      ]
     },
     {
       "id": 497,
@@ -3091,6 +5435,20 @@
       "role_hints": []
     },
     {
+      "id": 9631,
+      "slug": "indeema-tambo",
+      "name": "Indeema Tambo",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 15702,
+      "slug": "indent-access",
+      "name": "Indent Access",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 14937,
       "slug": "infieldai",
       "name": "InfieldAI",
@@ -3098,6 +5456,13 @@
       "role_hints": [
         "dependency"
       ]
+    },
+    {
+      "id": 16880,
+      "slug": "infini-cloud",
+      "name": "INFINI Cloud",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 14883,
@@ -3109,6 +5474,22 @@
       ]
     },
     {
+      "id": 25349,
+      "slug": "insight-code-accessibility",
+      "name": "Insight Code Accessibility",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 26193,
+      "slug": "inspect-review",
+      "name": "inspect-review",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
       "id": 17650,
       "slug": "inspector-monitoring-ai",
       "name": "Inspector Monitoring AI",
@@ -3116,6 +5497,15 @@
       "role_hints": [
         "coordinator",
         "deploy"
+      ]
+    },
+    {
+      "id": 15025,
+      "slug": "instapr",
+      "name": "InstaPR",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
       ]
     },
     {
@@ -3131,6 +5521,30 @@
       "id": 17422,
       "slug": "integration-app",
       "name": "Membrane",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 24568,
+      "slug": "integrity-gate",
+      "name": "Integrity Gate",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 14383,
+      "slug": "intellij-ci-dashboard",
+      "name": "IntelliJ CI Dashboard",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "workflow"
+      ]
+    },
+    {
+      "id": 29951,
+      "slug": "intility-managed",
+      "name": "Intility Managed",
       "verified_owner": false,
       "role_hints": []
     },
@@ -3154,6 +5568,22 @@
       ]
     },
     {
+      "id": 13917,
+      "slug": "ipe-center",
+      "name": "iPe.center",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 12846,
+      "slug": "irisagent",
+      "name": "IrisAgent",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 29369,
       "slug": "ironbee-ai",
       "name": "Ironbee AI",
@@ -3164,6 +5594,15 @@
       "id": 11643,
       "slug": "issit-app",
       "name": "issit-app",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 18241,
+      "slug": "issue-assigner",
+      "name": "issue-assigner",
       "verified_owner": false,
       "role_hints": [
         "community"
@@ -3190,6 +5629,24 @@
       ]
     },
     {
+      "id": 12459,
+      "slug": "issue-up",
+      "name": "IssueUp",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 8295,
+      "slug": "issues-for-help-scout",
+      "name": "Issues for Help Scout",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 8890,
       "slug": "issues-rest-api-function",
       "name": "Issues REST API Function",
@@ -3210,6 +5667,16 @@
       ]
     },
     {
+      "id": 26487,
+      "slug": "jaipilot",
+      "name": "FetchRelay",
+      "verified_owner": false,
+      "role_hints": [
+        "quality",
+        "community"
+      ]
+    },
+    {
       "id": 13826,
       "slug": "jam-dev-for-github",
       "name": "Jam.dev",
@@ -3217,6 +5684,57 @@
       "role_hints": [
         "community"
       ]
+    },
+    {
+      "id": 18463,
+      "slug": "jambubot",
+      "name": "JambuBot",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 26190,
+      "slug": "janitor-sentinel",
+      "name": "Janitor Sentinel",
+      "verified_owner": false,
+      "role_hints": [
+        "security",
+        "workflow"
+      ]
+    },
+    {
+      "id": 26101,
+      "slug": "jeikin-accessibility",
+      "name": "Jeikin Accessibility",
+      "verified_owner": false,
+      "role_hints": [
+        "security",
+        "community"
+      ]
+    },
+    {
+      "id": 10956,
+      "slug": "jellybeanbot",
+      "name": "JellyBeanBot",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 16433,
+      "slug": "jenres",
+      "name": "JENRES",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 24099,
+      "slug": "jet-admin",
+      "name": "Jet Admin",
+      "verified_owner": true,
+      "role_hints": []
     },
     {
       "id": 21964,
@@ -3272,6 +5790,13 @@
       ]
     },
     {
+      "id": 4644,
+      "slug": "jitbit-helpdesk",
+      "name": "Jitbit HelpDesk",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 15402,
       "slug": "join-buzz",
       "name": "Join Buzz",
@@ -3279,6 +5804,13 @@
       "role_hints": [
         "community"
       ]
+    },
+    {
+      "id": 19399,
+      "slug": "joyn-one",
+      "name": "joyn.one",
+      "verified_owner": true,
+      "role_hints": []
     },
     {
       "id": 5678,
@@ -3298,11 +5830,67 @@
       ]
     },
     {
+      "id": 14809,
+      "slug": "kahu-app",
+      "name": "Kahu.app",
+      "verified_owner": true,
+      "role_hints": [
+        "security",
+        "dependency"
+      ]
+    },
+    {
       "id": 18303,
       "slug": "kaizen-bot",
       "name": "Kaizen Bot",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 13054,
+      "slug": "kapspire",
+      "name": "Kapspire",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 17703,
+      "slug": "kapybro",
+      "name": "Kapybro",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 13060,
+      "slug": "kata-by-dreamteam",
+      "name": "KATA by DreamTeam",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 23893,
+      "slug": "kawach-ai",
+      "name": "Kawach.AI",
+      "verified_owner": true,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 25515,
+      "slug": "keboola",
+      "name": "Keboola",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
     },
     {
       "id": 7783,
@@ -3376,10 +5964,36 @@
       ]
     },
     {
+      "id": 27090,
+      "slug": "kintsugibot",
+      "name": "KintsugiBot",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 15975,
+      "slug": "kitesuite",
+      "name": "KiteSuite",
+      "verified_owner": false,
+      "role_hints": [
+        "project"
+      ]
+    },
+    {
       "id": 3546,
       "slug": "kiwi-tcms",
       "name": "Kiwi TCMS",
       "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 24662,
+      "slug": "klara-for-github-projects",
+      "name": "Klara\u2665 for GitHub Projects",
+      "verified_owner": false,
       "role_hints": []
     },
     {
@@ -3389,6 +6003,40 @@
       "verified_owner": true,
       "role_hints": [
         "coordinator"
+      ]
+    },
+    {
+      "id": 11560,
+      "slug": "knotters-bot",
+      "name": "Knotters Bot",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 25477,
+      "slug": "knowloom",
+      "name": "KnowLoom",
+      "verified_owner": false,
+      "role_hints": [
+        "docs"
+      ]
+    },
+    {
+      "id": 26347,
+      "slug": "koalr",
+      "name": "Koalr",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
+      "id": 26438,
+      "slug": "koalr-app",
+      "name": "Koalr App",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
       ]
     },
     {
@@ -3421,6 +6069,16 @@
       ]
     },
     {
+      "id": 26313,
+      "slug": "korekt-ai",
+      "name": "Korekt AI",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "security"
+      ]
+    },
+    {
       "id": 21508,
       "slug": "kusari-inspector",
       "name": "Kusari Inspector",
@@ -3446,6 +6104,26 @@
       ]
     },
     {
+      "id": 22834,
+      "slug": "lambdatest-hyperexecute",
+      "name": "LambdaTest HyperExecute",
+      "verified_owner": true,
+      "role_hints": [
+        "security",
+        "workflow",
+        "community"
+      ]
+    },
+    {
+      "id": 14455,
+      "slug": "lancer-extension",
+      "name": "lancer-extension",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 19228,
       "slug": "lapdev-cloud",
       "name": "Lapdev Cloud",
@@ -3458,6 +6136,16 @@
       "name": "CloudBees Smart Tests",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 28344,
+      "slug": "launchbrightly",
+      "name": "LaunchBrightly",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "workflow"
+      ]
     },
     {
       "id": 28339,
@@ -3495,12 +6183,63 @@
       ]
     },
     {
+      "id": 13659,
+      "slug": "leavemealoneapp",
+      "name": "LeaveMeAloneApp",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 8568,
+      "slug": "leet-hub",
+      "name": "Leet Hub",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 19887,
+      "slug": "leetbot-v2",
+      "name": "LeetBot-V2",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 24689,
+      "slug": "leftsize",
+      "name": "LeftSize",
+      "verified_owner": true,
+      "role_hints": [
+        "security",
+        "community"
+      ]
+    },
+    {
       "id": 12112,
       "slug": "lettranslatesync",
       "name": "lettranslateSync",
       "verified_owner": false,
       "role_hints": [
         "docs"
+      ]
+    },
+    {
+      "id": 25803,
+      "slug": "lgtm-pr-review",
+      "name": "LGTM PR Review",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
+      "id": 22206,
+      "slug": "licensable",
+      "name": "Licensable",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
       ]
     },
     {
@@ -3521,6 +6260,15 @@
       "verified_owner": false,
       "role_hints": [
         "docs"
+      ]
+    },
+    {
+      "id": 25901,
+      "slug": "lineai-agent",
+      "name": "lineai-agent",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator"
       ]
     },
     {
@@ -3552,6 +6300,43 @@
       "role_hints": []
     },
     {
+      "id": 30393,
+      "slug": "linkwright-for-jira",
+      "name": "Linkwright for Jira",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy",
+        "community"
+      ]
+    },
+    {
+      "id": 24697,
+      "slug": "lint-autofix-pro",
+      "name": "Lint Autofix Pro",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "quality",
+        "community"
+      ]
+    },
+    {
+      "id": 13287,
+      "slug": "linux-hint-bd",
+      "name": "Linux Hint BD",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 17643,
+      "slug": "livetechhelper-lth",
+      "name": "LiveTechHelper",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 19365,
       "slug": "llamapreview",
       "name": "LlamaPReview",
@@ -3570,6 +6355,26 @@
       ]
     },
     {
+      "id": 15538,
+      "slug": "localebadger",
+      "name": "LocaleBadger",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "docs"
+      ]
+    },
+    {
+      "id": 27306,
+      "slug": "localhero-ai",
+      "name": "Localhero.ai",
+      "verified_owner": false,
+      "role_hints": [
+        "docs",
+        "community"
+      ]
+    },
+    {
       "id": 8465,
       "slug": "localyzer-express",
       "name": "Localyzer Express",
@@ -3579,11 +6384,37 @@
       ]
     },
     {
+      "id": 23327,
+      "slug": "loci-agentic-ai",
+      "name": "LOCI Review",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 17446,
+      "slug": "logr-info",
+      "name": "logr",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 356,
       "slug": "logrocket",
       "name": "LogRocket",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 26077,
+      "slug": "looks-good-to-meow",
+      "name": "Looks Good To Meow",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "code"
+      ]
     },
     {
       "id": 10443,
@@ -3596,9 +6427,53 @@
       ]
     },
     {
+      "id": 23681,
+      "slug": "loopiq-compliance",
+      "name": "LoopIQ Compliance",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "security"
+      ]
+    },
+    {
+      "id": 26607,
+      "slug": "loopsignal",
+      "name": "LoopSignal ",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 26572,
       "slug": "lovablebot",
       "name": "LovableBot",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 26302,
+      "slug": "lumbergh-cloud",
+      "name": "Lumbergh Cloud",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
+      "id": 19252,
+      "slug": "luna-code-checker",
+      "name": "Luna Code Checker",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
+      "id": 19243,
+      "slug": "luna-html-fixer",
+      "name": "Luna HTML Fixer",
       "verified_owner": false,
       "role_hints": []
     },
@@ -3628,6 +6503,15 @@
       "verified_owner": false,
       "role_hints": [
         "quality"
+      ]
+    },
+    {
+      "id": 27409,
+      "slug": "mainline-ci-monitor",
+      "name": "Mainline CI Monitor",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
       ]
     },
     {
@@ -3665,12 +6549,88 @@
       ]
     },
     {
+      "id": 13771,
+      "slug": "mapdiffbot-dmm",
+      "name": "MapDiffBot-DMM",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 26461,
+      "slug": "markdownlm-code-review-ci-context-retrieval-based-on-your-documents",
+      "name": "MarkdownLM",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "workflow"
+      ]
+    },
+    {
+      "id": 27692,
+      "slug": "marpy-io",
+      "name": "MarPy.io",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
+      "id": 5918,
+      "slug": "mastermind-assistant",
+      "name": "Mastermind Assistant",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 16179,
+      "slug": "matatika-workspaces",
+      "name": "Matatika Workspaces",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 18873,
       "slug": "matillion-data-productivity-cloud-integration",
       "name": "Maia Integration",
       "verified_owner": false,
       "role_hints": [
         "workflow"
+      ]
+    },
+    {
+      "id": 26138,
+      "slug": "matrixreview",
+      "name": "MatrixReview",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
+      "id": 24937,
+      "slug": "mdgrok",
+      "name": "mdgrok",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 19216,
+      "slug": "mediumroast-for-github",
+      "name": "Mediumroast for GitHub",
+      "verified_owner": false,
+      "role_hints": [
+        "project"
+      ]
+    },
+    {
+      "id": 23425,
+      "slug": "meerai-reviewer",
+      "name": "MeerAI Reviewer",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
       ]
     },
     {
@@ -3686,6 +6646,23 @@
       "id": 6575,
       "slug": "memo-note-app",
       "name": "Memo Note App",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 28861,
+      "slug": "mendr-app",
+      "name": "Mendr App",
+      "verified_owner": false,
+      "role_hints": [
+        "dependency",
+        "community"
+      ]
+    },
+    {
+      "id": 25984,
+      "slug": "mento-book",
+      "name": "Mento Book",
       "verified_owner": false,
       "role_hints": []
     },
@@ -3744,6 +6721,15 @@
       ]
     },
     {
+      "id": 27863,
+      "slug": "mergeme-app",
+      "name": "MergeMe App",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 4687,
       "slug": "mergequeue",
       "name": "Aviator",
@@ -3762,6 +6748,15 @@
         "coordinator",
         "code",
         "community"
+      ]
+    },
+    {
+      "id": 26065,
+      "slug": "mergewhy",
+      "name": "MergeWhy",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
       ]
     },
     {
@@ -3799,6 +6794,17 @@
       "verified_owner": true,
       "role_hints": [
         "code"
+      ]
+    },
+    {
+      "id": 28055,
+      "slug": "microreview-ai-code-review",
+      "name": "MicroReview \u2013 AI Code Review",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "security",
+        "community"
       ]
     },
     {
@@ -3853,6 +6859,22 @@
       "role_hints": []
     },
     {
+      "id": 15978,
+      "slug": "middlewarehq",
+      "name": "MiddlewareHQ",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 22184,
+      "slug": "minder-by-custcodian",
+      "name": "Minder by Custcodian",
+      "verified_owner": true,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
       "id": 27808,
       "slug": "miro-agent-app",
       "name": "Miro Agent App",
@@ -3862,6 +6884,23 @@
       ]
     },
     {
+      "id": 29223,
+      "slug": "miro-github-connector",
+      "name": "Miro GitHub Connector",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 26537,
+      "slug": "mo-check",
+      "name": "Mo Check",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 8484,
       "slug": "mockend",
       "name": "Mockend",
@@ -3869,11 +6908,37 @@
       "role_hints": []
     },
     {
+      "id": 27228,
+      "slug": "mockzilla",
+      "name": "Mockzilla",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 7530,
+      "slug": "model-zoo",
+      "name": "Model Zoo",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy",
+        "docs"
+      ]
+    },
+    {
       "id": 602,
       "slug": "moesif-api-insights",
       "name": "Moesif API Analytics and Monetization",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 10238,
+      "slug": "mokuren-chrome-extension",
+      "name": "Mokuren chrome extension",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
     },
     {
       "id": 13971,
@@ -3901,12 +6966,31 @@
       ]
     },
     {
+      "id": 16236,
+      "slug": "monkedo",
+      "name": "Monkedo",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "workflow"
+      ]
+    },
+    {
       "id": 7041,
       "slug": "monocleai",
       "name": "MonocleAI",
       "verified_owner": false,
       "role_hints": [
         "security"
+      ]
+    },
+    {
+      "id": 11612,
+      "slug": "monopolis-cloud",
+      "name": "Monopolis (beta)",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator"
       ]
     },
     {
@@ -3921,6 +7005,41 @@
       "slug": "multitudesco",
       "name": "MultitudesCo",
       "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 17734,
+      "slug": "muzammilnewapp",
+      "name": "Code Notification",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 7999,
+      "slug": "my-acclaro-translations",
+      "name": "My Acclaro Translations",
+      "verified_owner": false,
+      "role_hints": [
+        "docs",
+        "community"
+      ]
+    },
+    {
+      "id": 8935,
+      "slug": "my-lenio",
+      "name": "My Lenio",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 13058,
+      "slug": "mydaypranav",
+      "name": "MyDayPranav",
+      "verified_owner": false,
       "role_hints": []
     },
     {
@@ -3981,12 +7100,44 @@
       ]
     },
     {
+      "id": 14017,
+      "slug": "neatro-retrospectives",
+      "name": "Neatro Retrospectives",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 19793,
+      "slug": "nemabot",
+      "name": "nemabot",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 17929,
+      "slug": "neraton",
+      "name": "neraton",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 20506,
       "slug": "new-relic-observability",
       "name": "New Relic Observability",
       "verified_owner": false,
       "role_hints": [
         "deploy"
+      ]
+    },
+    {
+      "id": 19555,
+      "slug": "new-space-integration",
+      "name": "new.space integration",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
       ]
     },
     {
@@ -3997,6 +7148,26 @@
       "role_hints": [
         "quality",
         "security"
+      ]
+    },
+    {
+      "id": 27934,
+      "slug": "nexupira",
+      "name": "NEXUPIRA",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "workflow"
+      ]
+    },
+    {
+      "id": 30646,
+      "slug": "ngram-ai",
+      "name": "ngram-ai",
+      "verified_owner": false,
+      "role_hints": [
+        "release",
+        "community"
       ]
     },
     {
@@ -4016,6 +7187,15 @@
       "role_hints": []
     },
     {
+      "id": 17395,
+      "slug": "nns-cdn-manager",
+      "name": "NNS CDN Manager",
+      "verified_owner": false,
+      "role_hints": [
+        "docs"
+      ]
+    },
+    {
       "id": 29697,
       "slug": "norma-by-quality-clouds",
       "name": "Norma by Quality Clouds",
@@ -4024,6 +7204,13 @@
         "quality",
         "community"
       ]
+    },
+    {
+      "id": 25502,
+      "slug": "noship-app",
+      "name": "noship-app",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 14848,
@@ -4037,6 +7224,15 @@
       "slug": "notifications-by-neat",
       "name": "Neat",
       "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 8189,
+      "slug": "notifunction-hosted-notification-microservices",
+      "name": "NotiFunction",
+      "verified_owner": false,
       "role_hints": [
         "community"
       ]
@@ -4059,6 +7255,15 @@
       "role_hints": []
     },
     {
+      "id": 15153,
+      "slug": "nudge-bot",
+      "name": "Nudge Bot",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 17858,
       "slug": "nudgify",
       "name": "Nudgify",
@@ -4069,6 +7274,32 @@
       "id": 9032,
       "slug": "oaslive",
       "name": "OasLive",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 28265,
+      "slug": "observeone-ci",
+      "name": "ObserveOne CI",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "community"
+      ]
+    },
+    {
+      "id": 22236,
+      "slug": "observepoint-integration",
+      "name": "ObservePoint Integration",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 20198,
+      "slug": "obsisync",
+      "name": "ObsiSync",
       "verified_owner": false,
       "role_hints": []
     },
@@ -4105,6 +7336,15 @@
       "verified_owner": true,
       "role_hints": [
         "community"
+      ]
+    },
+    {
+      "id": 12805,
+      "slug": "octodroidbuildservice",
+      "name": "OctodroidBuildService",
+      "verified_owner": false,
+      "role_hints": [
+        "release"
       ]
     },
     {
@@ -4165,12 +7405,28 @@
       ]
     },
     {
+      "id": 8823,
+      "slug": "octostats-scoreboard",
+      "name": "Octostats Analytics",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
       "id": 8135,
       "slug": "official-nx-cloud-app",
       "name": "Official Nx Cloud App",
       "verified_owner": true,
       "role_hints": [
         "workflow"
+      ]
+    },
+    {
+      "id": 25572,
+      "slug": "ogment-ai-platform",
+      "name": "Ogment AI Platform",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
       ]
     },
     {
@@ -4188,6 +7444,15 @@
       "role_hints": []
     },
     {
+      "id": 28456,
+      "slug": "olydi",
+      "name": "OLYDI",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
       "id": 12811,
       "slug": "onboardbase-secrets-manager",
       "name": "Onboardbase",
@@ -4197,11 +7462,53 @@
       ]
     },
     {
+      "id": 25488,
+      "slug": "one-horizon-app",
+      "name": "One Horizon App",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 17462,
+      "slug": "ones-com-github",
+      "name": "ONES.com + Github",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 12986,
+      "slug": "onesidebar",
+      "name": "OneSidebar",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 17327,
       "slug": "oobeya-dora-metrics",
       "name": "Oobeya | DORA Metrics",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 14203,
+      "slug": "oortfy",
+      "name": "Secure Guard",
+      "verified_owner": false,
+      "role_hints": [
+        "security",
+        "workflow"
+      ]
+    },
+    {
+      "id": 16598,
+      "slug": "open-buckets",
+      "name": "Open Buckets",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
     },
     {
       "id": 3827,
@@ -4218,11 +7525,81 @@
       "role_hints": []
     },
     {
+      "id": 19586,
+      "slug": "opencsg-starship",
+      "name": "OpenCSG-starship",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 27423,
+      "slug": "openmods-net-app",
+      "name": "OpenMods.net App",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 17133,
+      "slug": "opensca-saas-oauth",
+      "name": "OpenSCA SaaS OAuth",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
       "id": 17640,
       "slug": "opirebot",
       "name": "OpireBot",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 15846,
+      "slug": "opsly",
+      "name": "Opsly",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "deploy",
+        "docs"
+      ]
+    },
+    {
+      "id": 27528,
+      "slug": "optivio-copilot",
+      "name": "Optivio Copilot",
+      "verified_owner": false,
+      "role_hints": [
+        "project"
+      ]
+    },
+    {
+      "id": 23361,
+      "slug": "orange-pro-ai",
+      "name": "OrangePro.AI",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 7116,
+      "slug": "orwell-app",
+      "name": "Orwell app",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 28921,
+      "slug": "ossintel",
+      "name": "OSSIntel",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
     },
     {
       "id": 28875,
@@ -4259,6 +7636,25 @@
       "role_hints": []
     },
     {
+      "id": 23847,
+      "slug": "overmind-github-app",
+      "name": "Overmind Github App",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
+      "id": 18717,
+      "slug": "package-v",
+      "name": "Package V",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "release"
+      ]
+    },
+    {
       "id": 27836,
       "slug": "packfiles-agent",
       "name": "Packfiles Agent",
@@ -4286,6 +7682,15 @@
       "role_hints": []
     },
     {
+      "id": 15130,
+      "slug": "packjguard",
+      "name": "PackjGuard",
+      "verified_owner": false,
+      "role_hints": [
+        "dependency"
+      ]
+    },
+    {
       "id": 614,
       "slug": "pageclip",
       "name": "Pageclip",
@@ -4306,6 +7711,38 @@
       "verified_owner": false,
       "role_hints": [
         "coordinator"
+      ]
+    },
+    {
+      "id": 12247,
+      "slug": "pagina-de-dividas-sobre-tecnologia",
+      "name": "P\u00e1gina de d\u00edvidas sobre tecnologia ",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 14598,
+      "slug": "pairbot",
+      "name": "pairbot",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 16114,
+      "slug": "panaptico",
+      "name": "Panaptico",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 7189,
+      "slug": "pandium",
+      "name": "Pandium",
+      "verified_owner": false,
+      "role_hints": [
+        "release"
       ]
     },
     {
@@ -4336,6 +7773,15 @@
       ]
     },
     {
+      "id": 25869,
+      "slug": "patchd-dev",
+      "name": "patchd.dev",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
       "id": 8355,
       "slug": "paul-the-alien",
       "name": "Paul The Alien",
@@ -4357,6 +7803,24 @@
       "name": "PDDON",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 11477,
+      "slug": "pdf-automation-server-for-linux",
+      "name": "PDF Automation Server for Linux",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 11476,
+      "slug": "pdf-automation-server-for-macos",
+      "name": "PDF Automation Server for macOS",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
     },
     {
       "id": 11456,
@@ -4403,11 +7867,30 @@
       "role_hints": []
     },
     {
+      "id": 18327,
+      "slug": "peaku-ai-analytics",
+      "name": "PeakU AI analytics",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "quality"
+      ]
+    },
+    {
       "id": 10306,
       "slug": "peergraph",
       "name": "PeerGraph",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 27125,
+      "slug": "penqwin",
+      "name": "Penqwin",
+      "verified_owner": false,
+      "role_hints": [
+        "docs"
+      ]
     },
     {
       "id": 1228,
@@ -4420,6 +7903,15 @@
       ]
     },
     {
+      "id": 92,
+      "slug": "percy",
+      "name": "Percy",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 7335,
       "slug": "performancetestingbot",
       "name": "Performance Testing Bot",
@@ -4429,11 +7921,39 @@
       ]
     },
     {
+      "id": 17143,
+      "slug": "persana-ai-github-leads-uncover-stargazers-contacts-personalized-emails-company-lead-enrichment",
+      "name": "Persana AI: GitHub Leads \u2013 Uncover Stargazers' Contacts, Personalized Emails & Company & Lead Enrichment",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 8817,
       "slug": "persona-features-bot",
       "name": "Persona Features bot",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 25162,
+      "slug": "pervaziv-ai-code-review",
+      "name": "Pervaziv AI Code Review",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "code",
+        "security",
+        "community"
+      ]
+    },
+    {
+      "id": 7407,
+      "slug": "phantomcop",
+      "name": "PhantomCop",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
     },
     {
       "id": 25705,
@@ -4443,6 +7963,13 @@
       "role_hints": [
         "code"
       ]
+    },
+    {
+      "id": 14349,
+      "slug": "phi-network-login",
+      "name": "PHI Network Login",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 13965,
@@ -4473,6 +8000,33 @@
       ]
     },
     {
+      "id": 9443,
+      "slug": "pingsafe-ai",
+      "name": "PingSafe",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 18535,
+      "slug": "pippy-app",
+      "name": "pippy app",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 25718,
+      "slug": "planversion",
+      "name": "PlanVersion",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
       "id": 16269,
       "slug": "planyway-for-github",
       "name": "Planyway for GitHub",
@@ -4488,6 +8042,15 @@
       "verified_owner": true,
       "role_hints": [
         "security"
+      ]
+    },
+    {
+      "id": 12649,
+      "slug": "plt-hardware-ci",
+      "name": "PLT Hardware CI",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
       ]
     },
     {
@@ -4517,6 +8080,15 @@
       ]
     },
     {
+      "id": 29583,
+      "slug": "pointwise-estimation",
+      "name": "Pointwise Estimation",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 14302,
       "slug": "polymer-dlp-for-github",
       "name": "Polymer DLP for GitHub",
@@ -4525,6 +8097,31 @@
         "coordinator",
         "security"
       ]
+    },
+    {
+      "id": 14365,
+      "slug": "portable-reputation-test",
+      "name": "Portable Reputation (Test)",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 23067,
+      "slug": "postman-connector",
+      "name": "Postman",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "workflow",
+        "community"
+      ]
+    },
+    {
+      "id": 30436,
+      "slug": "power-platform-ghe-connector",
+      "name": "Power Platform GitHub Connector",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 23095,
@@ -4542,6 +8139,15 @@
       "name": "PowerShell for GitHub",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 27672,
+      "slug": "pr-autopilot",
+      "name": "PR Autopilot",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
     },
     {
       "id": 11342,
@@ -4572,6 +8178,27 @@
       ]
     },
     {
+      "id": 23884,
+      "slug": "pr-guardian-ai",
+      "name": "PR Guardian AI",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "quality",
+        "community"
+      ]
+    },
+    {
+      "id": 23903,
+      "slug": "pr-insights-tagger",
+      "name": "PR Insights Tagger",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
       "id": 4554,
       "slug": "pr-label-enforcer",
       "name": "PR Label Enforcer",
@@ -4593,6 +8220,15 @@
       "role_hints": []
     },
     {
+      "id": 27726,
+      "slug": "pr-quorum",
+      "name": "PR Quorum",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 5053,
       "slug": "pr-scheduler",
       "name": "PR Scheduler",
@@ -4610,6 +8246,20 @@
       ]
     },
     {
+      "id": 26651,
+      "slug": "prbeliefs",
+      "name": "PRBeliefs",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 22402,
+      "slug": "prcade-reviews",
+      "name": "PRcade Reviews",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 6756,
       "slug": "prclbot-automate-your-pull-requests-to-changelogs-generation-flow",
       "name": "Changelogg",
@@ -4618,6 +8268,13 @@
         "coordinator",
         "release"
       ]
+    },
+    {
+      "id": 26478,
+      "slug": "prdraft",
+      "name": "PRDraft",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 9099,
@@ -4658,6 +8315,40 @@
       ]
     },
     {
+      "id": 25634,
+      "slug": "precogsai",
+      "name": "PrecogsAI",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 20331,
+      "slug": "prevent-public-repos-2025",
+      "name": "prevent-public-repos-2025",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 28649,
+      "slug": "prflow-for-slack",
+      "name": "PRFlow for Slack",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 6422,
+      "slug": "prhero",
+      "name": "PRHero",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 11060,
       "slug": "prisma-cloud-code-security",
       "name": "Prisma Cloud Code Security",
@@ -4665,6 +8356,15 @@
       "role_hints": [
         "security",
         "workflow"
+      ]
+    },
+    {
+      "id": 26391,
+      "slug": "prismai-reviewer",
+      "name": "PRismAI-Reviewer",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
       ]
     },
     {
@@ -4703,6 +8403,16 @@
       ]
     },
     {
+      "id": 27388,
+      "slug": "prmergesafe",
+      "name": "PRMergeSafe",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "security"
+      ]
+    },
+    {
       "id": 19046,
       "slug": "probackup-for-github",
       "name": "ProBackup for GitHub",
@@ -4712,9 +8422,96 @@
       ]
     },
     {
+      "id": 27700,
+      "slug": "prodpad",
+      "name": "ProdPad",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 20487,
+      "slug": "product-env",
+      "name": "Product Env",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 11820,
+      "slug": "productmotion-github",
+      "name": "Productmotion Github",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 13549,
+      "slug": "progress-logger",
+      "name": "Progress Logger",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 15484,
+      "slug": "promanager-best-productivity-tool",
+      "name": "ProManager : Best productivity tool",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 26585,
       "slug": "promptql-github",
       "name": "PromptQL GitHub",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 26332,
+      "slug": "promptship-dev",
+      "name": "PromptShip.dev",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
+      "id": 21624,
+      "slug": "prosecurelabs",
+      "name": "Prosecurelabs",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "quality",
+        "security",
+        "workflow"
+      ]
+    },
+    {
+      "id": 15617,
+      "slug": "proven-cloud-login",
+      "name": "Proven Cloud - Login",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 15783,
+      "slug": "prplex",
+      "name": "prplex",
+      "verified_owner": true,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
+      "id": 26404,
+      "slug": "prsage",
+      "name": "PRsage",
       "verified_owner": false,
       "role_hints": [
         "community"
@@ -4786,6 +8583,16 @@
       ]
     },
     {
+      "id": 26518,
+      "slug": "pull-review-for-slack",
+      "name": "Pull Review for Slack",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "community"
+      ]
+    },
+    {
       "id": 3919,
       "slug": "pullapprove",
       "name": "PullApprove v3",
@@ -4803,6 +8610,15 @@
       "role_hints": [
         "code",
         "community"
+      ]
+    },
+    {
+      "id": 18931,
+      "slug": "pullgeniusai",
+      "name": "PullGeniusAI",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
       ]
     },
     {
@@ -4842,11 +8658,27 @@
       ]
     },
     {
+      "id": 25031,
+      "slug": "pullz-app",
+      "name": "PullZ App",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 17519,
       "slug": "pumble-github",
       "name": "Pumble + GitHub",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 27798,
+      "slug": "push-to-display",
+      "name": "Push To Display",
+      "verified_owner": false,
+      "role_hints": [
+        "docs"
+      ]
     },
     {
       "id": 11146,
@@ -4856,11 +8688,65 @@
       "role_hints": []
     },
     {
+      "id": 20340,
+      "slug": "pushtoprod-ai",
+      "name": "PushToProd.ai",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "docs"
+      ]
+    },
+    {
+      "id": 13436,
+      "slug": "pydantic-hooky",
+      "name": "Pydantic Hooky",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 24241,
+      "slug": "pyscn-bot",
+      "name": "Polyscan App",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "quality"
+      ]
+    },
+    {
+      "id": 27827,
+      "slug": "qaonfire",
+      "name": "QaOnFire",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 11358,
       "slug": "qase-testops",
       "name": "Qase TestOps",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 12670,
+      "slug": "qconnect-app",
+      "name": "QConnect App",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
+      "id": 24259,
+      "slug": "qe-sentinel",
+      "name": "QE Sentinel",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
     },
     {
       "id": 18907,
@@ -4907,6 +8793,26 @@
       "role_hints": []
     },
     {
+      "id": 21638,
+      "slug": "quickhunt-tool",
+      "name": "quickhunt-tool",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "project",
+        "community"
+      ]
+    },
+    {
+      "id": 28146,
+      "slug": "quietmerge",
+      "name": "QuietMerge",
+      "verified_owner": false,
+      "role_hints": [
+        "dependency"
+      ]
+    },
+    {
       "id": 11011,
       "slug": "quine-bot",
       "name": "quine-bot",
@@ -4914,6 +8820,13 @@
       "role_hints": [
         "community"
       ]
+    },
+    {
+      "id": 8317,
+      "slug": "quod-ai",
+      "name": "Quod AI",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 9587,
@@ -4932,6 +8845,34 @@
       "role_hints": []
     },
     {
+      "id": 8376,
+      "slug": "qvault",
+      "name": "Boot.dev",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 19215,
+      "slug": "raiden-safecodecore",
+      "name": "Review My Code",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "quality",
+        "security"
+      ]
+    },
+    {
+      "id": 25727,
+      "slug": "rail-debug",
+      "name": "Rail Debug",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "workflow"
+      ]
+    },
+    {
       "id": 28484,
       "slug": "rams-design-review",
       "name": "Rams Design Review",
@@ -4948,10 +8889,42 @@
       "role_hints": []
     },
     {
+      "id": 16665,
+      "slug": "rapido-companion-for-salesforce-devops",
+      "name": "Rapido Companion for Salesforce DevOps",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 19602,
+      "slug": "rapticore-cloud",
+      "name": "Rapticore Cloud",
+      "verified_owner": true,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
+      "id": 16610,
+      "slug": "re-facto",
+      "name": "Re-Facto",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 15121,
       "slug": "readme-micro",
       "name": "ReadMe Micro",
       "verified_owner": true,
+      "role_hints": [
+        "docs"
+      ]
+    },
+    {
+      "id": 15710,
+      "slug": "recontent-app",
+      "name": "Recontent.app",
+      "verified_owner": false,
       "role_hints": [
         "docs"
       ]
@@ -4964,6 +8937,28 @@
       "role_hints": []
     },
     {
+      "id": 21325,
+      "slug": "refacto-ai-precise-ai-code-review",
+      "name": "Refacto.ai: Precise AI Code Review",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "code",
+        "quality",
+        "security",
+        "community"
+      ]
+    },
+    {
+      "id": 15983,
+      "slug": "refactory-analyze-pr-refactor-functions-write-tests-create-documentations",
+      "name": "Refactory - PR Assistant",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
       "id": 6532,
       "slug": "reflectionbot",
       "name": "ReflectionBot",
@@ -4971,6 +8966,13 @@
       "role_hints": [
         "docs"
       ]
+    },
+    {
+      "id": 14984,
+      "slug": "regov-repo-management",
+      "name": "Regov - Repo Management",
+      "verified_owner": true,
+      "role_hints": []
     },
     {
       "id": 26226,
@@ -4994,6 +8996,15 @@
       "name": "Releasy Semantic",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 16479,
+      "slug": "remindersbot",
+      "name": "RemindersBot",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
     },
     {
       "id": 4937,
@@ -5026,12 +9037,29 @@
       ]
     },
     {
+      "id": 28328,
+      "slug": "replokit",
+      "name": "Replokit",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 6986,
       "slug": "repman-php-repository-manager",
       "name": "Repman - PHP Repository Manager",
       "verified_owner": false,
       "role_hints": [
         "dependency"
+      ]
+    },
+    {
+      "id": 20029,
+      "slug": "repo-command",
+      "name": "Repo Command",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "repository"
       ]
     },
     {
@@ -5072,6 +9100,15 @@
       ]
     },
     {
+      "id": 27988,
+      "slug": "repoguard-ifecodes",
+      "name": "RepoGuard-IfeCodes",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
       "id": 16640,
       "slug": "repohistory",
       "name": "Repohistory",
@@ -5093,6 +9130,13 @@
       "role_hints": [
         "community"
       ]
+    },
+    {
+      "id": 26357,
+      "slug": "repopulseai",
+      "name": "RepoPulseAI",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 8360,
@@ -5121,11 +9165,47 @@
       ]
     },
     {
+      "id": 24682,
+      "slug": "reposignal-app",
+      "name": "Reposignal App",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 18449,
+      "slug": "repository-guard",
+      "name": "Repository Guard",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 27279,
+      "slug": "repowave-dev-tool",
+      "name": "repowave-dev-tool",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 27475,
       "slug": "repowise-bot",
       "name": "Repowise Bot",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 26232,
+      "slug": "repowrit",
+      "name": "RepoWrit",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy",
+        "docs"
+      ]
     },
     {
       "id": 15424,
@@ -5139,6 +9219,27 @@
       ]
     },
     {
+      "id": 27755,
+      "slug": "resummit-ai",
+      "name": "Resummit.ai",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 15334,
+      "slug": "revelo-team-analytics",
+      "name": "Revelo Team Analytics",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 24488,
+      "slug": "revieko-architecture-drift-radar",
+      "name": "Revieko \u2013 Architecture Drift Radar",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 1795,
       "slug": "review-dino",
       "name": "Review Dino",
@@ -5149,6 +9250,13 @@
       "id": 16275,
       "slug": "review-gpt",
       "name": "CodeReviewBot.AI",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 13590,
+      "slug": "review-lens",
+      "name": "Review Lens",
       "verified_owner": false,
       "role_hints": []
     },
@@ -5170,6 +9278,15 @@
       "role_hints": []
     },
     {
+      "id": 18407,
+      "slug": "revive-code-bot",
+      "name": "revive-code-bot",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 4836,
       "slug": "revuers",
       "name": "revuers",
@@ -5179,12 +9296,80 @@
       ]
     },
     {
+      "id": 26595,
+      "slug": "revvu-ai",
+      "name": "Revvu AI",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "code",
+        "community"
+      ]
+    },
+    {
+      "id": 16607,
+      "slug": "rewatch-for-github",
+      "name": "Rewatch for GitHub",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 9619,
+      "slug": "rezensent-app",
+      "name": "Rezensent App",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 14742,
       "slug": "rezonate-connector",
       "name": "Silverfort Security",
       "verified_owner": true,
       "role_hints": [
         "security"
+      ]
+    },
+    {
+      "id": 14898,
+      "slug": "rezonate-identity-security",
+      "name": "RZ-SEC (Legacy)",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 15421,
+      "slug": "rh-internal-backstage-scaffolder",
+      "name": "RH Internal Backstage Scaffolder",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 25994,
+      "slug": "riftcheck",
+      "name": "RiftCheck",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 26603,
+      "slug": "roastmycode-ai",
+      "name": "RoastMyCode.ai",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
+      "id": 22369,
+      "slug": "rockety-io",
+      "name": "Rockety.io",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
       ]
     },
     {
@@ -5207,6 +9392,26 @@
       ]
     },
     {
+      "id": 27494,
+      "slug": "roubo-for-github",
+      "name": "Roubo for GitHub",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "code",
+        "community"
+      ]
+    },
+    {
+      "id": 20888,
+      "slug": "rtm-integration",
+      "name": "RTM integration",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
       "id": 8273,
       "slug": "rubocop-auto-fixer",
       "name": "RuboCop Auto Fixer",
@@ -5220,6 +9425,17 @@
       "verified_owner": true,
       "role_hints": [
         "workflow"
+      ]
+    },
+    {
+      "id": 4324,
+      "slug": "rultor-com",
+      "name": "Rultor.com",
+      "verified_owner": false,
+      "role_hints": [
+        "release",
+        "deploy",
+        "community"
       ]
     },
     {
@@ -5239,6 +9455,35 @@
       ]
     },
     {
+      "id": 25813,
+      "slug": "runenv-inject-secrets-at-runtime",
+      "name": "Runenv - inject secrets at runtime",
+      "verified_owner": false,
+      "role_hints": [
+        "security",
+        "deploy"
+      ]
+    },
+    {
+      "id": 20136,
+      "slug": "runnex-dev",
+      "name": "Runnex.dev",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 19790,
+      "slug": "runprbot",
+      "name": "pulls",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
       "id": 14440,
       "slug": "sadaivci",
       "name": "SadaivCI",
@@ -5251,6 +9496,15 @@
       "name": "SafeDep",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 20258,
+      "slug": "saldor-ai",
+      "name": "Saldor",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
     },
     {
       "id": 16822,
@@ -5267,6 +9521,33 @@
       "role_hints": []
     },
     {
+      "id": 19716,
+      "slug": "satorici",
+      "name": "SatoriCI",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "quality"
+      ]
+    },
+    {
+      "id": 13877,
+      "slug": "save-app-token-to-secrets",
+      "name": "Save App Token to Secrets",
+      "verified_owner": false,
+      "role_hints": [
+        "security",
+        "workflow"
+      ]
+    },
+    {
+      "id": 16706,
+      "slug": "sbom-sh-easy-creating-vuln-scanning-and-sharing-of-sboms",
+      "name": "sbom.sh - Easy creating, vuln scanning and sharing of SBOMs.",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 13218,
       "slug": "scalr-io",
       "name": "scalr.io",
@@ -5279,6 +9560,24 @@
       "name": "scanoss.app",
       "verified_owner": true,
       "role_hints": []
+    },
+    {
+      "id": 1177,
+      "slug": "scantist-sca",
+      "name": "Scantist DevSecOps",
+      "verified_owner": true,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 16945,
+      "slug": "schemata-app",
+      "name": "schemata-app",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
     },
     {
       "id": 14379,
@@ -5315,12 +9614,48 @@
       ]
     },
     {
+      "id": 10039,
+      "slug": "scuba-log-collector",
+      "name": "Scuba Log Collector",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 21770,
+      "slug": "sdlc-genius",
+      "name": "SDLC Genius",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 16726,
       "slug": "seal-security-bot",
       "name": "Seal Security Bot",
       "verified_owner": true,
       "role_hints": [
         "security"
+      ]
+    },
+    {
+      "id": 25466,
+      "slug": "searchfit-ai",
+      "name": "SearchFIT.ai",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 24002,
+      "slug": "secuardenai",
+      "name": "SecuardenAI",
+      "verified_owner": true,
+      "role_hints": [
+        "security",
+        "community"
       ]
     },
     {
@@ -5352,6 +9687,16 @@
       "verified_owner": false,
       "role_hints": [
         "security"
+      ]
+    },
+    {
+      "id": 9452,
+      "slug": "self-xdsd",
+      "name": "Self XDSD",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "project"
       ]
     },
     {
@@ -5399,6 +9744,31 @@
       ]
     },
     {
+      "id": 16235,
+      "slug": "sentinelus",
+      "name": "Sentinelus",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
+      "id": 18879,
+      "slug": "sentry-vine",
+      "name": "Sentry-Vine",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 27048,
+      "slug": "seoguard",
+      "name": "SEOCode",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 4784,
       "slug": "series-ci",
       "name": "seriesci",
@@ -5406,6 +9776,23 @@
       "role_hints": [
         "workflow"
       ]
+    },
+    {
+      "id": 27870,
+      "slug": "service-desk-project-sync",
+      "name": "Service Desk & Project Sync",
+      "verified_owner": true,
+      "role_hints": [
+        "project",
+        "community"
+      ]
+    },
+    {
+      "id": 18478,
+      "slug": "sgnl-for-github",
+      "name": "SGNL for GitHub",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 7654,
@@ -5422,6 +9809,35 @@
       "role_hints": [
         "workflow",
         "deploy"
+      ]
+    },
+    {
+      "id": 28326,
+      "slug": "shipguarde",
+      "name": "ShipGuarde",
+      "verified_owner": false,
+      "role_hints": [
+        "release"
+      ]
+    },
+    {
+      "id": 26199,
+      "slug": "shiplogs",
+      "name": "ShipLogs",
+      "verified_owner": false,
+      "role_hints": [
+        "release",
+        "community"
+      ]
+    },
+    {
+      "id": 26700,
+      "slug": "shiprelay-app",
+      "name": "ShipRelay App",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "release"
       ]
     },
     {
@@ -5455,6 +9871,50 @@
       ]
     },
     {
+      "id": 28388,
+      "slug": "sieve-by-fendora",
+      "name": "Sieve by Fendora",
+      "verified_owner": false,
+      "role_hints": [
+        "security",
+        "community"
+      ]
+    },
+    {
+      "id": 25606,
+      "slug": "sigil-security-bot",
+      "name": "Sigil Security Bot",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "security",
+        "dependency"
+      ]
+    },
+    {
+      "id": 19669,
+      "slug": "sigtech-github-integration",
+      "name": "SigTech GitHub Integration",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 23825,
+      "slug": "silverfort-secret-scannning",
+      "name": "Silverfort - Secret Scannning",
+      "verified_owner": true,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 14030,
+      "slug": "simeon-cloud-development",
+      "name": "Simeon Cloud Development",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 10901,
       "slug": "simplab-integration",
       "name": "Simplab Integration",
@@ -5467,6 +9927,15 @@
       "name": "Simple discord bot",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 7607,
+      "slug": "simple-ops-peformance-uptime-monitoring",
+      "name": "SimpleOps - Performance, Uptime & Web Vitals Monitoring",
+      "verified_owner": true,
+      "role_hints": [
+        "deploy"
+      ]
     },
     {
       "id": 19085,
@@ -5498,6 +9967,24 @@
       ]
     },
     {
+      "id": 18845,
+      "slug": "simplr-business-suite",
+      "name": "Simplr Business Suite",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 16369,
+      "slug": "size-labels-and-jira-links",
+      "name": "Pull Request Size Labels and Jira Links",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "code",
+        "community"
+      ]
+    },
+    {
       "id": 4680,
       "slug": "size-plugin",
       "name": "Size Plugin",
@@ -5519,9 +10006,25 @@
       "role_hints": []
     },
     {
+      "id": 14074,
+      "slug": "skywre",
+      "name": "skywre",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
       "id": 1478,
       "slug": "slack-github",
       "name": "Slack + GitHub",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 8139,
+      "slug": "slapdash",
+      "name": "Slapdash",
       "verified_owner": true,
       "role_hints": []
     },
@@ -5531,6 +10034,16 @@
       "name": "Slash Command",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 12910,
+      "slug": "slashkudos",
+      "name": "slashkudos",
+      "verified_owner": true,
+      "role_hints": [
+        "workflow",
+        "community"
+      ]
     },
     {
       "id": 8515,
@@ -5558,6 +10071,54 @@
       "role_hints": [
         "docs",
         "community"
+      ]
+    },
+    {
+      "id": 24551,
+      "slug": "slopweaver",
+      "name": "SlopWeaver",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 20182,
+      "slug": "smythos",
+      "name": "SmythOs",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 24865,
+      "slug": "snapdeploy-app",
+      "name": "Snapdeploy-app",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "deploy"
+      ]
+    },
+    {
+      "id": 27372,
+      "slug": "snipara",
+      "name": "Snipara",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "code"
+      ]
+    },
+    {
+      "id": 19180,
+      "slug": "snippie-for-macos",
+      "name": "Snippie for macOS",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "workflow"
       ]
     },
     {
@@ -5639,6 +10200,33 @@
       ]
     },
     {
+      "id": 25460,
+      "slug": "solsentinel-io",
+      "name": "solSentinel.io",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "security",
+        "community"
+      ]
+    },
+    {
+      "id": 23826,
+      "slug": "solve-bug",
+      "name": "FixBugs",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 27860,
+      "slug": "solvin-ai",
+      "name": "Solvin AI",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 1581,
       "slug": "sonarcloud",
       "name": "SonarQube Cloud",
@@ -5659,6 +10247,16 @@
       ]
     },
     {
+      "id": 28734,
+      "slug": "sorena-ai-for-github",
+      "name": "Sorena AI",
+      "verified_owner": true,
+      "role_hints": [
+        "security",
+        "workflow"
+      ]
+    },
+    {
       "id": 6587,
       "slug": "sourcery-ai",
       "name": "Sourcery",
@@ -5676,6 +10274,16 @@
       "role_hints": [
         "coordinator",
         "docs"
+      ]
+    },
+    {
+      "id": 21396,
+      "slug": "sourcetraq",
+      "name": "SourceTraq",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow",
+        "community"
       ]
     },
     {
@@ -5711,6 +10319,42 @@
       ]
     },
     {
+      "id": 31102,
+      "slug": "specgit-edit-github-docs-directly-in-your-browser-with-real-time-collaboration-rooms-and-obsidian-support",
+      "name": "specgit - Edit GitHub docs directly in your browser with real-time collaboration rooms and Obsidian support",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 27721,
+      "slug": "sphior-code",
+      "name": "SPHIOR CODE",
+      "verified_owner": false,
+      "role_hints": [
+        "security",
+        "community"
+      ]
+    },
+    {
+      "id": 23717,
+      "slug": "spikeprimegit",
+      "name": "SpikePrimeGit",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 14140,
+      "slug": "sprkl-reviewer",
+      "name": "Sprkl Reviewer",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "community"
+      ]
+    },
+    {
       "id": 12282,
       "slug": "sql-auto-optimization-postgres-mysql-mariadb-aurora",
       "name": "SQL Auto Optimization - Postgres/MySQL/MariaDB/Aurora",
@@ -5718,6 +10362,16 @@
       "role_hints": [
         "coordinator",
         "quality"
+      ]
+    },
+    {
+      "id": 18472,
+      "slug": "squadron-ai",
+      "name": "Squadron AI",
+      "verified_owner": true,
+      "role_hints": [
+        "code",
+        "community"
       ]
     },
     {
@@ -5737,6 +10391,15 @@
       ]
     },
     {
+      "id": 20105,
+      "slug": "stackblaze-deploy",
+      "name": "Stackblaze Deploy",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
       "id": 7110,
       "slug": "stacked-pull-requests",
       "name": "Stacked Pull Requests",
@@ -5744,6 +10407,15 @@
       "role_hints": [
         "code",
         "community"
+      ]
+    },
+    {
+      "id": 23657,
+      "slug": "stackguard-io",
+      "name": "stackguard-io",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
       ]
     },
     {
@@ -5814,6 +10486,36 @@
       "role_hints": []
     },
     {
+      "id": 16248,
+      "slug": "state-backed-machine-visualizer",
+      "name": "State Backed Machine Visualizer",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 16465,
+      "slug": "statussync-app",
+      "name": "Statussync App",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 9866,
+      "slug": "sticky-scanner",
+      "name": "Sticky Scanner",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 15162,
+      "slug": "stitchflow-for-github",
+      "name": "Stitchflow for GitHub",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 15548,
       "slug": "stivbot",
       "name": "stivbot",
@@ -5828,6 +10530,26 @@
       "name": "Strap",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 30176,
+      "slug": "striffs",
+      "name": "Striffs",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 19060,
+      "slug": "structuredbot",
+      "name": "StructuredBot",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "quality"
+      ]
     },
     {
       "id": 23551,
@@ -5855,11 +10577,50 @@
       "role_hints": []
     },
     {
+      "id": 17890,
+      "slug": "sudoviz",
+      "name": "Sudoviz",
+      "verified_owner": true,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 21629,
+      "slug": "summer-connector",
+      "name": "Summer Connector",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 26532,
+      "slug": "superagi",
+      "name": "SuperAGI",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 11743,
+      "slug": "superbeings-connector",
+      "name": "SuperBeings Connector",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 9688,
       "slug": "supershields",
       "name": "SuperShields",
       "verified_owner": false,
       "role_hints": []
+    },
+    {
+      "id": 232,
+      "slug": "supportbee",
+      "name": "SupportBee",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
     },
     {
       "id": 7231,
@@ -5875,6 +10636,24 @@
       "verified_owner": true,
       "role_hints": [
         "code"
+      ]
+    },
+    {
+      "id": 12136,
+      "slug": "sweetjab",
+      "name": "Sweetjab",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 15366,
+      "slug": "sweetr-dev",
+      "name": "sweetr.dev",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
       ]
     },
     {
@@ -5894,6 +10673,86 @@
       "role_hints": [
         "docs"
       ]
+    },
+    {
+      "id": 6809,
+      "slug": "swit-team-collaboration",
+      "name": "Swit Team collaboration",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 12536,
+      "slug": "sync-github-to-google-calendar",
+      "name": "Sync GitHub to Google Calendar",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 11993,
+      "slug": "sync-with-google-sheets",
+      "name": "Sync GitHub with Excel or Google Sheets",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 15550,
+      "slug": "syncdepot",
+      "name": "SyncDepot",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 18004,
+      "slug": "tability-for-github",
+      "name": "Tability for Github",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 18639,
+      "slug": "tagdebt-bot",
+      "name": "TagDebt bot",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 27538,
+      "slug": "tagline-agent",
+      "name": "Tagline Agent",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "release"
+      ]
+    },
+    {
+      "id": 12233,
+      "slug": "takemyapproval",
+      "name": "TakeMyApproval",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 27984,
+      "slug": "tana-for-github",
+      "name": "Tana for GitHub",
+      "verified_owner": false,
+      "role_hints": []
     },
     {
       "id": 7578,
@@ -5924,6 +10783,22 @@
       ]
     },
     {
+      "id": 25653,
+      "slug": "tasksmind",
+      "name": "TasksMind",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 27642,
+      "slug": "team-themoment-ai-harness-sync",
+      "name": "team.themoment-ai-harness-sync",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 3535,
       "slug": "teamhub",
       "name": "GitLive",
@@ -5938,6 +10813,40 @@
       "role_hints": [
         "code",
         "community"
+      ]
+    },
+    {
+      "id": 18070,
+      "slug": "teamtraceapp",
+      "name": "TeamTrace",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
+      "id": 18483,
+      "slug": "teamtracedev",
+      "name": "TeamTraceDev",
+      "verified_owner": false,
+      "role_hints": [
+        "deploy"
+      ]
+    },
+    {
+      "id": 10944,
+      "slug": "techierank-com",
+      "name": "TechieRank.com",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 15718,
+      "slug": "tegro-a-build-sdk",
+      "name": "Tegro a Build SDK",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
       ]
     },
     {
@@ -5973,6 +10882,13 @@
       ]
     },
     {
+      "id": 19440,
+      "slug": "termux-os",
+      "name": "termux-os",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 9010,
       "slug": "test-check-publisher",
       "name": "Test Check Publisher",
@@ -6003,6 +10919,15 @@
       "role_hints": [
         "coordinator",
         "community"
+      ]
+    },
+    {
+      "id": 13753,
+      "slug": "testkit-labs",
+      "name": "Testkit Labs",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
       ]
     },
     {
@@ -6047,6 +10972,42 @@
       "role_hints": []
     },
     {
+      "id": 20615,
+      "slug": "the-geoffrey",
+      "name": "The Geoffrey",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 26714,
+      "slug": "the-plumber-app",
+      "name": "The Plumber App",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 16348,
+      "slug": "theissue-ai",
+      "name": "theissue.ai",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 12255,
+      "slug": "threatkey",
+      "name": "ThreatKey",
+      "verified_owner": true,
+      "role_hints": [
+        "security",
+        "community"
+      ]
+    },
+    {
       "id": 13233,
       "slug": "threatrix",
       "name": "Threatrix",
@@ -6079,6 +11040,13 @@
       "role_hints": []
     },
     {
+      "id": 11288,
+      "slug": "time-intelligence-for-github",
+      "name": "ZeroTime for GitHub",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
       "id": 7091,
       "slug": "timely-time-tracking-and-planning",
       "name": "Timely - Time tracking and planning",
@@ -6089,9 +11057,25 @@
       ]
     },
     {
+      "id": 15911,
+      "slug": "tines",
+      "name": "Tines",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 8018,
       "slug": "tipit-bot",
       "name": "tipit bot ",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 19580,
+      "slug": "tiza-horario-escolar",
+      "name": "Tiza - Hor\u00e1rio Escolar",
       "verified_owner": false,
       "role_hints": []
     },
@@ -6124,9 +11108,41 @@
       ]
     },
     {
+      "id": 17353,
+      "slug": "todo-pr-checker",
+      "name": "Todo PR Checker",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 18922,
       "slug": "todoist-github-sync",
       "name": "Todoist<-Github Sync",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 14166,
+      "slug": "toodle-dev",
+      "name": "Toodle.dev",
+      "verified_owner": true,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
+      "id": 16825,
+      "slug": "torvalds-dev",
+      "name": "torvalds.dev",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 16341,
+      "slug": "tpm-ai",
+      "name": "TPM-AI",
       "verified_owner": false,
       "role_hints": []
     },
@@ -6148,6 +11164,15 @@
       "role_hints": [
         "coordinator",
         "code"
+      ]
+    },
+    {
+      "id": 23682,
+      "slug": "tracy-ai-code-analyzer",
+      "name": "Tracy - AI Code Analyzer",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
       ]
     },
     {
@@ -6180,6 +11205,15 @@
       ]
     },
     {
+      "id": 19846,
+      "slug": "trapi-ai",
+      "name": "Trapi-ai",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 4,
       "slug": "travis-ci",
       "name": "Travis CI",
@@ -6197,6 +11231,15 @@
       "role_hints": [
         "coordinator",
         "workflow"
+      ]
+    },
+    {
+      "id": 6869,
+      "slug": "trello-github-sync",
+      "name": "Sync GitHub with Trello",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
       ]
     },
     {
@@ -6218,12 +11261,56 @@
       ]
     },
     {
+      "id": 25815,
+      "slug": "triavo",
+      "name": "Triavo",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "community"
+      ]
+    },
+    {
+      "id": 2812,
+      "slug": "triggermesh",
+      "name": "TriggerMesh",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 7637,
+      "slug": "trnsltr",
+      "name": "trnsltr",
+      "verified_owner": false,
+      "role_hints": [
+        "docs"
+      ]
+    },
+    {
       "id": 12718,
       "slug": "truegit-app",
       "name": "Truegit App",
       "verified_owner": false,
       "role_hints": [
         "release"
+      ]
+    },
+    {
+      "id": 24720,
+      "slug": "trupositive-ai",
+      "name": "TruPositive AI",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 6900,
+      "slug": "trustinsoft-ci",
+      "name": "TrustInSoft CI",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "workflow",
+        "community"
       ]
     },
     {
@@ -6254,12 +11341,48 @@
       ]
     },
     {
+      "id": 27352,
+      "slug": "tzylo",
+      "name": "Tzylo",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "code",
+        "docs",
+        "community"
+      ]
+    },
+    {
+      "id": 14126,
+      "slug": "ubiquibot",
+      "name": "UbiquiBot",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 20433,
+      "slug": "ubiquity-os",
+      "name": "ubiquity-os",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 12171,
       "slug": "uffizzi-cloud",
       "name": "Uffizzi Cloud",
       "verified_owner": true,
       "role_hints": [
         "release"
+      ]
+    },
+    {
+      "id": 13928,
+      "slug": "uncode-review",
+      "name": "Uncode Review",
+      "verified_owner": false,
+      "role_hints": [
+        "code",
+        "community"
       ]
     },
     {
@@ -6306,10 +11429,27 @@
       "role_hints": []
     },
     {
+      "id": 22152,
+      "slug": "updates-dev",
+      "name": "Updates",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator",
+        "release"
+      ]
+    },
+    {
       "id": 15023,
       "slug": "upmaru-instellar",
       "name": "OpsMaru",
       "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 12295,
+      "slug": "userbase-app",
+      "name": "Userbase App",
+      "verified_owner": false,
       "role_hints": []
     },
     {
@@ -6322,10 +11462,24 @@
       ]
     },
     {
+      "id": 13683,
+      "slug": "valven-atlas",
+      "name": "Valven Atlas",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 15274,
       "slug": "vaunt-dev",
       "name": "Vaunt.Dev",
       "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 17485,
+      "slug": "velocityai-market-standard",
+      "name": "VelocityAI | Market Standard",
+      "verified_owner": false,
       "role_hints": []
     },
     {
@@ -6339,12 +11493,72 @@
       ]
     },
     {
+      "id": 25453,
+      "slug": "veritensor-ai-data-security",
+      "name": "Veritensor: AI & Data Security",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
+      "id": 21210,
+      "slug": "veritum-ai",
+      "name": "Veritum-AI",
+      "verified_owner": false,
+      "role_hints": [
+        "quality"
+      ]
+    },
+    {
+      "id": 27284,
+      "slug": "veriva-ai",
+      "name": "Veriva-AI",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 11373,
+      "slug": "vhub-ios",
+      "name": "vHub-iOS",
+      "verified_owner": false,
+      "role_hints": [
+        "code"
+      ]
+    },
+    {
+      "id": 21232,
+      "slug": "vibe-checkr",
+      "name": "vibe-checkr",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 10301,
       "slug": "viezly",
       "name": "Viezly",
       "verified_owner": true,
       "role_hints": [
         "dependency"
+      ]
+    },
+    {
+      "id": 28446,
+      "slug": "vigil-pr",
+      "name": "Vigil-PR",
+      "verified_owner": false,
+      "role_hints": [
+        "security",
+        "community"
+      ]
+    },
+    {
+      "id": 12300,
+      "slug": "vigil-secret-video-recorder",
+      "name": "Vigil: Background Video & Recorder",
+      "verified_owner": true,
+      "role_hints": [
+        "security"
       ]
     },
     {
@@ -6364,10 +11578,68 @@
       ]
     },
     {
+      "id": 14674,
+      "slug": "voltage-manager",
+      "name": "Voltage-Manager",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 25688,
+      "slug": "vouch-sh-eu",
+      "name": "Vouch.sh (EU)",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 25140,
+      "slug": "vouch-sh-us",
+      "name": "Vouch.sh (US)",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 13602,
       "slug": "vue-play-studio",
       "name": "Vue Play",
       "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 963,
+      "slug": "vuegg",
+      "name": "vuegg",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 18667,
+      "slug": "vulnetix",
+      "name": "Vulnesis Resolve",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 28061,
+      "slug": "vynix-agent",
+      "name": "Vynix Agent",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
+      "id": 25340,
+      "slug": "wafir-web-feedback-widget",
+      "name": "Wafir Web Feedback Widget",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 10556,
+      "slug": "waitlyst",
+      "name": "Waitlyst",
+      "verified_owner": false,
       "role_hints": []
     },
     {
@@ -6406,6 +11678,13 @@
       ]
     },
     {
+      "id": 13798,
+      "slug": "watermelon-for-vs-code",
+      "name": "Watermelon for VS Code",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
       "id": 10225,
       "slug": "watnwy",
       "name": "Watnwy",
@@ -6420,6 +11699,13 @@
       "role_hints": []
     },
     {
+      "id": 7529,
+      "slug": "wayscript",
+      "name": "WayScript",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 15589,
       "slug": "weaverse",
       "name": "Weaverse",
@@ -6431,6 +11717,29 @@
       "slug": "webhook-actions",
       "name": "Webhook Actions",
       "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 16258,
+      "slug": "webhook2-github-events-to-slack",
+      "name": "webhook2 - GitHub events to Slack",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 20746,
+      "slug": "wellcode-ai",
+      "name": "wellcode.ai",
+      "verified_owner": false,
+      "role_hints": [
+        "workflow"
+      ]
+    },
+    {
+      "id": 19776,
+      "slug": "wellcode-cli",
+      "name": "wellcode-cli",
+      "verified_owner": false,
       "role_hints": []
     },
     {
@@ -6470,6 +11779,27 @@
       ]
     },
     {
+      "id": 15820,
+      "slug": "whoowns",
+      "name": "whoowns",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 27493,
+      "slug": "whylog-decision-capture",
+      "name": "WhyLog - Decision Capture",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 18087,
+      "slug": "widgetgitboard",
+      "name": "WidgetGitBoard",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 1362,
       "slug": "wip",
       "name": "WIP",
@@ -6493,6 +11823,13 @@
       "role_hints": []
     },
     {
+      "id": 13040,
+      "slug": "woyanay-tigray-media",
+      "name": "Woyanay Tigray Media",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
       "id": 13619,
       "slug": "wp-package-editor",
       "name": "WP Package Editor",
@@ -6500,9 +11837,25 @@
       "role_hints": []
     },
     {
+      "id": 6361,
+      "slug": "wrike-github-sync",
+      "name": "Sync GitHub with Wrike",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 6988,
       "slug": "wxwork-github-webhook",
       "name": "wxwork github webhook",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 5296,
+      "slug": "xeno-app",
+      "name": "Xeno App",
       "verified_owner": false,
       "role_hints": []
     },
@@ -6516,9 +11869,46 @@
       ]
     },
     {
+      "id": 18596,
+      "slug": "xpander-ai",
+      "name": "xpander.ai",
+      "verified_owner": false,
+      "role_hints": [
+        "coordinator"
+      ]
+    },
+    {
       "id": 8562,
       "slug": "xrpl-bot",
       "name": "XRPL Bot",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 17421,
+      "slug": "xsyched-com-mygptinfo",
+      "name": "xSyched.com - MyGPTInfo",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 9935,
+      "slug": "xunit-reporter",
+      "name": "XUnit Reporter",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 15138,
+      "slug": "xygeni-sensor",
+      "name": "Xygeni Sensor",
+      "verified_owner": true,
+      "role_hints": []
+    },
+    {
+      "id": 27793,
+      "slug": "yamtam-engine",
+      "name": "YANA-AI",
       "verified_owner": false,
       "role_hints": []
     },
@@ -6532,9 +11922,41 @@
       ]
     },
     {
+      "id": 18442,
+      "slug": "yield-tech-hub",
+      "name": "Yield Tech Hub",
+      "verified_owner": false,
+      "role_hints": [
+        "docs"
+      ]
+    },
+    {
+      "id": 27852,
+      "slug": "youextractor",
+      "name": "youextractor",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 20553,
+      "slug": "zapounty",
+      "name": "Zapounty",
+      "verified_owner": false,
+      "role_hints": [
+        "community"
+      ]
+    },
+    {
       "id": 29641,
       "slug": "zed-by-zed-industries",
       "name": "Zed by Zed Industries",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 9453,
+      "slug": "zelt-for-github",
+      "name": "Zelt for Github",
       "verified_owner": false,
       "role_hints": []
     },
@@ -6581,6 +12003,29 @@
       "role_hints": []
     },
     {
+      "id": 14530,
+      "slug": "zooba-ai-app",
+      "name": "zooba.ai-app",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 13649,
+      "slug": "zorka-star-notifier",
+      "name": "Zorka - Star Notifier",
+      "verified_owner": false,
+      "role_hints": []
+    },
+    {
+      "id": 12258,
+      "slug": "zscaler-iac-scan",
+      "name": "Zscaler IaC Scan",
+      "verified_owner": false,
+      "role_hints": [
+        "security"
+      ]
+    },
+    {
       "id": 55,
       "slug": "zube",
       "name": "Zube",
@@ -6588,6 +12033,15 @@
       "role_hints": [
         "project",
         "community"
+      ]
+    },
+    {
+      "id": 21171,
+      "slug": "zumbro-bot",
+      "name": "Zumbro Bot",
+      "verified_owner": true,
+      "role_hints": [
+        "coordinator"
       ]
     }
   ]

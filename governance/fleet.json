@@ -64,11 +64,13 @@
     "operations": {
       "inspect": {
         "contents": "read",
-        "checks": "read"
+        "checks": "read",
+        "statuses": "read"
       },
       "advisory": {
         "checks": "write",
-        "contents": "read"
+        "contents": "read",
+        "statuses": "read"
       }
     },
     "immutable_evidence": true
@@ -86,9 +88,9 @@
         "checks": "write"
       }
     },
-    "immutable_evidence": true,
     "evidence_inputs": [
-      "lock_evidence"
+      "lock_evidence",
+      "workflow_evidence"
     ]
   },
   "dependency": {
@@ -129,7 +131,10 @@
         "actions": "write",
         "contents": "read"
       }
-    }
+    },
+    "evidence_inputs": [
+      "workflow_evidence"
+    ]
   },
   "release": {
     "name": "Release",
@@ -151,11 +156,13 @@
     "domain": "delivery",
     "operations": {
       "inspect": {
-        "deployments": "read"
+        "deployments": "read",
+        "pages": "read"
       },
       "advisory": {
         "deployments": "read",
-        "checks": "write"
+        "checks": "write",
+        "pages": "read"
       }
     }
   },

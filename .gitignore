@@ -10,3 +10,5 @@ fleet-report.json
 fleet-summary.json
 
 .fleet-*-evidence.json
+
+.fleet-libs/

@@ -1,0 +1,212 @@
+[
+  {
+    "surface": "installation",
+    "owner": "coordinator",
+    "state": "conditional",
+    "current": "Installation inventory and scoped token minting wired; real identities unregistered",
+    "next": "Installation lifecycle and permission-change reconciliation"
+  },
+  {
+    "surface": "webhooks",
+    "owner": "coordinator",
+    "state": "limited",
+    "current": "Scheduled discovery and optional repository dispatch",
+    "next": "No inbound receiver; no lossless realtime delivery under current constraints"
+  },
+  {
+    "surface": "metadata",
+    "owner": "repository",
+    "state": "implemented",
+    "current": "Repository discovery and metadata",
+    "next": "Repository lifecycle changes and settings planning"
+  },
+  {
+    "surface": "git-data",
+    "owner": "repository",
+    "state": "implemented",
+    "current": "Tree, refs, blob and immutable commit observations",
+    "next": "Recovery and migration plans"
+  },
+  {
+    "surface": "contents",
+    "owner": "code",
+    "state": "partial",
+    "current": "Source and AST observations, opt-in workflow commit",
+    "next": "General source update PR lifecycle"
+  },
+  {
+    "surface": "pull-requests",
+    "owner": "code",
+    "state": "partial",
+    "current": "Open PR metadata and diff observations",
+    "next": "Review comments and update PR lifecycle"
+  },
+  {
+    "surface": "checks",
+    "owner": "quality",
+    "state": "partial",
+    "current": "Read existing checks; neutral advisory write path",
+    "next": "Annotations and action handling; App-token write untested"
+  },
+  {
+    "surface": "commit-statuses",
+    "owner": "quality",
+    "state": "partial",
+    "current": "Combined HEAD status and context observations",
+    "next": "Authorized publication"
+  },
+  {
+    "surface": "actions",
+    "owner": "workflow",
+    "state": "partial",
+    "current": "YAML projection, runs/jobs/failures, resource metadata and targeted retry path",
+    "next": "Native dispatch coordination, log analysis and execution trends"
+  },
+  {
+    "surface": "workflows",
+    "owner": "workflow",
+    "state": "partial",
+    "current": "Opt-in shared workflow reconciliation",
+    "next": "Native workflow discovery reconciliation and reusable callee graph"
+  },
+  {
+    "surface": "security-advisories",
+    "owner": "security",
+    "state": "partial",
+    "current": "Public exact-version GitHub advisory matching",
+    "next": "Repository-specific advisory lifecycle"
+  },
+  {
+    "surface": "code-scanning",
+    "owner": "security",
+    "state": "missing",
+    "current": "No SARIF integration",
+    "next": "Public native scanning results and annotations"
+  },
+  {
+    "surface": "secret-scanning",
+    "owner": "security",
+    "state": "conditional",
+    "current": "Not implemented",
+    "next": "Permission/plan-dependent alert access, no secret values in reports"
+  },
+  {
+    "surface": "dependabot-alerts",
+    "owner": "security",
+    "state": "missing",
+    "current": "Public advisory matching is not repository alert ingestion",
+    "next": "Authorized alert metadata"
+  },
+  {
+    "surface": "dependency-graph",
+    "owner": "dependency",
+    "state": "partial",
+    "current": "Supported manifest and lock evidence",
+    "next": "Native dependency graph SBOM, ecosystem resolution"
+  },
+  {
+    "surface": "issues",
+    "owner": "community",
+    "state": "partial",
+    "current": "Open items, similarity, explicit add-label path",
+    "next": "Issue relationships and lifecycle"
+  },
+  {
+    "surface": "discussions",
+    "owner": "community",
+    "state": "missing",
+    "current": "Not implemented",
+    "next": "Native GraphQL discovery and authorized interaction"
+  },
+  {
+    "surface": "releases",
+    "owner": "release",
+    "state": "partial",
+    "current": "Tag observations, conventional version candidates",
+    "next": "Draft release and release PR lifecycle"
+  },
+  {
+    "surface": "packages",
+    "owner": "release",
+    "state": "missing",
+    "current": "Not implemented",
+    "next": "Native package metadata and artifact provenance"
+  },
+  {
+    "surface": "deployments",
+    "owner": "deploy",
+    "state": "partial",
+    "current": "Latest environment deployment status",
+    "next": "History and native execution coordination"
+  },
+  {
+    "surface": "environments",
+    "owner": "deploy",
+    "state": "missing",
+    "current": "Not implemented",
+    "next": "Permission-scoped environment metadata"
+  },
+  {
+    "surface": "pages",
+    "owner": "deploy",
+    "state": "partial",
+    "current": "Native Pages configuration/status observation when enabled",
+    "next": "Build history and authorized dispatch"
+  },
+  {
+    "surface": "projects",
+    "owner": "project",
+    "state": "conditional",
+    "current": "Repository milestones only",
+    "next": "Projects v2 depends on authorization and account type"
+  },
+  {
+    "surface": "repository-rules",
+    "owner": "repository",
+    "state": "partial",
+    "current": "Read active default-branch rules",
+    "next": "Ruleset lifecycle and opt-in coordination"
+  },
+  {
+    "surface": "repository-topics",
+    "owner": "repository",
+    "state": "partial",
+    "current": "Native topic metadata",
+    "next": "Optional topic proposals"
+  },
+  {
+    "surface": "contributors",
+    "owner": "community",
+    "state": "partial",
+    "current": "Bounded native contributor counts",
+    "next": "Contribution relationships and recognition"
+  },
+  {
+    "surface": "notifications",
+    "owner": "community",
+    "state": "limited",
+    "current": "Native Issues/Checks interaction only",
+    "next": "User-token notification APIs differ from installation tokens"
+  },
+  {
+    "surface": "organization-administration",
+    "owner": "repository",
+    "state": "excluded",
+    "current": "Personal-account fleet; no admin write permissions",
+    "next": "Separate explicit scope if needed"
+  },
+  {
+    "surface": "billing",
+    "owner": "coordinator",
+    "state": "excluded",
+    "current": "No paid runners or services",
+    "next": "Account-specific cost limits managed by owner"
+  },
+  {
+    "surface": "secrets",
+    "owner": "workflow",
+    "state": "excluded",
+    "current": "No access to project secrets; workflows use own credentials",
+    "next": "Do not transfer credentials to control plane"
+  }
+]

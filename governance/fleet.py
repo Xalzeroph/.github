@@ -11,6 +11,7 @@ from urllib.parse import quote
 
 import inventory as g
 from evidence import EvidenceCache
+from workflow_model import workflow_evidence
 from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels
 
 
@@ -60,18 +61,21 @@ def plan(args):
     records = g.collect(args.owner, installation=args.installed, public_only=True, target=args.repository, public_cache=args.cache)
     active = [r for r in records if r["state"] == "active"]
     roles = [role for role, spec in WORKERS.items() if args.operation in spec["operations"] and (not args.role or role == args.role)]
+    authorizations = read(Path(__file__).with_name("authorizations.json"))["repositories"]
+    for record in active:
+        record["authorization"] = authorizations.get(record["repository"], {})
     eligible = active
     if args.operation == "advisory":
-        eligible = [r for r in active if r["config"].get("advisory_checks") is True]
+        eligible = [r for r in active if r["authorization"].get("advisory_checks") is True]
     elif args.operation == "reconcile":
         eligible = [r for r in active if r["decision"] == "update"]
     elif args.operation == "maintain":
         setting, _ = MAINTENANCE[args.role]
-        eligible = [r for r in active if r["config"].get("maintenance", {}).get(setting)]
+        eligible = [r for r in active if r["authorization"].get("maintenance", {}).get(setting)]
     if not eligible:
         roles = []
     cache = EvidenceCache(args.evidence_cache, args.owner)
-    provider_registry = {fn.__name__: fn for fn in (lock_evidence, pull_evidence)}
+    provider_registry = {fn.__name__: fn for fn in (lock_evidence, pull_evidence, workflow_evidence)}
     required = {key for role in roles for key in ROLES[role].get("evidence_inputs", [])} if args.operation in ("inspect", "advisory") else set()
     providers = [(key, provider_registry[key]) for key in sorted(required)]
     with ThreadPoolExecutor() as pool:
@@ -128,7 +132,7 @@ def execute(record, role, operation, slug):
             result["result"] = MAINTENANCE[role][1](record)
         else:
             result["result"] = HANDLERS[role](record)
-            if operation == "advisory" and record["config"].get("advisory_checks") is True:
+            if operation == "advisory" and record["authorization"].get("advisory_checks") is True:
                 publish(record, role, result["result"], slug)
                 result["published"] = True
     except (subprocess.CalledProcessError, ValueError, KeyError, UnicodeError, TypeError) as error:
@@ -208,19 +212,83 @@ def report(args):
             continue
         edges.update((source, owned[target], kind) for target, kind in targets if target in owned and target != source.casefold())
     edges = sorted(edges)
-    write(args.output, {"inventory": inventory, "assignments": snapshot["assignments"],
+    graph = object_graph(results, snapshot)
+    write(args.output, {"object_graph": graph, "inventory": inventory, "assignments": snapshot["assignments"],
                         "results": results, "findings": findings, "missing_results": missing,
                         "dependency_edges": [{"dependent": a, "dependency": b, "kind": kind} for a, b, kind in edges]})
     summary(["## Execution coverage",
              f"- Inventory unavailable: {sum(r['state'] == 'unavailable' for r in inventory)}",
              f"- Assigned tasks: {len(expected)}",
              f"- Completed tasks: {sum(r['state'] == 'completed' for r in results)}",
-             f"- Missing task results: {len(missing)}", f"- Observed cross-repository dependency edges: {len(edges)}"])
+             f"- Missing task results: {len(missing)}", f"- Observed cross-repository dependency edges: {len(edges)}",
+             f"- Native object graph: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges"])
     summary(["## Cross-worker observations", "| Repository | Role | Signals |", "| --- | --- | ---: |",
              *[f"| {r['repository']} | {r['role']} | {r['count']} |" for r in findings]])
     summary(["## Fleet results", "| Worker | Completed | Unavailable | Published checks |", "| --- | ---: | ---: | ---: |",
              *[f"| {role} | {sum(r['state'] == 'completed' for r in rows)} | {sum(r['state'] != 'completed' for r in rows)} | {sum(r.get('published', False) for r in rows)} |"
                for role in HANDLERS if (rows := [r for r in results if r["role"] == role])]])
+
+
+def object_graph(results, snapshot):
+    nodes, edges = {}, set()
+    def node(repo, kind, identifier):
+        key = f"{repo}:{kind}:{identifier}"
+        nodes[key] = {"id": key, "repository": repo, "kind": kind}
+        return key
+    def edge(source, target, kind):
+        edges.add((source, target, kind))
+    for item in snapshot["inventory"]:
+        node(item["repository"], "repository", item["repository"])
+    for row in results:
+        repo, data = row["repository"], row.get("result", {})
+        parent = node(repo, "repository", repo)
+        head = node(repo, "commit", row["head"])
+        edge(parent, head, "observed-head")
+        if row["role"] == "code":
+            for pull in data.get("open_pr_diffs", []):
+                key = node(repo, "pull", pull["number"])
+                edge(parent, key, "contains")
+                edge(key, node(repo, "commit", pull["observed_head"]), "head")
+        elif row["role"] == "quality":
+            for check in data.get("head_checks", []):
+                edge(node(repo, "check", check["id"]), head, "checks")
+            for context in data.get("commit_statuses", {}).get("data", {}).get("contexts", []):
+                edge(node(repo, "status-context", row["head"] + ":" + context["context"]), head, "checks")
+        elif row["role"] == "workflow":
+            for definition in data.get("registry", {}).get("data", []):
+                key = node(repo, "workflow", definition["id"])
+                edge(parent, key, "contains")
+                edge(key, node(repo, "workflow-definition", definition["path"]), "defined-by")
+            for model in data.get("definitions", {}).get("models", []):
+                definition = node(repo, "workflow-definition", model["file"])
+                edge(parent, definition, "contains")
+                for name, job in model.get("jobs", {}).items():
+                    key = node(repo, "job-definition", model["file"] + ":" + name)
+                    edge(definition, key, "defines")
+                    for need in job["needs"]:
+                        if need in model["jobs"]:
+                            edge(key, node(repo, "job-definition", model["file"] + ":" + need), "needs")
+            for run in data.get("runs", {}).get("latest", []):
+                workflow = node(repo, "workflow", run["workflow_id"])
+                key = node(repo, "run", run["id"])
+                edge(parent, workflow, "contains")
+                edge(workflow, key, "run")
+                edge(key, node(repo, "commit", run["head"]), "executes")
+        elif row["role"] == "deploy":
+            for deployment in data.get("environments", []):
+                key = node(repo, "deployment", deployment["deployment_id"])
+                edge(parent, key, "contains")
+                edge(key, node(repo, "commit", deployment["sha"]), "deploys")
+                edge(key, node(repo, "environment", deployment["environment"]), "targets")
+        elif row["role"] == "release":
+            for release in data.get("releases", []):
+                key = node(repo, "release-tag", release["tag"])
+                edge(parent, key, "publishes")
+        elif row["role"] == "project":
+            for milestone in data.get("milestones", []):
+                edge(parent, node(repo, "milestone", milestone["number"]), "contains")
+    return {"nodes": list(nodes.values()),
+            "edges": [{"source": source, "target": target, "kind": kind} for source, target, kind in sorted(edges)]}
 
 
 def impact(args):
