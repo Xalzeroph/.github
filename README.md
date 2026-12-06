@@ -19,7 +19,7 @@ Reusable workflows are pinned to the last commit changing each workflow. The [pu
 
 ## Self-owned GitHub App fleet
 
-The [fleet catalog](governance/fleet.json) defines a Coordinator and seven specialized workers: Code, Security, Dependency, Workflow, Release, Docs and Community. The [Engineering fleet](.github/workflows/audit.yml) creates one shared public inventory, assigns the selected workers through a dynamic Actions matrix, and aggregates their reports. Independent App identities can be installed separately; read-only public operations work before registration. Advisory checks and reconciliation require the respective worker identity. See [registration and capabilities](standards/github-app.md). No third-party App or external hosting is required.
+The [fleet catalog](governance/fleet.json) defines a Coordinator and seven specialized workers: Code, Security, Dependency, Workflow, Release, Docs and Community. The [Engineering fleet](.github/workflows/audit.yml) creates one shared public inventory, assigns the selected workers through a dynamic Actions matrix, and aggregates their reports. Independent App identities can be installed separately; read-only public operations work before registration. Advisory checks and reconciliation require the respective worker identity. See [registration and capabilities](standards/github-app.md). No third-party App or external hosting is required. The public inventory uses a separate revision-keyed cache. See [Marketplace research](standards/marketplace-research.md) for evidence, implemented capabilities and gaps.
 
 ## Policy extension
 

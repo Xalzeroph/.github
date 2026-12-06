@@ -1,70 +1,142 @@
-"""Read-only engineering observations and explicitly opted-in workflow writes."""
+"""Independent domain observations over a shared immutable repository snapshot."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 from pathlib import PurePosixPath
+import posixpath
 import re
 import tomllib
+from urllib.parse import quote_plus, unquote, urlencode, urlsplit
 
 import inventory as g
 
 
 def code(record):
-    return {"modules": record["modules"], "practices": record["practices"]}
+    return {"modules": record["modules"], "practices": record["practices"], **record["structure"]}
+
+
+ACTION = re.compile(r"""^\s*(?:-\s*)?uses:\s*['"]?([^\s'"#]+)""")
+ACTION_NAME = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?")
+UNTRUSTED = re.compile(r"\$\{\{[^}]*github\.event\.(?:issue\.(?:title|body)|pull_request\.(?:title|body|head\.ref)|comment\.body|review\.body|discussion\.(?:title|body)|head_commit\.message|commits\b)")
 
 
 def security(record):
-    references = []
+    references, findings = [], []
     for path in record["workflows"]:
         content = g.blob(record["repository"], record["files"][path])
-        # Report literal uses references. This is not a YAML or vulnerability scanner.
-        for line, match in enumerate(content.splitlines(), 1):
-            found = re.match(r"""^\s*(?:-\s*)?uses:\s*['"]?([^\s'"#]+)""", match)
-            if not found:
-                continue
-            value = found.group(1)
-            if value.startswith("./"):
-                continue
-            source, sep, revision = value.rpartition("@")
-            if not sep:
-                continue
-            references.append({"file": path, "line": line, "reference": value,
-                               "immutable": bool(re.fullmatch(r"[0-9a-fA-F]{40}", revision)) and not source.startswith("docker://")})
-    return {"references": references, "unpinned": sum(not item["immutable"] for item in references)}
+        def finding(line, rule):
+            findings.append({"file": path, "line": line, "rule": rule})
+        for line, text in enumerate(content.splitlines(), 1):
+            if found := ACTION.match(text):
+                value = found.group(1)
+                if not value.startswith("./"):
+                    source, sep, revision = value.rpartition("@")
+                    immutable = bool(sep and re.fullmatch(r"[0-9a-fA-F]{40}", revision) and ACTION_NAME.fullmatch(source))
+                    if value.startswith("docker://"):
+                        immutable = bool(re.search(r"@sha256:[0-9a-fA-F]{64}$", value))
+                    references.append({"file": path, "line": line, "source": source if ACTION_NAME.fullmatch(source) else "external", "immutable": immutable})
+                    if not immutable:
+                        finding(line, "mutable-or-unresolved-action-reference")
+            if re.match(r"^\s*permissions:\s*write-all\s*(?:#.*)?$", text):
+                finding(line, "write-all-permissions")
+            if re.match(r"^\s*pull_request_target\s*:", text) or re.match(r"^\s*on:\s*.*\bpull_request_target\b", text):
+                finding(line, "privileged-pull-request-trigger")
+            if UNTRUSTED.search(text):
+                finding(line, "untrusted-event-expression-review")
+    return {"references": references, "unpinned": sum(not item["immutable"] for item in references), "findings": findings,
+            "scope": "literal workflow text signals; not vulnerability or malware verdicts"}
+
+
+LOCK_ECOSYSTEMS = {"uv.lock": "pip", "poetry.lock": "pip", "Cargo.lock": "rust", "package-lock.json": "npm"}
+PACKAGE = re.compile(r"(?:@[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]+")
+VERSION = re.compile(r"[0-9][A-Za-z0-9.+!_-]*")
+
+
+def lock_packages(name, raw):
+    if name == "package-lock.json":
+        data = json.loads(raw)
+        if "packages" in data:
+            entries = [(p.get("name") or path.rsplit("node_modules/", 1)[-1], p.get("version"))
+                       for path, p in data["packages"].items() if "node_modules/" in path and not p.get("link")]
+        else:
+            entries, pending = [], [data.get("dependencies", {})]
+            while pending:
+                for package, item in pending.pop().items():
+                    entries.append((package, item.get("version")))
+                    if item.get("dependencies"):
+                        pending.append(item["dependencies"])
+    else:
+        entries = [(p.get("name"), p.get("version")) for p in tomllib.loads(raw).get("package", [])]
+    return {(package, version) for package, version in entries if isinstance(package, str) and isinstance(version, str)
+            and PACKAGE.fullmatch(package) and VERSION.fullmatch(version)}
+
+
+def advisory_batches(ecosystem, packages):
+    """Bound GET request size and respect GitHub's documented 1000-package limit."""
+    batch, size = [], 0
+    for package, version in sorted(packages):
+        value = package + "@" + version
+        encoded_size = len(quote_plus(value)) + 3
+        if batch and (len(batch) == 1000 or size + encoded_size > 4000):
+            yield "advisories?" + urlencode({"ecosystem": ecosystem, "affects": ",".join(batch), "per_page": 100})
+            batch, size = [], 0
+        batch.append(value)
+        size += encoded_size
+    if batch:
+        yield "advisories?" + urlencode({"ecosystem": ecosystem, "affects": ",".join(batch), "per_page": 100})
+
+
+def advisory_matches(locked):
+    matches = {}
+    for ecosystem, packages in sorted(locked.items()):
+        for endpoint in advisory_batches(ecosystem, packages):
+            for advisory in g.pages(endpoint):
+                if advisory.get("withdrawn_at"):
+                    continue
+                identifier = advisory["ghsa_id"]
+                matches[identifier] = {"id": identifier, "severity": advisory["severity"], "url": advisory["html_url"]}
+    return sorted(matches.values(), key=lambda item: item["id"])
 
 
 def dependency(record):
-    manifests = []
+    manifests, locks = [], []
+    locked = defaultdict(set)
     for path, sha in record["files"].items():
         name = PurePosixPath(path).name
-        if name not in ("package.json", "pyproject.toml", "Cargo.toml", "requirements.txt"):
+        if name not in ("package.json", "pyproject.toml", "Cargo.toml", "requirements.txt") and name not in LOCK_ECOSYSTEMS:
             continue
         raw = g.blob(record["repository"], sha)
         try:
+            if name in LOCK_ECOSYSTEMS:
+                packages = lock_packages(name, raw)
+                ecosystem = LOCK_ECOSYSTEMS[name]
+                locked[ecosystem].update(packages)
+                locks.append({"file": path, "ecosystem": ecosystem, "resolved_versions": len(packages)})
+                continue
             if name == "package.json":
                 data = json.loads(raw)
-                deps = {group: sorted(data.get(group, {})) for group in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies")}
+                deps = {group: data.get(group, {}) for group in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies")}
             elif name == "pyproject.toml":
                 data = tomllib.loads(raw)
                 project = data.get("project", {})
-                deps = {"dependencies": project.get("dependencies", []),
-                        "optional": project.get("optional-dependencies", {}),
-                        "groups": data.get("dependency-groups", {}),
-                        "poetry": sorted(data.get("tool", {}).get("poetry", {}).get("dependencies", {}))}
+                deps = {"dependencies": project.get("dependencies", []), "optional": project.get("optional-dependencies", {}),
+                        "groups": data.get("dependency-groups", {}), "poetry": data.get("tool", {}).get("poetry", {}).get("dependencies", {})}
             elif name == "Cargo.toml":
                 data = tomllib.loads(raw)
-                deps = {group: sorted(data.get(group, {})) for group in ("dependencies", "dev-dependencies", "build-dependencies")}
-                deps["workspace"] = sorted(data.get("workspace", {}).get("dependencies", {}))
+                deps = {group: data.get(group, {}) for group in ("dependencies", "dev-dependencies", "build-dependencies")}
+                deps["workspace"] = data.get("workspace", {}).get("dependencies", {})
             else:
-                # Requirements may contain private index URLs. Never publish raw lines.
                 deps = {"requirement_lines": sum(bool(line.strip()) and not line.lstrip().startswith(("#", "-")) for line in raw.splitlines())}
-            # Publish declaration counts only; never expose registry credentials or arbitrary manifest strings.
             manifests.append({"file": path, "groups": {key: len(value) if isinstance(value, (list, dict)) else value for key, value in deps.items()}})
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, AttributeError):
             manifests.append({"file": path, "state": "unparsed"})
     files = record["files"]
-    return {"manifests": manifests, "tools": sorted({tool for module in record["modules"] for tool in module["tools"]}),
-            "dependabot": ".github/dependabot.yml" in files, "renovate": "renovate.json" in files}
+    dependabot = any(path in files for path in (".github/dependabot.yml", ".github/dependabot.yaml"))
+    renovate = any(path in files for path in ("renovate.json", "renovate.json5", ".github/renovate.json", ".github/renovate.json5"))
+    return {"manifests": manifests, "locks": locks, "tools": sorted({tool for module in record["modules"] for tool in module["tools"]}),
+            "dependabot": dependabot, "renovate": renovate, "competing_updaters": dependabot and renovate,
+            "advisories": advisory_matches(locked), "advisory_scope": "GitHub reviewed advisories matching supported lockfile package/version queries; not a complete vulnerability inventory",
+            "queried_versions": {ecosystem: len(packages) for ecosystem, packages in locked.items()}}
 
 
 def workflow(record):
@@ -72,28 +144,135 @@ def workflow(record):
     return {"runs": g.ci_status(repo), "decision": record["decision"]}
 
 
+CONVENTIONAL = re.compile(r"^([a-zA-Z]+)(?:\([^)]*\))?(!)?:\s")
+STABLE_VERSION = re.compile(r"(v?)([0-9]+)\.([0-9]+)\.([0-9]+)")
+BREAKING = re.compile(r"(?m)^BREAKING[ -]CHANGE:\s")
+COMPARE = """
+query($owner:String!,$name:String!,$base:String!,$head:String!,$cursor:String){
+  repository(owner:$owner,name:$name){
+    ref(qualifiedName:$base){
+      compare(headRef:$head){
+        aheadBy behindBy status baseTarget{oid} headTarget{oid}
+        commits(first:100,after:$cursor){
+          nodes{messageHeadline messageBody}
+          pageInfo{hasNextPage endCursor}
+        }
+      }
+    }
+  }
+}
+"""
+
+
+def release_delta(record, tag):
+    owner, name = record["repository"].split("/", 1)
+    variables = {"owner": owner, "name": name, "base": "refs/tags/" + tag, "head": record["head"], "cursor": None}
+    counts = Counter()
+    delta = None
+    breaking = False
+    while True:
+        response = g.api("graphql", payload={"query": COMPARE, "variables": variables})
+        if response.get("errors"):
+            raise ValueError("GitHub comparison query failed")
+        ref = response["data"]["repository"]["ref"]
+        compared = ref["compare"] if ref else None
+        if compared is None:
+            return {"tag": tag, "status": "unavailable"}
+        if delta is None:
+            delta = {"tag": tag, "ahead": compared["aheadBy"], "behind": compared["behindBy"],
+                     "status": compared["status"], "base": compared["baseTarget"]["oid"], "head": compared["headTarget"]["oid"]}
+        connection = compared["commits"]
+        for commit in connection["nodes"]:
+            match = CONVENTIONAL.match(commit["messageHeadline"])
+            counts[match.group(1).lower() if match else "unclassified"] += 1
+            breaking |= bool(match and match.group(2) or BREAKING.search(commit["messageBody"] or ""))
+        page = connection["pageInfo"]
+        if not page["hasNextPage"]:
+            break
+        variables["cursor"] = page["endCursor"]
+    delta["commit_categories"] = dict(counts)
+    delta["breaking_signal"] = breaking
+    version = STABLE_VERSION.fullmatch(tag)
+    if version and delta["status"] in ("AHEAD", "IDENTICAL"):
+        prefix, major, minor, patch = version.groups()
+        major, minor, patch = int(major), int(minor), int(patch)
+        candidate = None
+        if breaking:
+            candidate = (major + 1, 0, 0)
+        elif counts["feat"]:
+            candidate = (major, minor + 1, 0)
+        elif counts["fix"] or counts["perf"]:
+            candidate = (major, minor, patch + 1)
+        if candidate:
+            delta["conventional_version_candidate"] = prefix + ".".join(map(str, candidate))
+        delta["version_scope"] = "Conventional Commit signals only; project release policy remains authoritative"
+    return delta
+
+
 def release(record):
     endpoint = f"repos/{record['repository']}"
     releases = g.api(endpoint + "/releases?per_page=10")
     tags = g.api(endpoint + "/tags?per_page=10")
-    return {"releases": [{"tag": r["tag_name"], "draft": r["draft"], "prerelease": r["prerelease"]} for r in releases],
-            "tags": [tag["name"] for tag in tags], "window": "latest ten releases and tags"}
+    result = {"releases": [{"tag": r["tag_name"], "draft": r["draft"], "prerelease": r["prerelease"]} for r in releases],
+              "tags": [tag["name"] for tag in tags], "window": "latest ten releases and tags"}
+    stable = next((r for r in releases if not r["draft"] and not r["prerelease"]), None)
+    if stable:
+        result["since_release"] = release_delta(record, stable["tag_name"])
+    return result
+
+
+MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(\s*(?:<([^>\n]+)>|([^\s)]+))")
 
 
 def docs(record):
-    files = record["files"]
+    files, paths = record["files"], set(record["paths"])
     names = Counter(PurePosixPath(path).name.casefold() for path in files)
+    directories = {str(parent) for path in paths for parent in PurePosixPath(path).parents}
+    missing = []
+    for path, sha in files.items():
+        if PurePosixPath(path).name.casefold() != "readme.md":
+            continue
+        content = g.blob(record["repository"], sha)
+        for line, text in enumerate(content.splitlines(), 1):
+            for match in MARKDOWN_LINK.finditer(text):
+                target = match.group(1) or match.group(2)
+                try:
+                    parsed = urlsplit(target)
+                except ValueError:
+                    continue
+                if parsed.scheme or parsed.netloc or not parsed.path or parsed.path.startswith("/"):
+                    continue
+                resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), unquote(parsed.path)))
+                if resolved not in paths and resolved not in directories:
+                    missing.append({"file": path, "line": line})
     return {"readmes": names["readme.md"], "citations": names["citation.cff"], "changelogs": names["changelog.md"],
-            "licenses": names["license"] + names["license.md"],
-            "research_signals": [signal for signal in record["signals"] if signal.startswith("research")]}
+            "licenses": names["license"] + names["license.md"], "missing_local_links": missing,
+            "research_signals": [signal for signal in record["signals"] if signal.startswith("research")],
+            "link_scope": "inline relative README links; generated paths and code examples may need review"}
 
 
 def community(record):
     items = g.api(f"repos/{record['repository']}/issues?state=open&per_page=100")
+    inverted, titles, pairs = defaultdict(set), {}, []
+    for item in items:
+        if "pull_request" in item:
+            continue
+        number = item["number"]
+        terms = set(re.findall(r"[^\W_]+", item["title"].casefold()))
+        if not terms:
+            continue
+        overlaps = Counter(other for term in terms for other in inverted[term])
+        for other, common in overlaps.items():
+            similarity = common / (len(terms) + len(titles[other]) - common)
+            if similarity >= 0.8:
+                pairs.append({"issues": [other, number], "title_jaccard": round(similarity, 3)})
+        titles[number] = terms
+        for term in terms:
+            inverted[term].add(number)
     return {"sampled_open_issues": sum("pull_request" not in item for item in items),
             "sampled_open_pull_requests": sum("pull_request" in item for item in items),
             "labels": dict(Counter(label["name"] for item in items for label in item.get("labels", []))),
-            "window": "up to 100 open items"}
+            "similar_issue_pairs": pairs, "window": "up to 100 open items; title similarity is advisory"}
 
 
 HANDLERS = {fn.__name__: fn for fn in (code, security, dependency, workflow, release, docs, community)}

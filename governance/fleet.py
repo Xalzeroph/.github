@@ -34,7 +34,7 @@ def summary(lines):
 
 
 def plan(args):
-    records = g.collect(args.owner, installation=args.installed, public_only=True, target=args.repository)
+    records = g.collect(args.owner, installation=args.installed, public_only=True, target=args.repository, public_cache=args.cache)
     active = [r for r in records if r["state"] == "active"]
     roles = [name for name, role in ROLES.items() if args.operation in role["operations"]]
     if args.role:
@@ -54,6 +54,7 @@ def plan(args):
             print("work=" + str(bool(roles and active)).lower(), file=stream)
     summary(["## Coordinator", *[f"- {state}: {count}" for state, count in sorted(Counter(r["state"] for r in records).items())],
              f"- Workers: {', '.join(roles) or 'none'}",
+             f"- Reused tree observations: {sum(r.get('cached', False) for r in active)}/{len(active)}",
              "| Repository | Decision | Practices |", "| --- | --- | ---: |",
              *[f"| {r['repository']} | {r['decision']} | {len(r['practices'])} |" for r in records]])
     return active, roles
@@ -71,7 +72,8 @@ def publish(record, role, result, slug):
     body = {"name": title, "status": "completed", "conclusion": "neutral",
             "output": {"title": title, "summary": "```json\n" + detail[:60000] + "\n```"}}
     if existing:
-        g.api(f"{endpoint}/{existing['id']}", "--method", "PATCH", payload=body)
+        if (existing.get("output") or {}).get("summary") != body["output"]["summary"]:
+            g.api(f"{endpoint}/{existing['id']}", "--method", "PATCH", payload=body)
     else:
         g.api(endpoint, "--method", "POST", payload=body | {"head_sha": head})
 
@@ -118,6 +120,28 @@ def work(args):
 
 def report(args):
     results = [item for path in sorted(Path(args.directory).glob("**/*.json")) for item in read(path)]
+    findings = []
+    for item in results:
+        data = item.get("result", {})
+        role = item["role"]
+        count = 0
+        if role == "security":
+            count = len(data.get("findings", [])) + len(data.get("advisories", []))
+        elif role == "dependency":
+            count = int(data.get("competing_updaters", False)) + len(data.get("advisories", []))
+        elif role == "workflow":
+            count = sum(run["conclusion"] in ("failure", "timed_out") for run in data.get("runs", {}).get("latest", []))
+        elif role == "docs":
+            count = len(data.get("missing_local_links", []))
+        elif role == "community":
+            count = len(data.get("similar_issue_pairs", []))
+        elif role == "code":
+            count = len(data.get("identical_source_groups", []))
+        if count:
+            findings.append({"repository": item["repository"], "role": role, "count": count})
+    write(args.output, {"results": results, "findings": findings})
+    summary(["## Cross-worker observations", "| Repository | Role | Signals |", "| --- | --- | ---: |",
+             *[f"| {r['repository']} | {r['role']} | {r['count']} |" for r in findings]])
     summary(["## Fleet results", "| Worker | Completed | Unavailable | Published checks |", "| --- | ---: | ---: | ---: |",
              *[f"| {role} | {sum(r['state'] == 'completed' for r in rows)} | {sum(r['state'] != 'completed' for r in rows)} | {sum(r.get('published', False) for r in rows)} |"
                for role in HANDLERS if (rows := [r for r in results if r["role"] == role])]])
@@ -133,6 +157,7 @@ def main():
     p.add_argument("--role", choices=HANDLERS)
     p.add_argument("--installed", action="store_true")
     p.add_argument("--snapshot", default="fleet-snapshot.json")
+    p.add_argument("--cache", help="Separate public-only inventory cache")
     p.set_defaults(run=plan)
     p = sub.add_parser("work")
     p.add_argument("--role", choices=HANDLERS, required=True)
@@ -142,6 +167,7 @@ def main():
     p.set_defaults(run=work)
     p = sub.add_parser("report")
     p.add_argument("--directory", required=True)
+    p.add_argument("--output", default="fleet-summary.json")
     p.set_defaults(run=report)
     args = parser.parse_args()
     args.run(args)

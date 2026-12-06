@@ -3,3 +3,8 @@ __pycache__/
 .venv/
 node_modules/
 .governance-cache.json
+
+.fleet-public-cache.json
+fleet-snapshot.json
+fleet-report.json
+fleet-summary.json

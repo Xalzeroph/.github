@@ -2,10 +2,11 @@
 
 import argparse
 import base64
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import re
 from pathlib import Path, PurePosixPath
 import subprocess
 from urllib.parse import quote
@@ -42,11 +43,22 @@ def api(endpoint, *flags, payload=None):
     args = ["gh", "api", endpoint, *flags]
     if payload is not None:
         args += ["--input", "-"]
-    result = subprocess.run(
-        args, input=json.dumps(payload) if payload is not None else None,
-        capture_output=True, encoding="utf-8", check=True,
+    read_only = (payload is None and "--method" not in flags) or (
+        endpoint == "graphql" and payload is not None and payload.get("query", "").lstrip().startswith("query")
     )
-    return json.loads(result.stdout) if result.stdout else None
+    # A lost response to a mutation is ambiguous; retry only transient read errors.
+    attempts = 2 if read_only else 1
+    for attempt in range(attempts):
+        result = subprocess.run(
+            args, input=json.dumps(payload) if payload is not None else None,
+            capture_output=True, encoding="utf-8", check=False,
+        )
+        if result.returncode == 0:
+            return json.loads(result.stdout) if result.stdout else None
+        transient = re.search(r"HTTP 5[0-9]{2}|connection reset|connection refused|unexpected EOF|TLS handshake timeout|i/o timeout|temporary failure|operation timed out|context deadline exceeded", result.stderr, re.I)
+        if not transient or attempt + 1 == attempts:
+            raise subprocess.CalledProcessError(result.returncode, args, result.stdout, result.stderr)
+
 
 
 def pages(endpoint, key=None):
@@ -84,6 +96,8 @@ def discover(entries):
     modules = defaultdict(lambda: {"stacks": set(), "tools": set()})
     blobs = {}
     workflows = []
+    extensions = Counter()
+    duplicates = defaultdict(list)
     evidence = Evidence(POLICY["signals"], LOCK_FILES)
     for entry in entries:
         if entry["type"] != "blob":
@@ -93,6 +107,9 @@ def discover(entries):
         if IGNORED.intersection(path.parts[:-1]):
             continue
         blobs[name] = entry["sha"]
+        extensions[path.suffix.casefold() or "(none)"] += 1
+        if path.suffix.casefold() in {".py", ".rs", ".ts", ".tsx", ".js", ".jsx", ".go", ".java", ".c", ".cpp", ".h", ".lean"} and entry.get("size", 0):
+            duplicates[entry["sha"]].append(name)
         workflow = name.startswith(WORKFLOW_DIRECTORY) and name.endswith(WORKFLOW_EXTENSIONS)
         if workflow:
             workflows.append(name)
@@ -118,7 +135,10 @@ def discover(entries):
             "inherited_tool_hints": sorted(inherited - selected),
             "available_workflows": sorted(selected.intersection(WORKFLOWS)),
         })
-    return blobs, result, sorted(workflows), evidence.finish(result)
+    return blobs, result, sorted(workflows), evidence.finish(result), {
+        "file_count": len(blobs), "extensions": dict(sorted(extensions.items())),
+        "identical_source_groups": [sorted(paths) for paths in duplicates.values() if len(paths) > 1],
+    }
 
 
 def inspect(repo, cache):
@@ -135,18 +155,20 @@ def inspect(repo, cache):
         if old and old["head"] == head:
             return old | record | {"cached": True}
         entries = tree(name, head)
-        blobs, modules, workflows, signals = discover(entries)
+        blobs, modules, workflows, signals, structure = discover(entries)
         config = json.loads(blob(name, blobs[CONFIG])) if CONFIG in blobs else {}
         managed = blob(name, blobs[MANAGED]) if MANAGED in blobs else None
         return record | {
             "state": "active", "head": head, "modules": modules,
             "signals": signals,
             "workflows": workflows,
+            "structure": structure,
+            "paths": sorted(blobs),
             "files": {path: sha for path, sha in blobs.items() if (
                 path.startswith(WORKFLOW_DIRECTORY) and path.endswith(WORKFLOW_EXTENSIONS) or PurePosixPath(path).name in POLICY["manifests"]
                 or PurePosixPath(path).name in LOCK_FILES
                 or PurePosixPath(path).name.casefold() in {"readme.md", "citation.cff", "changelog.md", "license", "license.md", "security.md"}
-                or path == ".github/dependabot.yml" or path == "renovate.json"
+                or path in {".github/dependabot.yml", ".github/dependabot.yaml", "renovate.json", "renovate.json5", ".github/renovate.json", ".github/renovate.json5"}
             )},
             "config": config, "managed": managed,
             "cached": False,
@@ -238,8 +260,9 @@ def ci_status(repo):
         latest.setdefault(run["workflow_id"], {
             "name": run["name"], "status": run["status"],
             "conclusion": run["conclusion"], "url": run["html_url"],
+            "id": run["id"], "attempt": run.get("run_attempt"),
         })
-    return list(latest.values())
+    return {"latest": list(latest.values()), "recent_conclusions": dict(Counter(run["conclusion"] or run["status"] for run in runs)), "sample_size": len(runs)}
 
 
 def repositories(owner, installation=False, public_only=False, target=None):
@@ -258,21 +281,23 @@ def repositories(owner, installation=False, public_only=False, target=None):
     )
 
 
-def collect(owner, *, installation=False, public_only=False, target=None, workers=None):
+def collect(owner, *, installation=False, public_only=False, target=None, workers=None, public_cache=None):
     repos = repositories(owner, installation, public_only, target)
-    cache_path = ROOT / PATHS["cache"]
+    cache_path = Path(public_cache) if public_only and public_cache else ROOT / PATHS["cache"]
+    use_cache = not public_only or bool(public_cache)
     digest = hashlib.sha256()
     for path in sorted((ROOT / "governance").iterdir()):
         if path.suffix in {".py", ".json"}:
             digest.update(path.name.encode())
             digest.update(path.read_bytes())
     signature = digest.hexdigest()
-    previous = json.loads(cache_path.read_text(encoding="utf-8")) if not public_only and cache_path.exists() else {}
-    cache = previous.get("repos", {}) if previous.get("signature") == signature and previous.get("owner") == owner else {}
+    previous = json.loads(cache_path.read_text(encoding="utf-8")) if use_cache and cache_path.exists() else {}
+    cache = previous.get("repos", {}) if previous.get("signature") == signature and previous.get("owner") == owner and previous.get("public_only") == public_only else {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         records = list(pool.map(lambda repo: inspect(repo, cache), repos))
-    if not public_only and not target:
-        cache_path.write_text(json.dumps({"signature": signature, "owner": owner, "repos": {
+    if use_cache and not target:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps({"signature": signature, "owner": owner, "public_only": public_only, "repos": {
             record["repository"]: record for record in records if record["state"] == "active"
         }}, ensure_ascii=False), encoding="utf-8")
     requested = {
@@ -293,7 +318,7 @@ def collect(owner, *, installation=False, public_only=False, target=None, worker
 
 
 def public_record(record):
-    return {k: v for k, v in record.items() if k not in ("config", "managed", "plan", "files")}
+    return {k: v for k, v in record.items() if k not in ("config", "managed", "plan", "files", "paths")}
 
 
 def main():
