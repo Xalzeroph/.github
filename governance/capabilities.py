@@ -6,6 +6,7 @@ from pathlib import PurePosixPath
 import posixpath
 import re
 import tomllib
+from xml.etree import ElementTree
 import subprocess
 from datetime import datetime, timezone
 from urllib.parse import quote_plus, unquote, urlencode, urlsplit
@@ -13,8 +14,34 @@ from urllib.parse import quote_plus, unquote, urlencode, urlsplit
 import inventory as g
 
 
+def pull_evidence(record):
+    """Read open PR metadata once; paths and statistics are public observations."""
+    endpoint = f"repos/{record['repository']}/pulls"
+    try:
+        pulls = g.pages(endpoint + "?state=open&per_page=100")
+    except subprocess.CalledProcessError:
+        return None
+    return [{"number": p["number"], "head": p["head"]["sha"], "base": p["base"]["ref"],
+             "draft": p["draft"], "created_at": p["created_at"], "updated_at": p["updated_at"]}
+            for p in pulls]
+
+
+
 def code(record):
-    return {"modules": record["modules"], **record["structure"]}
+    if record["pull_evidence"] is None:
+        raise ValueError("Open pull request evidence unavailable")
+    changes = []
+    for pull in record["pull_evidence"]:
+        endpoint = f"repos/{record['repository']}/pulls/{pull['number']}/files?per_page=100"
+        files = g.pages(endpoint)
+        extensions = Counter(PurePosixPath(item["filename"]).suffix.casefold() or "(none)" for item in files)
+        changes.append({"number": pull["number"], "observed_head": pull["head"], "files": len(files),
+                        "additions": sum(item["additions"] for item in files), "deletions": sum(item["deletions"] for item in files),
+                        "extensions": dict(extensions), "api_file_limit_reached": len(files) == 3000})
+    api_specs = [p for p in record["paths"] if PurePosixPath(p).name.casefold() in
+                 {"openapi.yaml", "openapi.yml", "openapi.json", "swagger.yaml", "swagger.yml", "swagger.json"} or p.endswith(".proto")]
+    return {"modules": record["modules"], **record["structure"], "open_pr_diffs": changes,
+            "api_spec_paths": api_specs, "diff_scope": "live pull request file metadata, not semantic code review"}
 
 
 ACTION = re.compile(r"""^\s*(?:-\s*)?uses:\s*['"]?([^\s'"#]+)""")
@@ -157,7 +184,22 @@ def dependency(record):
 
 def workflow(record):
     repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
-    return {"runs": g.ci_status(repo), "decision": record["decision"]}
+    result = {"runs": g.ci_status(repo), "decision": record["decision"]}
+    endpoint = f"repos/{record['repository']}/actions/"
+    # Resource metadata can require additional authorization on some repositories.
+    for name, suffix, keys in (
+        ("cache_usage", "cache/usage", ("active_caches_count", "active_caches_size_in_bytes")),
+        ("artifact_inventory", "artifacts?per_page=100", ("total_count",)),
+    ):
+        try:
+            data = g.api(endpoint + suffix)
+            result[name] = {key: data.get(key) for key in keys}
+            if name == "artifact_inventory":
+                result[name]["sample_bytes"] = sum(item["size_in_bytes"] for item in data["artifacts"])
+                result[name]["sample_count"] = len(data["artifacts"])
+        except (subprocess.CalledProcessError, KeyError, TypeError) as error:
+            result[name] = {"state": "unavailable", "error": type(error).__name__}
+    return result
 
 
 CONVENTIONAL = re.compile(r"^([a-zA-Z]+)(?:\([^)]*\))?(!)?:\s")
@@ -261,13 +303,18 @@ def docs(record):
                 resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), unquote(parsed.path)))
                 if resolved not in paths and resolved not in directories:
                     missing.append({"file": path, "line": line})
-    return {"readmes": names["readme.md"], "citations": names["citation.cff"], "changelogs": names["changelog.md"],
+    localization = [path for path in record["paths"] if
+                    re.search(r"(?:^|/)(?:locales|i18n|l10n|translations)/", path, re.I)
+                    or re.fullmatch(r"readme[._-][a-z]{2}(?:[-_][a-z]{2,4})?\.md", PurePosixPath(path).name, re.I)]
+    return {"localization_paths": localization, "readmes": names["readme.md"], "citations": names["citation.cff"], "changelogs": names["changelog.md"],
             "licenses": names["license"] + names["license.md"], "missing_local_links": missing,
             "research_signals": [signal for signal in record["signals"] if signal.startswith("research")],
             "link_scope": "inline relative README links; generated paths and code examples may need review"}
 
 
 def community(record):
+    if record["pull_evidence"] is None:
+        raise ValueError("Open pull request evidence unavailable")
     items = g.api(f"repos/{record['repository']}/issues?state=open&per_page=100")
     inverted, titles, pairs = defaultdict(set), {}, []
     for item in items:
@@ -286,20 +333,50 @@ def community(record):
         for term in terms:
             inverted[term].add(number)
     return {"sampled_open_issues": sum("pull_request" not in item for item in items),
-            "sampled_open_pull_requests": sum("pull_request" in item for item in items),
+            "open_pull_requests": len(record["pull_evidence"]),
+            "draft_pull_requests": sum(p["draft"] for p in record["pull_evidence"]),
             "labels": dict(Counter(label["name"] for item in items for label in item.get("labels", []))),
             "similar_issue_pairs": pairs, "window": "up to 100 open items; title similarity is advisory"}
 
 
 def repository(record):
+    endpoint = f"repos/{record['repository']}/git/matching-refs/"
+    branches = g.api(endpoint + "heads")
+    tags = g.api(endpoint + "tags")
+    refs = [{"ref": item["ref"], "oid": item["object"]["sha"], "type": item["object"]["type"]}
+            for item in branches + tags]
     return {"metadata": record["metadata"], "engineering_practices": record["practices"],
-            "project_policy_present": bool(record["config"]), "default_branch": record["default_branch"]}
+            "project_policy_present": bool(record["config"]), "default_branch": record["default_branch"],
+            "refs": refs, "ref_scope": "Git reference inventory only; not a backup or recovery guarantee"}
 
 
 QUALITY = g.POLICY["quality_evidence"]
 QUALITY_PATHS = {key: re.compile("|".join(f"(?:{pattern})" for pattern in QUALITY[key]), re.I)
                  for key in ("test_paths", "coverage_paths")}
 QUALITY_WORKFLOWS = set(QUALITY["quality_workflow_tokens"])
+
+
+def coverage_report(path, text):
+    name = PurePosixPath(path).name.casefold()
+    if name == "coverage.xml":
+        root = ElementTree.fromstring(text)
+        return {"format": "cobertura", "covered": int(root.attrib["lines-covered"]), "total": int(root.attrib["lines-valid"])}
+    if name in ("coverage.json", "coverage-summary.json"):
+        data = json.loads(text)
+        if "totals" in data:
+            totals = data["totals"]
+            return {"format": "coverage.py", "covered": int(totals["covered_lines"]), "total": int(totals["num_statements"])}
+        totals = data["total"]["lines"]
+        return {"format": "istanbul", "covered": int(totals["covered"]), "total": int(totals["total"])}
+    if name == "lcov.info":
+        hits, found = 0, 0
+        for line in text.splitlines():
+            if line.startswith("LH:"):
+                hits += int(line[3:])
+            elif line.startswith("LF:"):
+                found += int(line[3:])
+        return {"format": "lcov", "covered": hits, "total": found}
+    return None
 
 
 def quality(record):
@@ -310,8 +387,23 @@ def quality(record):
                 evidence[key].append(path)
     workflows = [path for path in record["workflows"] if QUALITY_WORKFLOWS.intersection(
         re.split(r"[-_.]+", PurePosixPath(path).stem.casefold()))]
+    reports = []
+    for path, sha in record["files"].items():
+        if PurePosixPath(path).name.casefold() not in {"coverage.xml", "coverage.json", "coverage-summary.json", "lcov.info"}:
+            continue
+        try:
+            item = coverage_report(path, g.blob(record["repository"], sha))
+            if item:
+                reports.append({"file": path, **item, "line_rate": item["covered"] / item["total"] if item["total"] else None})
+        except (ValueError, KeyError, TypeError, ElementTree.ParseError, subprocess.CalledProcessError) as error:
+            reports.append({"file": path, "state": "unavailable", "error": type(error).__name__})
+    checks = g.pages(f"repos/{record['repository']}/commits/{record['head']}/check-runs?filter=latest&per_page=100", "check_runs")
+    checks = [{"name": item["name"], "status": item["status"], "conclusion": item["conclusion"],
+               "annotations": (item.get("output") or {}).get("annotations_count")}
+              for item in checks if not item["name"].startswith("Engineering / ")]
     return {"test_path_count": len(evidence["test_paths"]), "coverage_paths": evidence["coverage_paths"],
-            "quality_workflows": workflows, "scope": "structural evidence only; no executed tests or coverage percentage"}
+            "quality_workflows": workflows, "tracked_coverage_reports": reports, "head_checks": checks,
+            "scope": "tracked reports and existing head check results; does not execute tests or infer coverage from filenames"}
 
 
 def deploy(record):

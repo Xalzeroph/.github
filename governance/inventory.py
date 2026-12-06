@@ -5,6 +5,8 @@ import base64
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+from datetime import datetime
+from statistics import median
 import json
 import re
 from pathlib import Path, PurePosixPath
@@ -167,7 +169,7 @@ def inspect(repo, cache):
             "files": {path: sha for path, sha in blobs.items() if (
                 path.startswith(WORKFLOW_DIRECTORY) and path.endswith(WORKFLOW_EXTENSIONS) or PurePosixPath(path).name in POLICY["manifests"]
                 or PurePosixPath(path).name in LOCK_FILES
-                or PurePosixPath(path).name.casefold() in {"readme.md", "citation.cff", "changelog.md", "license", "license.md", "security.md"}
+                or PurePosixPath(path).name.casefold() in {"readme.md", "citation.cff", "changelog.md", "license", "license.md", "security.md", "coverage.xml", "coverage.json", "coverage-summary.json", "lcov.info"}
                 or path in {".github/dependabot.yml", ".github/dependabot.yaml", "renovate.json", "renovate.json5", ".github/renovate.json", ".github/renovate.json5"}
             )},
             "config": config, "managed": managed,
@@ -256,13 +258,24 @@ def ci_status(repo):
     branch = quote(repo["default_branch"], safe="")
     runs = api(f"repos/{name}/actions/runs?branch={branch}&per_page=100")["workflow_runs"]
     latest = {}
+    elapsed, queued = [], []
     for run in runs:
+        if run.get("run_started_at"):
+            start = datetime.fromisoformat(run["run_started_at"].replace("Z", "+00:00"))
+            created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
+            queued.append((start - created).total_seconds())
+            if run["status"] == "completed":
+                updated = datetime.fromisoformat(run["updated_at"].replace("Z", "+00:00"))
+                elapsed.append((updated - start).total_seconds())
         latest.setdefault(run["workflow_id"], {
             "name": run["name"], "status": run["status"],
             "conclusion": run["conclusion"], "url": run["html_url"],
             "id": run["id"], "attempt": run.get("run_attempt"),
         })
-    return {"latest": list(latest.values()), "recent_conclusions": dict(Counter(run["conclusion"] or run["status"] for run in runs)), "sample_size": len(runs)}
+    return {"latest": list(latest.values()), "recent_conclusions": dict(Counter(run["conclusion"] or run["status"] for run in runs)), "sample_size": len(runs),
+            "median_start_delay_seconds": median(queued) if queued else None,
+            "median_observed_elapsed_seconds": median(elapsed) if elapsed else None,
+            "timing_scope": "created to started, started to last update; not billed compute or job duration"}
 
 
 def repositories(owner, installation=False, public_only=False, target=None):
@@ -318,7 +331,7 @@ def collect(owner, *, installation=False, public_only=False, target=None, worker
             "has_issues", "has_projects", "has_wiki", "has_discussions",
             "has_pages", "is_template", "archived", "disabled", "fork",
             "created_at", "pushed_at", "updated_at", "open_issues_count",
-            "language", "size",
+            "language", "size", "stargazers_count", "forks_count", "subscribers_count",
         )}
     return records
 

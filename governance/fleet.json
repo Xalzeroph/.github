@@ -8,10 +8,12 @@
         "contents": "read"
       },
       "inspect": {
-        "contents": "read"
+        "contents": "read",
+        "pull_requests": "read"
       },
       "advisory": {
-        "contents": "read"
+        "contents": "read",
+        "pull_requests": "read"
       },
       "reconcile": {
         "contents": "read"
@@ -23,9 +25,12 @@
     "description": "Repository lifecycle, configuration and engineering practice ownership",
     "domain": "governance",
     "operations": {
-      "inspect": {},
+      "inspect": {
+        "contents": "read"
+      },
       "advisory": {
-        "checks": "write"
+        "checks": "write",
+        "contents": "read"
       }
     }
   },
@@ -34,9 +39,12 @@
     "description": "Source structure and implementation analysis",
     "domain": "engineering",
     "operations": {
-      "inspect": {},
+      "inspect": {
+        "pull_requests": "read"
+      },
       "advisory": {
-        "checks": "write"
+        "checks": "write",
+        "pull_requests": "read"
       }
     }
   },
@@ -45,9 +53,13 @@
     "description": "Independent test and coverage evidence",
     "domain": "engineering",
     "operations": {
-      "inspect": {},
+      "inspect": {
+        "contents": "read",
+        "checks": "read"
+      },
       "advisory": {
-        "checks": "write"
+        "checks": "write",
+        "contents": "read"
       }
     }
   },

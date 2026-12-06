@@ -10,7 +10,7 @@ import subprocess
 from urllib.parse import quote
 
 import inventory as g
-from capabilities import HANDLERS, lock_evidence
+from capabilities import HANDLERS, lock_evidence, pull_evidence
 
 
 ROLES = json.loads(Path(__file__).with_name("fleet.json").read_text(encoding="utf-8"))
@@ -67,9 +67,14 @@ def plan(args):
         with ThreadPoolExecutor() as pool:
             for record, evidence in zip(eligible, pool.map(lock_evidence, eligible)):
                 record["lock_evidence"] = evidence
+    if {"code", "community"}.intersection(roles):
+        with ThreadPoolExecutor() as pool:
+            for record, evidence in zip(eligible, pool.map(pull_evidence, eligible)):
+                record["pull_evidence"] = evidence
     assignments = {role: [r["repository"] for r in eligible] for role in roles}
     write(args.snapshot, {"owner": args.owner, "operation": args.operation, "records": eligible if roles else [],
-                          "assignments": assignments})
+                          "assignments": assignments,
+                          "inventory": [{"repository": r["repository"], "state": r["state"]} for r in records]})
     matrix = {"include": [{"role": role, "credential": f"FLEET_{role.upper()}",
                            "permissions": permissions(role, args.operation)} for role in roles]}
     if output := os.environ.get("GITHUB_OUTPUT"):
@@ -168,7 +173,18 @@ def report(args):
             count = sum(item["overdue"] for item in data.get("milestones", []))
         if count:
             findings.append({"repository": item["repository"], "role": role, "count": count})
-    write(args.output, {"results": results, "findings": findings})
+    snapshot = read(args.snapshot)
+    expected = {(role, repo) for role, repos in snapshot["assignments"].items() for repo in repos}
+    observed = {(r["role"], r["repository"]) for r in results}
+    missing = [{"role": role, "repository": repo} for role, repo in sorted(expected - observed)]
+    inventory = snapshot["inventory"]
+    write(args.output, {"inventory": inventory, "assignments": snapshot["assignments"],
+                        "results": results, "findings": findings, "missing_results": missing})
+    summary(["## Execution coverage",
+             f"- Inventory unavailable: {sum(r['state'] == 'unavailable' for r in inventory)}",
+             f"- Assigned tasks: {len(expected)}",
+             f"- Completed tasks: {sum(r['state'] == 'completed' for r in results)}",
+             f"- Missing task results: {len(missing)}"])
     summary(["## Cross-worker observations", "| Repository | Role | Signals |", "| --- | --- | ---: |",
              *[f"| {r['repository']} | {r['role']} | {r['count']} |" for r in findings]])
     summary(["## Fleet results", "| Worker | Completed | Unavailable | Published checks |", "| --- | ---: | ---: | ---: |",
@@ -198,6 +214,7 @@ def main():
     p.set_defaults(run=work)
     p = sub.add_parser("report")
     p.add_argument("--directory", required=True)
+    p.add_argument("--snapshot", default="fleet-snapshot.json")
     p.add_argument("--output", default="fleet-summary.json")
     p.set_defaults(run=report)
     args = parser.parse_args()

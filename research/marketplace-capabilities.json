@@ -1,0 +1,219 @@
+[
+  {
+    "category": "agent-apps",
+    "owner": "coordinator",
+    "feasibility": "partial",
+    "native": "Task planning, routing, state and native execution",
+    "limit": "Model-dependent agent reasoning; Marketplace agent plans"
+  },
+  {
+    "category": "ai-assisted",
+    "owner": "code",
+    "feasibility": "partial",
+    "native": "Deterministic diagnostics, source transformations and opt-in native execution",
+    "limit": "Hosted inference or a separately available model runtime"
+  },
+  {
+    "category": "api-management",
+    "owner": "code",
+    "feasibility": "partial",
+    "native": "Schema inventory, contract diff, interface documentation and API tests",
+    "limit": "Hosted gateway, external API runtime"
+  },
+  {
+    "category": "backup-utilities",
+    "owner": "repository",
+    "feasibility": "partial",
+    "native": "Ref and object inventory, recovery planning and export via authorized Git",
+    "limit": "Independent redundant storage; no backup copy currently created"
+  },
+  {
+    "category": "chat",
+    "owner": "community",
+    "feasibility": "partial",
+    "native": "Issues, Discussions, comments and native notifications",
+    "limit": "External chat platform synchronization"
+  },
+  {
+    "category": "code-quality",
+    "owner": "quality",
+    "feasibility": "native",
+    "native": "Tracked reports, native checks, test execution and deterministic quality analysis",
+    "limit": "Paid or proprietary analyzers not reproduced"
+  },
+  {
+    "category": "code-review",
+    "owner": "code",
+    "feasibility": "partial",
+    "native": "PR diff, line diagnostics, rule-based review and proposed fixes",
+    "limit": "Hosted semantic AI review without local inference"
+  },
+  {
+    "category": "code-scanning-ready",
+    "owner": "security",
+    "feasibility": "native",
+    "native": "SARIF-compatible diagnostics, repository security observations and native public scanning",
+    "limit": "Private advanced-security features may require paid entitlement"
+  },
+  {
+    "category": "code-search",
+    "owner": "code",
+    "feasibility": "native",
+    "native": "Repository tree, Git history, syntax-aware local indexes and GitHub search",
+    "limit": "Private global search requires authorization"
+  },
+  {
+    "category": "container-ci",
+    "owner": "workflow",
+    "feasibility": "native",
+    "native": "GitHub standard runner container builds when project explicitly uses containers",
+    "limit": "External container registries and paid runner capacity"
+  },
+  {
+    "category": "continuous-integration",
+    "owner": "workflow",
+    "feasibility": "native",
+    "native": "GitHub Actions, reusable workflows, native job results and artifacts",
+    "limit": "External CI orchestration"
+  },
+  {
+    "category": "dependency-management",
+    "owner": "dependency",
+    "feasibility": "partial",
+    "native": "Manifest and lockfile analysis, GitHub sources and update planning",
+    "limit": "New registry version resolution needs registry access unless mirrored on GitHub"
+  },
+  {
+    "category": "deployment",
+    "owner": "deploy",
+    "feasibility": "partial",
+    "native": "GitHub Deployments, Pages, workflow-driven deployment metadata",
+    "limit": "External hosting, production systems and independent uptime"
+  },
+  {
+    "category": "deployment-protection-rules",
+    "owner": "deploy",
+    "feasibility": "conditional",
+    "native": "Native deployment state and optional protection integration where supported",
+    "limit": "Plan/visibility restrictions; external webhook receiver for custom rules"
+  },
+  {
+    "category": "desktop-tools",
+    "owner": "workflow",
+    "feasibility": "partial",
+    "native": "Environment specifications, portable commands and development automation",
+    "limit": "Interactive desktop runtime"
+  },
+  {
+    "category": "ides",
+    "owner": "code",
+    "feasibility": "partial",
+    "native": "Source and configuration assistance, language server configuration and native workflows",
+    "limit": "Interactive IDE frontend or hosted development environment"
+  },
+  {
+    "category": "learning",
+    "owner": "docs",
+    "feasibility": "native",
+    "native": "Markdown guides, example workflows, curriculum and public educational repositories",
+    "limit": "External course services"
+  },
+  {
+    "category": "localization",
+    "owner": "docs",
+    "feasibility": "partial",
+    "native": "Locale inventory, key alignment, translation diffs and manual translation workflow",
+    "limit": "Automatic high-quality translation requires a model or human translator"
+  },
+  {
+    "category": "mobile",
+    "owner": "deploy",
+    "feasibility": "partial",
+    "native": "Native build artifacts, metadata and GitHub release delivery",
+    "limit": "App stores, device farms and signing services"
+  },
+  {
+    "category": "mobile-ci",
+    "owner": "workflow",
+    "feasibility": "conditional",
+    "native": "Standard GitHub runners and project-native mobile builds",
+    "limit": "Device testing, credentials and platform runner limits"
+  },
+  {
+    "category": "monitoring",
+    "owner": "deploy",
+    "feasibility": "partial",
+    "native": "GitHub run, deployment and status history; periodic repository observations",
+    "limit": "Continuous external runtime telemetry"
+  },
+  {
+    "category": "open-source-management",
+    "owner": "repository",
+    "feasibility": "native",
+    "native": "Community files, repository lifecycle, license metadata and contribution coordination",
+    "limit": "External compliance systems"
+  },
+  {
+    "category": "project-management",
+    "owner": "project",
+    "feasibility": "conditional",
+    "native": "Milestones, Issues, labels and authorized Projects v2",
+    "limit": "Personal Projects v2 may require distinct user authorization"
+  },
+  {
+    "category": "publishing",
+    "owner": "release",
+    "feasibility": "native",
+    "native": "Git tags, releases, release assets and public GitHub publication surfaces",
+    "limit": "External registries or DOI registration require external services"
+  },
+  {
+    "category": "reporting",
+    "owner": "coordinator",
+    "feasibility": "native",
+    "native": "Joined reports, job summaries and public dashboards",
+    "limit": "External business reporting sources"
+  },
+  {
+    "category": "security",
+    "owner": "security",
+    "feasibility": "partial",
+    "native": "Advisory database, static analysis, action pins and native public code scanning",
+    "limit": "No guarantee of malware absence; paid/private security features excluded"
+  },
+  {
+    "category": "support",
+    "owner": "community",
+    "feasibility": "native",
+    "native": "Issues, Discussions, duplicate detection and native support workflows",
+    "limit": "External helpdesk synchronization"
+  },
+  {
+    "category": "sustainability",
+    "owner": "workflow",
+    "feasibility": "partial",
+    "native": "Run timing, cache and artifact metadata, avoid redundant execution",
+    "limit": "Direct energy/emissions measurements unavailable from current native evidence"
+  },
+  {
+    "category": "testing",
+    "owner": "quality",
+    "feasibility": "native",
+    "native": "Existing checks, tracked coverage, project-native Actions test workflows",
+    "limit": "External browser/device farms and private billed usage"
+  },
+  {
+    "category": "time-tracking",
+    "owner": "project",
+    "feasibility": "partial",
+    "native": "Commit, issue, PR and workflow timestamp analysis",
+    "limit": "Actual developer working time cannot be inferred from event timestamps"
+  },
+  {
+    "category": "utilities",
+    "owner": "coordinator",
+    "feasibility": "native",
+    "native": "Shared native capability registry and composable repository automation",
+    "limit": "Individual integrations remain subject to their runtime requirements"
+  }
+]

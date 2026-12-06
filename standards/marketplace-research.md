@@ -44,3 +44,29 @@ Blob identifiers identify file content, not repository commit IDs. Release Draft
 | Other Marketplace domains | Chat, localization, monitoring, deployment, backup, project management, mobile CI, design | No specialized execution yet | Assess GitHub-native feasibility and need; no external hosted integration |
 
 No AI review equivalence, malware-free certification, or complete product coverage is claimed. Every capability should report its evidence and scope. Writes remain explicitly opted in, no required gates. Official GitHub Actions are pinned; no external bot credential is granted.
+
+## Incremental Marketplace index
+
+The public [listing snapshot](../research/marketplace-catalog.json) contains 739 unique listings from 37 of the 71 observed pages, with one repeated listing across pages. It preserves IDs, names, slugs, verified-owner flags and heuristic role hints, not copied product descriptions. 241 listings have no role hint. The remaining pages returned HTTP errors; no further requests were attempted after the first run. The resumable [collector](../governance/marketplace.py) now stops on an HTTP error and defaults to a bounded batch. This is a partial, non-atomic index; a listing hint is not a verified feature.
+
+```sh
+python governance/marketplace.py --checkpoint marketplace-checkpoint.json --output marketplace-catalog.json
+```
+
+Additional source references: Reviewdog [filter/filter.go](https://github.com/reviewdog/reviewdog/blob/master/filter/filter.go) (blob 0abd0c40ecfe0eef43595400876996aa285ec8a0), Codecov [action.yml](https://github.com/codecov/codecov-action/blob/main/action.yml) (blob 1dd2688c40ed86489da523e5b834dda2ecbdbceb), Actions Cache restore implementation (blob 54bef49aa92d8689062800cdae296710ffc55341), Changesets release-plan assembly (blob 7dcaee9046dc7589e45dc2e0aba6e35e1c05f682). Codecov's hosted upload is not used.
+
+| Capability | Native implementation |
+| --- | --- |
+| Git reference inventory | Repository reads branch and tag object IDs; not a backup |
+| PR change observation | Code summarizes live changed-file metadata; shared open PR list with Community |
+| API management | Code discovers OpenAPI, Swagger and protobuf specifications; no schema compatibility check |
+| Quality evidence | Quality reads existing head checks and tracked Cobertura, coverage.py, Istanbul, LCOV reports |
+| Workflow analytics | Workflow estimates observed elapsed and start delay medians, reads cache and artifact metadata when permitted |
+| Localization | Docs inventories translation paths; no machine translation |
+| Free-only boundary | No external data upload or hosted App; GitHub standard public runners only; account storage and billing settings still matter |
+
+Future work includes actual opt-in update PR lifecycle, language-aware code analysis, test execution through project-native workflows, complete GitHub-native event/command surfaces, and verified product detail research. External IDE, monitoring infrastructure, external messaging and model services cannot be reproduced merely by registering Apps; implement useful native equivalents rather than claim parity.
+
+The [category feasibility map](../research/marketplace-capabilities.json) covers every functional category in the observed official category list (31; Recently added is a filter). It assigns a primary owner, native subset and explicit limit. Native/partial/conditional labels are feasibility classifications, not implemented-feature claims.
+
+Aggregated fleet reports now retain the full observed inventory state, assigned tasks and missing results, so an unavailable repository or absent worker report is not represented as a clean result.
