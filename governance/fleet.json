@@ -1,99 +1,170 @@
 {
   "coordinator": {
     "name": "Coordinator",
-    "description": "Repository discovery and engineering task planning",
-    "permissions": {
-      "contents": "read"
-    },
-    "operations": []
+    "description": "Shared discovery, task allocation and result aggregation",
+    "domain": "coordination",
+    "operations": {
+      "audit": {
+        "contents": "read"
+      },
+      "inspect": {
+        "contents": "read"
+      },
+      "advisory": {
+        "contents": "read"
+      },
+      "reconcile": {
+        "contents": "read"
+      }
+    }
+  },
+  "repository": {
+    "name": "Repository",
+    "description": "Repository lifecycle, configuration and engineering practice ownership",
+    "domain": "governance",
+    "operations": {
+      "inspect": {},
+      "advisory": {
+        "checks": "write"
+      }
+    }
   },
   "code": {
     "name": "Code",
-    "description": "Module and engineering practice analysis",
-    "permissions": {
-      "contents": "read",
-      "checks": "write"
-    },
-    "operations": [
-      "inspect",
-      "advisory"
-    ]
+    "description": "Source structure and implementation analysis",
+    "domain": "engineering",
+    "operations": {
+      "inspect": {},
+      "advisory": {
+        "checks": "write"
+      }
+    }
+  },
+  "quality": {
+    "name": "Quality",
+    "description": "Independent test and coverage evidence",
+    "domain": "engineering",
+    "operations": {
+      "inspect": {},
+      "advisory": {
+        "checks": "write"
+      }
+    }
   },
   "security": {
     "name": "Security",
-    "description": "Workflow supply-chain reference analysis",
-    "permissions": {
-      "contents": "read",
-      "checks": "write"
-    },
-    "operations": [
-      "inspect",
-      "advisory"
-    ]
+    "description": "Workflow security and resolved-version advisory matching",
+    "domain": "engineering",
+    "operations": {
+      "inspect": {
+        "contents": "read"
+      },
+      "advisory": {
+        "contents": "read",
+        "checks": "write"
+      }
+    }
   },
   "dependency": {
     "name": "Dependency",
-    "description": "Dependency manifest and update ownership analysis",
-    "permissions": {
-      "contents": "read",
-      "checks": "write"
-    },
-    "operations": [
-      "inspect",
-      "advisory"
-    ]
+    "description": "Manifest, lockfile and updater ownership",
+    "domain": "engineering",
+    "operations": {
+      "inspect": {
+        "contents": "read"
+      },
+      "advisory": {
+        "contents": "read",
+        "checks": "write"
+      }
+    }
   },
   "workflow": {
     "name": "Workflow",
-    "description": "CI status and opted-in workflow reconciliation",
-    "permissions": {
-      "contents": "write",
-      "actions": "read",
-      "workflows": "write",
-      "checks": "write"
-    },
-    "operations": [
-      "inspect",
-      "advisory",
-      "reconcile"
-    ]
+    "description": "CI observations and opt-in shared workflow reconciliation",
+    "domain": "delivery",
+    "operations": {
+      "inspect": {
+        "actions": "read"
+      },
+      "advisory": {
+        "actions": "read",
+        "checks": "write"
+      },
+      "reconcile": {
+        "contents": "write",
+        "workflows": "write"
+      }
+    }
   },
   "release": {
     "name": "Release",
-    "description": "Release and tag inventory",
-    "permissions": {
-      "contents": "read",
-      "checks": "write"
-    },
-    "operations": [
-      "inspect",
-      "advisory"
-    ]
+    "description": "Version history and release planning",
+    "domain": "delivery",
+    "operations": {
+      "inspect": {
+        "contents": "read"
+      },
+      "advisory": {
+        "contents": "read",
+        "checks": "write"
+      }
+    }
+  },
+  "deploy": {
+    "name": "Deploy",
+    "description": "Deployment environment and status observations",
+    "domain": "delivery",
+    "operations": {
+      "inspect": {
+        "deployments": "read"
+      },
+      "advisory": {
+        "deployments": "read",
+        "checks": "write"
+      }
+    }
   },
   "docs": {
     "name": "Docs",
-    "description": "Documentation and research artifact inventory",
-    "permissions": {
-      "contents": "read",
-      "checks": "write"
-    },
-    "operations": [
-      "inspect",
-      "advisory"
-    ]
+    "description": "Documentation, citation and knowledge observations",
+    "domain": "knowledge",
+    "operations": {
+      "inspect": {
+        "contents": "read"
+      },
+      "advisory": {
+        "contents": "read",
+        "checks": "write"
+      }
+    }
+  },
+  "project": {
+    "name": "Project",
+    "description": "Milestones, deadlines and work progress",
+    "domain": "knowledge",
+    "operations": {
+      "inspect": {
+        "issues": "read"
+      },
+      "advisory": {
+        "issues": "read",
+        "checks": "write"
+      }
+    }
   },
   "community": {
     "name": "Community",
-    "description": "Open issue and pull request inventory",
-    "permissions": {
-      "contents": "read",
-      "issues": "read",
-      "pull_requests": "read",
-      "checks": "write"
-    },
-    "operations": [
-      "inspect",
-      "advisory"
-    ]
+    "description": "Issue, pull request and interaction observations",
+    "domain": "knowledge",
+    "operations": {
+      "inspect": {
+        "issues": "read"
+      },
+      "advisory": {
+        "issues": "read",
+        "checks": "write"
+      }
+    }
   }
 }

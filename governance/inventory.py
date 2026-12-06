@@ -314,6 +314,12 @@ def collect(owner, *, installation=False, public_only=False, target=None, worker
         record["practices"] = recommend(record, repo, POLICY["signals"])
         record["plan"] = plan
         record["default_branch"] = repo["default_branch"]
+        record["metadata"] = {key: repo.get(key) for key in (
+            "has_issues", "has_projects", "has_wiki", "has_discussions",
+            "has_pages", "is_template", "archived", "disabled", "fork",
+            "created_at", "pushed_at", "updated_at", "open_issues_count",
+            "language", "size",
+        )}
     return records
 
 

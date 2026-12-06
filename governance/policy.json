@@ -168,5 +168,24 @@
         "reproducibility"
       ]
     }
+  },
+  "quality_evidence": {
+    "test_paths": [
+      "(?:^|/)(?:tests?|__tests__|specs?)/",
+      "(?:^|/)(?:test_[^/]+|[^/]+_(?:test|spec))\\.[^/]+$",
+      "\\.(?:test|spec)\\.[^/]+$"
+    ],
+    "coverage_paths": [
+      "(?:^|/)(?:\\.coveragerc|\\.codecov\\.ya?ml|codecov\\.ya?ml|coverage\\.xml|lcov\\.info|coverage\\.json)$"
+    ],
+    "quality_workflow_tokens": [
+      "test",
+      "tests",
+      "quality",
+      "coverage",
+      "lint",
+      "benchmark",
+      "benchmarks"
+    ]
   }
 }

@@ -95,12 +95,14 @@ jobs:
           client-id: ${{ vars[format('{0}_CLIENT_ID', matrix.credential)] }}
           private-key: ${{ secrets[format('{0}_PRIVATE_KEY', matrix.credential)] }}
           owner: ${{ github.repository_owner }}
-          permission-contents: ${{ matrix.contents }}
-          permission-actions: ${{ matrix.actions }}
-          permission-issues: ${{ matrix.issues }}
-          permission-pull-requests: ${{ matrix.pull_requests }}
-          permission-checks: ${{ matrix.checks }}
-          permission-workflows: ${{ matrix.workflows }}
+          permission-metadata: ${{ matrix.permissions.metadata }}
+          permission-deployments: ${{ matrix.permissions.deployments }}
+          permission-contents: ${{ matrix.permissions.contents }}
+          permission-actions: ${{ matrix.permissions.actions }}
+          permission-issues: ${{ matrix.permissions.issues }}
+          permission-pull-requests: ${{ matrix.permissions.pull_requests }}
+          permission-checks: ${{ matrix.permissions.checks }}
+          permission-workflows: ${{ matrix.permissions.workflows }}
       - name: Execute assigned capability
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}

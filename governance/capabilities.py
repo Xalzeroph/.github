@@ -6,13 +6,15 @@ from pathlib import PurePosixPath
 import posixpath
 import re
 import tomllib
+import subprocess
+from datetime import datetime, timezone
 from urllib.parse import quote_plus, unquote, urlencode, urlsplit
 
 import inventory as g
 
 
 def code(record):
-    return {"modules": record["modules"], "practices": record["practices"], **record["structure"]}
+    return {"modules": record["modules"], **record["structure"]}
 
 
 ACTION = re.compile(r"""^\s*(?:-\s*)?uses:\s*['"]?([^\s'"#]+)""")
@@ -43,8 +45,12 @@ def security(record):
                 finding(line, "privileged-pull-request-trigger")
             if UNTRUSTED.search(text):
                 finding(line, "untrusted-event-expression-review")
+    locked = record["lock_evidence"]["packages"]
     return {"references": references, "unpinned": sum(not item["immutable"] for item in references), "findings": findings,
-            "scope": "literal workflow text signals; not vulnerability or malware verdicts"}
+            "advisories": advisory_matches(locked),
+            "queried_versions": {ecosystem: len(packages) for ecosystem, packages in locked.items()},
+            "lock_sources": record["lock_evidence"]["locks"],
+            "scope": "literal workflow text signals and reviewed advisories for supported resolved versions; not a malware verdict"}
 
 
 LOCK_ECOSYSTEMS = {"uv.lock": "pip", "poetry.lock": "pip", "Cargo.lock": "rust", "package-lock.json": "npm"}
@@ -98,21 +104,32 @@ def advisory_matches(locked):
     return sorted(matches.values(), key=lambda item: item["id"])
 
 
-def dependency(record):
-    manifests, locks = [], []
-    locked = defaultdict(set)
+def lock_evidence(record):
+    """Extract resolved public package versions once for Dependency and Security."""
+    locks, locked = [], defaultdict(set)
     for path, sha in record["files"].items():
         name = PurePosixPath(path).name
-        if name not in ("package.json", "pyproject.toml", "Cargo.toml", "requirements.txt") and name not in LOCK_ECOSYSTEMS:
+        if name not in LOCK_ECOSYSTEMS:
+            continue
+        ecosystem = LOCK_ECOSYSTEMS[name]
+        try:
+            packages = lock_packages(name, g.blob(record["repository"], sha))
+        except (subprocess.CalledProcessError, ValueError, TypeError, AttributeError, KeyError) as error:
+            locks.append({"file": path, "ecosystem": ecosystem, "state": "unavailable", "error": type(error).__name__})
+            continue
+        locked[ecosystem].update(packages)
+        locks.append({"file": path, "ecosystem": ecosystem, "resolved_versions": len(packages)})
+    return {"locks": locks, "packages": {key: sorted(values) for key, values in locked.items()}}
+
+
+def dependency(record):
+    manifests = []
+    for path, sha in record["files"].items():
+        name = PurePosixPath(path).name
+        if name not in ("package.json", "pyproject.toml", "Cargo.toml", "requirements.txt"):
             continue
         raw = g.blob(record["repository"], sha)
         try:
-            if name in LOCK_ECOSYSTEMS:
-                packages = lock_packages(name, raw)
-                ecosystem = LOCK_ECOSYSTEMS[name]
-                locked[ecosystem].update(packages)
-                locks.append({"file": path, "ecosystem": ecosystem, "resolved_versions": len(packages)})
-                continue
             if name == "package.json":
                 data = json.loads(raw)
                 deps = {group: data.get(group, {}) for group in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies")}
@@ -133,10 +150,9 @@ def dependency(record):
     files = record["files"]
     dependabot = any(path in files for path in (".github/dependabot.yml", ".github/dependabot.yaml"))
     renovate = any(path in files for path in ("renovate.json", "renovate.json5", ".github/renovate.json", ".github/renovate.json5"))
-    return {"manifests": manifests, "locks": locks, "tools": sorted({tool for module in record["modules"] for tool in module["tools"]}),
-            "dependabot": dependabot, "renovate": renovate, "competing_updaters": dependabot and renovate,
-            "advisories": advisory_matches(locked), "advisory_scope": "GitHub reviewed advisories matching supported lockfile package/version queries; not a complete vulnerability inventory",
-            "queried_versions": {ecosystem: len(packages) for ecosystem, packages in locked.items()}}
+    return {"manifests": manifests, "locks": record["lock_evidence"]["locks"],
+            "tools": sorted({tool for module in record["modules"] for tool in module["tools"]}),
+            "dependabot": dependabot, "renovate": renovate, "competing_updaters": dependabot and renovate}
 
 
 def workflow(record):
@@ -275,4 +291,59 @@ def community(record):
             "similar_issue_pairs": pairs, "window": "up to 100 open items; title similarity is advisory"}
 
 
-HANDLERS = {fn.__name__: fn for fn in (code, security, dependency, workflow, release, docs, community)}
+def repository(record):
+    return {"metadata": record["metadata"], "engineering_practices": record["practices"],
+            "project_policy_present": bool(record["config"]), "default_branch": record["default_branch"]}
+
+
+QUALITY = g.POLICY["quality_evidence"]
+QUALITY_PATHS = {key: re.compile("|".join(f"(?:{pattern})" for pattern in QUALITY[key]), re.I)
+                 for key in ("test_paths", "coverage_paths")}
+QUALITY_WORKFLOWS = set(QUALITY["quality_workflow_tokens"])
+
+
+def quality(record):
+    evidence = {key: [] for key in QUALITY_PATHS}
+    for path in record["paths"]:
+        for key, pattern in QUALITY_PATHS.items():
+            if pattern.search(path):
+                evidence[key].append(path)
+    workflows = [path for path in record["workflows"] if QUALITY_WORKFLOWS.intersection(
+        re.split(r"[-_.]+", PurePosixPath(path).stem.casefold()))]
+    return {"test_path_count": len(evidence["test_paths"]), "coverage_paths": evidence["coverage_paths"],
+            "quality_workflows": workflows, "scope": "structural evidence only; no executed tests or coverage percentage"}
+
+
+def deploy(record):
+    endpoint = f"repos/{record['repository']}"
+    deployments = g.api(endpoint + "/deployments?per_page=100")
+    latest = {}
+    for item in deployments:
+        latest.setdefault(item["environment"], item)
+    environments = []
+    for environment, item in sorted(latest.items()):
+        statuses = g.api(endpoint + f"/deployments/{item['id']}/statuses?per_page=1")
+        environments.append({"environment": environment, "deployment_id": item["id"], "sha": item["sha"],
+                             "state": statuses[0]["state"] if statuses else "unreported",
+                             "created_at": item["created_at"]})
+    return {"environments": environments, "sampled_deployments": len(deployments),
+            "scope": "latest deployment per environment in the most recent 100 GitHub deployments; no external monitoring"}
+
+
+def project(record):
+    milestones = g.pages(f"repos/{record['repository']}/milestones?state=open&per_page=100")
+    now = datetime.now(timezone.utc)
+    items = []
+    for item in milestones:
+        due = item.get("due_on")
+        opened, closed = item["open_issues"], item["closed_issues"]
+        items.append({"number": item["number"], "open": opened, "closed": closed,
+                      "due_on": due, "overdue": bool(due and opened and datetime.fromisoformat(due.replace("Z", "+00:00")) < now)})
+    return {"milestones": items, "open_work": sum(item["open"] for item in items),
+            "closed_work": sum(item["closed"] for item in items),
+            "scope": "repository milestones only; personal Projects v2 requires separate authorization"}
+
+
+HANDLERS = {fn.__name__: fn for fn in (
+    repository, code, quality, security, dependency, workflow, release, deploy, docs, project, community
+)}

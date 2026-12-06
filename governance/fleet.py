@@ -10,11 +10,30 @@ import subprocess
 from urllib.parse import quote
 
 import inventory as g
-from capabilities import HANDLERS
+from capabilities import HANDLERS, lock_evidence
 
 
 ROLES = json.loads(Path(__file__).with_name("fleet.json").read_text(encoding="utf-8"))
-OPERATIONS = ("audit", "inspect", "advisory", "reconcile")
+OPERATIONS = tuple(ROLES["coordinator"]["operations"])
+WORKERS = {role: spec for role, spec in ROLES.items() if role != "coordinator"}
+
+
+def permissions(role, operation):
+    return {"metadata": "read", **ROLES[role]["operations"][operation]}
+
+
+def registration_permissions(role):
+    result = {"metadata": "read"}
+    for operation in ROLES[role]["operations"]:
+        for name, level in permissions(role, operation).items():
+            if result.get(name) != "write":
+                result[name] = level
+    return result
+
+
+def catalog(args):
+    print(json.dumps({role: spec | {"registration_permissions": registration_permissions(role)}
+                      for role, spec in ROLES.items()}, indent=2))
 
 
 def write(path, data):
@@ -36,22 +55,27 @@ def summary(lines):
 def plan(args):
     records = g.collect(args.owner, installation=args.installed, public_only=True, target=args.repository, public_cache=args.cache)
     active = [r for r in records if r["state"] == "active"]
-    roles = [name for name, role in ROLES.items() if args.operation in role["operations"]]
-    if args.role:
-        roles = [name for name in roles if name == args.role]
-    write(args.snapshot, {"owner": args.owner, "operation": args.operation, "records": active})
+    roles = [role for role, spec in WORKERS.items() if args.operation in spec["operations"] and (not args.role or role == args.role)]
+    eligible = active
+    if args.operation == "advisory":
+        eligible = [r for r in active if r["config"].get("advisory_checks") is True]
+    elif args.operation == "reconcile":
+        eligible = [r for r in active if r["decision"] == "update"]
+    if not eligible:
+        roles = []
+    if {"security", "dependency"}.intersection(roles):
+        with ThreadPoolExecutor() as pool:
+            for record, evidence in zip(eligible, pool.map(lock_evidence, eligible)):
+                record["lock_evidence"] = evidence
+    assignments = {role: [r["repository"] for r in eligible] for role in roles}
+    write(args.snapshot, {"owner": args.owner, "operation": args.operation, "records": eligible if roles else [],
+                          "assignments": assignments})
     matrix = {"include": [{"role": role, "credential": f"FLEET_{role.upper()}",
-                           "contents": "write" if args.operation == "reconcile" else "read",
-                           "actions": ROLES[role]["permissions"].get("actions", ""),
-                           "issues": ROLES[role]["permissions"].get("issues", ""),
-                           "pull_requests": ROLES[role]["permissions"].get("pull_requests", ""),
-                           "checks": "write" if args.operation == "advisory" else "",
-                           "workflows": "write" if args.operation == "reconcile" else ""}
-                          for role in roles]}
+                           "permissions": permissions(role, args.operation)} for role in roles]}
     if output := os.environ.get("GITHUB_OUTPUT"):
         with open(output, "a", encoding="utf-8") as stream:
             print("matrix=" + json.dumps(matrix, separators=(",", ":")), file=stream)
-            print("work=" + str(bool(roles and active)).lower(), file=stream)
+            print("work=" + str(bool(roles)).lower(), file=stream)
     summary(["## Coordinator", *[f"- {state}: {count}" for state, count in sorted(Counter(r["state"] for r in records).items())],
              f"- Workers: {', '.join(roles) or 'none'}",
              f"- Reused tree observations: {sum(r.get('cached', False) for r in active)}/{len(active)}",
@@ -105,7 +129,8 @@ def work(args):
     mutation = operation in ("advisory", "reconcile")
     if mutation and not (args.installed and slug):
         raise SystemExit("This operation requires the worker's own installed GitHub App")
-    records = snapshot["records"]
+    assigned = set(snapshot["assignments"].get(role, []))
+    records = [record for record in snapshot["records"] if record["repository"] in assigned]
     if args.installed:
         allowed = {repo["full_name"] for repo in g.repositories(snapshot["owner"], installation=True, public_only=True)}
         records = [record for record in records if record["repository"] in allowed]
@@ -128,7 +153,7 @@ def report(args):
         if role == "security":
             count = len(data.get("findings", [])) + len(data.get("advisories", []))
         elif role == "dependency":
-            count = int(data.get("competing_updaters", False)) + len(data.get("advisories", []))
+            count = int(data.get("competing_updaters", False))
         elif role == "workflow":
             count = sum(run["conclusion"] in ("failure", "timed_out") for run in data.get("runs", {}).get("latest", []))
         elif role == "docs":
@@ -137,6 +162,10 @@ def report(args):
             count = len(data.get("similar_issue_pairs", []))
         elif role == "code":
             count = len(data.get("identical_source_groups", []))
+        elif role == "deploy":
+            count = sum(item["state"] in ("failure", "error") for item in data.get("environments", []))
+        elif role == "project":
+            count = sum(item["overdue"] for item in data.get("milestones", []))
         if count:
             findings.append({"repository": item["repository"], "role": role, "count": count})
     write(args.output, {"results": results, "findings": findings})
@@ -150,6 +179,8 @@ def report(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("catalog")
+    p.set_defaults(run=catalog)
     p = sub.add_parser("plan")
     p.add_argument("--owner", required=True)
     p.add_argument("--operation", choices=OPERATIONS, default="inspect")

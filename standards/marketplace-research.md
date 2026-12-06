@@ -29,12 +29,16 @@ Blob identifiers identify file content, not repository commit IDs. Release Draft
 
 | Domain | Product references | Implemented | Remaining |
 | --- | --- | --- | --- |
-| Coordinator | Prow, Probot, Safe Settings, Allstar | Shared inventory, role matrix, revision cache, aggregate report, transient read recovery | Durable task graph, event forwarding, cross-repo dependency edges |
-| Code | Reviewdog, CodeRabbit, Qodo, Codacy, SonarQube, Codecov | Module and practice inference, extension counts, exact source duplication | Diff-scoped diagnostics, AST/control flow, coverage ingestion, semantic review |
-| Security | actionlint, zizmor, Gitleaks, Socket, Snyk, GitGuardian, OSV-Scanner, Scorecard | Literal action pins, broad permissions, privileged trigger and event expression signals | YAML-aware flow analysis, secret detection, provenance and SBOM |
-| Dependency | Renovate, Dependabot | Manifest counts, supported lockfile versions, GitHub advisory query, updater conflict signal | More lockfile ecosystems, registry lookup, ecosystem version ranges, native lock regeneration, update PR lifecycle |
+| Coordinator | Prow, Probot | Shared inventory, role matrix, revision cache, aggregate report, transient read recovery | Durable task graph, event forwarding, cross-repo dependency edges |
+| Repository | Safe Settings, Allstar | Metadata, lifecycle observation, engineering practice advice | Opt-in settings reconciliation |
+| Code | Reviewdog, CodeRabbit, Qodo | Module inference, extension counts, exact source duplication | Diff-scoped diagnostics, AST/control flow, semantic review |
+| Quality | Codecov, SonarQube, Codacy | Test and coverage path evidence | Executed tests, coverage ingestion, performance evaluation |
+| Security | actionlint, zizmor, Gitleaks, Socket, Snyk, GitGuardian, OSV-Scanner, Scorecard | Literal action pins, broad permissions, privileged trigger and event expression signals, GitHub advisory matching | YAML-aware flow analysis, secret detection, provenance and SBOM |
+| Dependency | Renovate, Dependabot | Manifest counts, shared supported lockfile versions, updater conflict signal | More lockfile ecosystems, registry lookup, ecosystem version ranges, native lock regeneration, update PR lifecycle |
 | Workflow | GitHub Actions, Mergify, CI integrations | Recent workflow outcomes, opted-in shared workflow planning and atomic reconciliation | Failure log analysis, retry and dispatch, resource metrics |
 | Release | Release Please, Release Drafter, Changesets | Release/tag inventory, GraphQL comparison, Conventional Commit category counts and SemVer candidates | Project-specific version policy, changelog, release PR |
+| Deploy | GitHub Deployments, Argo CD, Vercel, Datadog | Native environment deployment status | Opt-in deployment execution, runtime metrics |
+| Project | GitHub milestones, Projects, ZenHub | Milestone progress and overdue signals | Personal Projects v2 authorization, task graph |
 | Docs | Read the Docs, Zenodo, Imgbot, giscus | Documentation/citation inventory and relative README link signals | Documentation generation, citation parsing, artifact graph, media optimization |
 | Community | All Contributors, Labeler, Stale, Mergify, Probot apps | Open item/label counts and title-similarity candidates | Diff labels, issue-PR association, contributor recognition, discussions |
 | Other Marketplace domains | Chat, localization, monitoring, deployment, backup, project management, mobile CI, design | No specialized execution yet | Assess GitHub-native feasibility and need; no external hosted integration |
