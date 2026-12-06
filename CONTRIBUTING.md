@@ -4,4 +4,4 @@ Read the target project's documentation before making changes. Keep changes focu
 
 Describe the motivation, affected behavior and verification performed. For performance changes, include comparable measurements. For research changes, provide reproducible execution commands and distinguish measured results from hypotheses.
 
-Project-local contribution instructions take precedence. Follow the [code of conduct](CODE_OF_CONDUCT.md).
+Choose a direct change or pull request according to the project's workflow and review needs. Prefer clear Conventional Commits where useful; see [working practices](standards/working-practices.md). Project-local contribution instructions take precedence. Follow the [code of conduct](CODE_OF_CONDUCT.md).

@@ -10,6 +10,8 @@ from pathlib import Path, PurePosixPath
 import subprocess
 from urllib.parse import quote
 
+from practices import observe, recommend
+
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = json.loads((ROOT / "governance/policy.json").read_text(encoding="utf-8"))
@@ -111,8 +113,10 @@ def inspect(repo, cache):
         blobs = {entry["path"]: entry["sha"] for entry in entries if entry["type"] == "blob"}
         config = json.loads(blob(name, blobs[CONFIG])) if CONFIG in blobs else {}
         managed = blob(name, blobs[MANAGED]) if MANAGED in blobs else None
+        modules = discover(entries)
         return record | {
-            "state": "active", "head": head, "modules": discover(entries),
+            "state": "active", "head": head, "modules": modules,
+            "signals": observe(blobs, modules),
             "workflows": sorted(p for p in blobs if p.startswith(".github/workflows/") and p.endswith((".yml", ".yaml"))),
             "config": config, "managed": managed, "managed_sha": blobs.get(MANAGED),
             "cached": False,
@@ -190,7 +194,11 @@ def main():
     endpoint = f"users/{owner}/repos?type=owner&per_page=100" if args.public_owner else "user/repos?affiliation=owner&per_page=100"
     repos = sorted(pages(endpoint), key=lambda repo: repo["full_name"].casefold())
     cache_path = ROOT / ".governance-cache.json"
-    signature = hashlib.sha256((ROOT / "governance/policy.json").read_bytes() + Path(__file__).read_bytes()).hexdigest()
+    signature = hashlib.sha256(
+        (ROOT / "governance/policy.json").read_bytes()
+        + Path(__file__).read_bytes()
+        + (ROOT / "governance/practices.py").read_bytes()
+    ).hexdigest()
     previous = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     cache = previous.get("repos", {}) if previous.get("signature") == signature else {}
     if args.public_owner:
@@ -206,13 +214,14 @@ def main():
             action = "review"
             plan = {"reason": str(error)}
         record["decision"] = action
+        record["practices"] = recommend(record, repo)
         if "content" in plan:
             record["planned_workflow"] = MANAGED
         if "reason" in plan:
             record["decision_reason"] = plan["reason"]
     if not args.public_owner:
         cache_path.write_text(json.dumps({"signature": signature, "repos": {
-            record["repository"]: {k: v for k, v in record.items() if k not in ("decision", "decision_reason", "cached")}
+            record["repository"]: {k: v for k, v in record.items() if k not in ("decision", "decision_reason", "cached", "practices", "planned_workflow")}
             for record in records if record["state"] == "active"
         }}, ensure_ascii=False), encoding="utf-8")
     print(json.dumps([

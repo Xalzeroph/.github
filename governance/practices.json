@@ -1,0 +1,137 @@
+{
+  "trunk-based": {
+    "name": "Trunk-based development",
+    "source": "https://dora.dev/capabilities/trunk-based-development/",
+    "level": "recommended",
+    "guidance": "Integrate coherent changes frequently. Direct main commits and short-lived branches are both valid when appropriate; do not require a PR for solo or generated work."
+  },
+  "conventional-commits": {
+    "name": "Conventional Commits 1.0",
+    "source": "https://www.conventionalcommits.org/en/v1.0.0/",
+    "level": "recommended",
+    "guidance": "Prefer descriptive type(scope): subject when it improves history and release automation; do not rewrite history or reject otherwise clear commits."
+  },
+  "code-health": {
+    "name": "Google Engineering Practices",
+    "source": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+    "level": "recommended",
+    "guidance": "Judge design, correctness, readability, complexity and code health. Review the change, not compliance with arbitrary metrics; do not require approval for every edit."
+  },
+  "github-flow": {
+    "name": "GitHub Flow",
+    "source": "https://docs.github.com/en/get-started/using-github/github-flow",
+    "level": "contextual",
+    "when": [
+      "collaborative",
+      "review-needed"
+    ],
+    "guidance": "Use a short-lived branch and pull request where independent review or coordination adds value. Compatible with trunk-based integration."
+  },
+  "semver": {
+    "name": "Semantic Versioning 2.0",
+    "source": "https://semver.org/",
+    "level": "contextual",
+    "when": [
+      "public-api",
+      "versioned-package"
+    ],
+    "guidance": "Describe public API changes with major, minor and patch versions. Breaking changes may be intentional; SemVer does not require preserving obsolete interfaces."
+  },
+  "adr": {
+    "name": "Architecture Decision Records",
+    "source": "https://adr.github.io/",
+    "level": "contextual",
+    "when": [
+      "multi-module",
+      "architecture-docs",
+      "architecture-change"
+    ],
+    "guidance": "Capture the context, decision and consequences of significant architectural changes; ordinary edits need no ADR."
+  },
+  "c4": {
+    "name": "C4 model",
+    "source": "https://c4model.com/",
+    "level": "contextual",
+    "when": [
+      "architecture-docs",
+      "system-boundaries"
+    ],
+    "guidance": "Use context or container views when they clarify a system boundary; create only diagrams that help readers."
+  },
+  "continuous-delivery": {
+    "name": "DORA continuous delivery",
+    "source": "https://dora.dev/capabilities/continuous-delivery/",
+    "level": "contextual",
+    "when": [
+      "delivery-workflow",
+      "deployed-service"
+    ],
+    "guidance": "Favor reproducible builds, incremental delivery and fast useful feedback. Delivery metrics diagnose bottlenecks rather than score developers."
+  },
+  "slsa": {
+    "name": "SLSA build provenance",
+    "source": "https://slsa.dev/",
+    "level": "contextual",
+    "when": [
+      "distribution-workflow",
+      "versioned-package",
+      "distributed-artifact"
+    ],
+    "guidance": "Use provenance and immutable source references where releases have consumers; choose the level justified by the distribution threat model."
+  },
+  "sbom": {
+    "name": "SPDX / CycloneDX",
+    "source": "https://spdx.dev/",
+    "references": [
+      "https://cyclonedx.org/"
+    ],
+    "level": "contextual",
+    "when": [
+      "distribution-workflow",
+      "versioned-package",
+      "distributed-artifact"
+    ],
+    "guidance": "Generate a software bill of materials for distributable artifacts when dependency traceability is valuable; reuse ecosystem tooling."
+  },
+  "scorecard": {
+    "name": "OpenSSF Scorecard",
+    "source": "https://scorecard.dev/",
+    "level": "contextual",
+    "when": [
+      "public-api",
+      "versioned-package",
+      "security-review"
+    ],
+    "guidance": "Use findings as diagnostic advice. Do not enforce a score threshold or attach required checks automatically."
+  },
+  "dependency-maintenance": {
+    "name": "Renovate",
+    "source": "https://docs.renovatebot.com/",
+    "level": "contextual",
+    "when": [
+      "locked-dependencies"
+    ],
+    "guidance": "Use the existing shared preset when dependency update automation is wanted; group coherent updates and retain the project lockfile."
+  },
+  "research-reproducibility": {
+    "name": "ACM Artifact Review and Badging",
+    "source": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+    "level": "contextual",
+    "when": [
+      "research-artifact",
+      "research"
+    ],
+    "guidance": "Record execution interfaces, exact revisions, inputs, seeds and observed results. Follow the venue and project protocol rather than imposing a universal experiment layout."
+  },
+  "citation": {
+    "name": "Citation File Format",
+    "source": "https://citation-file-format.github.io/",
+    "level": "contextual",
+    "when": [
+      "research-artifact",
+      "research",
+      "citable-software"
+    ],
+    "guidance": "Provide citation metadata when the project has a citable release or associated research; do not fabricate bibliographic records."
+  }
+}

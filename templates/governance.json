@@ -1,4 +1,6 @@
 {
+  "context": [],
+  "practices": {},
   "quality": [
     {
       "tool": "uv",

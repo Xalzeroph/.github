@@ -10,4 +10,4 @@
 - Use locked dependencies and reproducible project-owned commands. Prefer uv for Python and pnpm for JavaScript when suitable.
 - Use Git for history. Keep changes coherent, and verify actual behavior before publishing.
 
-Project architecture and public contracts remain under project ownership.
+Project architecture and public contracts remain under project ownership. See [working practices](working-practices.md) for context-sensitive development, review and release guidance.

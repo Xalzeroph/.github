@@ -17,6 +17,28 @@ To opt in, adapt [the configuration example](templates/governance.json) into a p
 
 Reusable workflows are pinned to the last commit changing each workflow. The [public audit](.github/workflows/audit.yml) runs on policy changes, a daily schedule and explicit dispatch. It never reads private repositories or writes project settings. Authenticated local execution can include private projects; its cache and reports must not be published.
 
+## Engineering practices
+
+The [practice catalog](governance/practices.json) is the authority for industry references, recommendation levels, evidence and guidance. The inventory reports applicable practices independently of workflow reconciliation. It never changes branch protection, rulesets, merge permissions, commit history or project architecture.
+
+General practices are recommendations; contextual practices appear only when structural evidence or project declarations make them relevant. A public repository is not automatically a collaborative project, and a release workflow does not prove a stable public API.
+
+Projects may declare context and override any catalog entry in their existing `.github/governance.json`:
+
+```json
+{
+  "context": ["collaborative", "public-api"],
+  "practices": {
+    "github-flow": true,
+    "scorecard": false
+  }
+}
+```
+
+These preferences affect advice only. They do not create checks, require a PR or enable release automation. Omit the `quality` field to preserve existing CI.
+
+Direct main commits remain suitable for solo maintenance and generated assets; use review when it contributes materially. See [working practices](standards/working-practices.md).
+
 ## Resources
 
 - [Engineering standards](standards/engineering.md) and [research standards](standards/research.md)
