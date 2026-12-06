@@ -2,7 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from collections import Counter
+from collections import Counter, defaultdict, deque
 import json
 import os
 from pathlib import Path
@@ -10,6 +10,7 @@ import subprocess
 from urllib.parse import quote
 
 import inventory as g
+from evidence import EvidenceCache
 from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels
 
 
@@ -69,20 +70,24 @@ def plan(args):
         eligible = [r for r in active if r["config"].get("maintenance", {}).get(setting)]
     if not eligible:
         roles = []
-    if {"security", "dependency"}.intersection(roles):
-        with ThreadPoolExecutor() as pool:
-            for record, evidence in zip(eligible, pool.map(lock_evidence, eligible)):
-                record["lock_evidence"] = evidence
-    if args.operation != "maintain" and {"code", "community"}.intersection(roles):
-        with ThreadPoolExecutor() as pool:
-            for record, evidence in zip(eligible, pool.map(pull_evidence, eligible)):
-                record["pull_evidence"] = evidence
+    cache = EvidenceCache(args.evidence_cache, args.owner)
+    provider_registry = {fn.__name__: fn for fn in (lock_evidence, pull_evidence)}
+    required = {key for role in roles for key in ROLES[role].get("evidence_inputs", [])} if args.operation in ("inspect", "advisory") else set()
+    providers = [(key, provider_registry[key]) for key in sorted(required)]
+    with ThreadPoolExecutor() as pool:
+        pending = [(record, key, pool.submit(cache.invoke, function, record))
+                   for record in eligible for key, function in providers]
+        for record, key, future in pending:
+            record[key] = future.result()
+    cache.save()
+    summary([f"- Coordinator evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses"])
     assignments = {role: [r["repository"] for r in eligible] for role in roles}
     write(args.snapshot, {"owner": args.owner, "operation": args.operation, "records": eligible if roles else [],
                           "assignments": assignments,
                           "inventory": [{"repository": r["repository"], "state": r["state"]} for r in records]})
     matrix = {"include": [{"role": role, "credential": f"FLEET_{role.upper()}",
-                           "permissions": permissions(role, args.operation)} for role in roles]}
+                           "permissions": permissions(role, args.operation),
+                           "cache": ROLES[role].get("immutable_evidence", False)} for role in roles]}
     if output := os.environ.get("GITHUB_OUTPUT"):
         with open(output, "a", encoding="utf-8") as stream:
             print("matrix=" + json.dumps(matrix, separators=(",", ":")), file=stream)
@@ -147,10 +152,13 @@ def work(args):
     if args.installed:
         allowed = {repo["full_name"] for repo in g.repositories(snapshot["owner"], installation=True, public_only=True)}
         records = [record for record in records if record["repository"] in allowed]
+    cache = EvidenceCache(args.evidence_cache, snapshot["owner"])
     with ThreadPoolExecutor() as pool:
-        results = list(pool.map(lambda record: execute(record, role, operation, slug), records))
+        results = list(pool.map(lambda record: cache.invoke(execute, record, role, operation, slug), records))
+    cache.save()
     write(args.report, results)
     summary([f"## {ROLES[role]['name']}", f"- Identity: {slug or 'read-only public analysis (no worker App)'}",
+             f"- Evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses",
              *[f"- {state}: {count}" for state, count in sorted(Counter(r["state"] for r in results).items())]])
     if any(r["state"] != "completed" for r in results):
         raise SystemExit(1)
@@ -186,22 +194,59 @@ def report(args):
     observed = {(r["role"], r["repository"]) for r in results}
     missing = [{"role": role, "repository": repo} for role, repo in sorted(expected - observed)]
     inventory = snapshot["inventory"]
-    owned = {r["repository"].casefold(): r["repository"] for r in inventory if r["state"] == "active"}
-    edges = sorted({(r["repository"], owned[target]) for r in results if r["role"] == "dependency"
-                    for target in r.get("result", {}).get("repository_links", []) if target in owned and target != r["repository"].casefold()})
+    owned = {r["repository"].casefold(): r["repository"] for r in inventory if r["state"] in ("active", "control-plane")}
+    edges = set()
+    for row in results:
+        source = row["repository"]
+        data = row.get("result", {})
+        if row["role"] == "dependency":
+            targets = ((target, "package") for target in data.get("repository_links", []))
+        elif row["role"] == "security":
+            targets = (("/".join(ref["source"].split("/")[:2]).casefold(), "workflow" if "/.github/workflows/" in ref["source"] else "action")
+                       for ref in data.get("references", []) if "/" in ref["source"])
+        else:
+            continue
+        edges.update((source, owned[target], kind) for target, kind in targets if target in owned and target != source.casefold())
+    edges = sorted(edges)
     write(args.output, {"inventory": inventory, "assignments": snapshot["assignments"],
                         "results": results, "findings": findings, "missing_results": missing,
-                        "dependency_edges": [{"dependent": a, "dependency": b} for a, b in edges]})
+                        "dependency_edges": [{"dependent": a, "dependency": b, "kind": kind} for a, b, kind in edges]})
     summary(["## Execution coverage",
              f"- Inventory unavailable: {sum(r['state'] == 'unavailable' for r in inventory)}",
              f"- Assigned tasks: {len(expected)}",
              f"- Completed tasks: {sum(r['state'] == 'completed' for r in results)}",
-             f"- Missing task results: {len(missing)}", f"- Explicit cross-repository dependency edges: {len(edges)}"])
+             f"- Missing task results: {len(missing)}", f"- Observed cross-repository dependency edges: {len(edges)}"])
     summary(["## Cross-worker observations", "| Repository | Role | Signals |", "| --- | --- | ---: |",
              *[f"| {r['repository']} | {r['role']} | {r['count']} |" for r in findings]])
     summary(["## Fleet results", "| Worker | Completed | Unavailable | Published checks |", "| --- | ---: | ---: | ---: |",
              *[f"| {role} | {sum(r['state'] == 'completed' for r in rows)} | {sum(r['state'] != 'completed' for r in rows)} | {sum(r.get('published', False) for r in rows)} |"
                for role in HANDLERS if (rows := [r for r in results if r["role"] == role])]])
+
+
+def impact(args):
+    """Traverse reverse dependency edges in linear time; cycles are visited once."""
+    report = read(args.report)
+    names = {row["repository"].casefold(): row["repository"] for row in report["inventory"]}
+    source = names.get(args.repository.casefold())
+    if source is None:
+        matches = [name for key, name in names.items() if key.rsplit("/", 1)[-1] == args.repository.casefold()]
+        if len(matches) != 1:
+            raise SystemExit("Repository not found or ambiguous in report")
+        source = matches[0]
+    reverse = defaultdict(set)
+    for edge in report["dependency_edges"]:
+        reverse[edge["dependency"]].add(edge["dependent"])
+    distance = {source: 0}
+    pending = deque([source])
+    while pending:
+        node = pending.popleft()
+        for dependent in reverse[node]:
+            if dependent not in distance:
+                distance[dependent] = distance[node] + 1
+                pending.append(dependent)
+    print(json.dumps({"changed": source, "affected": [{"repository": name, "distance": depth}
+                     for name, depth in sorted(distance.items(), key=lambda item: (item[1], item[0])) if depth],
+                     "scope": "observed explicit package, action and reusable workflow references only"}, indent=2))
 
 
 def main():
@@ -217,18 +262,24 @@ def main():
     p.add_argument("--installed", action="store_true")
     p.add_argument("--snapshot", default="fleet-snapshot.json")
     p.add_argument("--cache", help="Separate public-only inventory cache")
+    p.add_argument("--evidence-cache", help="Public immutable observation cache")
     p.set_defaults(run=plan)
     p = sub.add_parser("work")
     p.add_argument("--role", choices=HANDLERS, required=True)
     p.add_argument("--installed", action="store_true")
     p.add_argument("--snapshot", default="fleet-snapshot.json")
     p.add_argument("--report", default="fleet-report.json")
+    p.add_argument("--evidence-cache", help="Public immutable observation cache")
     p.set_defaults(run=work)
     p = sub.add_parser("report")
     p.add_argument("--directory", required=True)
     p.add_argument("--snapshot", default="fleet-snapshot.json")
     p.add_argument("--output", default="fleet-summary.json")
     p.set_defaults(run=report)
+    p = sub.add_parser("impact")
+    p.add_argument("--repository", required=True)
+    p.add_argument("--report", default="fleet-summary.json")
+    p.set_defaults(run=impact)
     args = parser.parse_args()
     args.run(args)
 

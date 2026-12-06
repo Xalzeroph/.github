@@ -4,7 +4,6 @@ import argparse
 import base64
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-import hashlib
 from datetime import datetime
 from statistics import median
 import json
@@ -14,6 +13,7 @@ import subprocess
 from urllib.parse import quote
 
 from practices import Evidence, recommend
+from evidence import signature
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -299,19 +299,14 @@ def collect(owner, *, installation=False, public_only=False, target=None, worker
     repos = repositories(owner, installation, public_only, target)
     cache_path = Path(public_cache) if public_only and public_cache else ROOT / PATHS["cache"]
     use_cache = not public_only or bool(public_cache)
-    digest = hashlib.sha256()
-    for path in sorted((ROOT / "governance").iterdir()):
-        if path.suffix in {".py", ".json"}:
-            digest.update(path.name.encode())
-            digest.update(path.read_bytes())
-    signature = digest.hexdigest()
+    revision = signature()
     previous = json.loads(cache_path.read_text(encoding="utf-8")) if use_cache and cache_path.exists() else {}
-    cache = previous.get("repos", {}) if previous.get("signature") == signature and previous.get("owner") == owner and previous.get("public_only") == public_only else {}
+    cache = previous.get("repos", {}) if previous.get("signature") == revision and previous.get("owner") == owner and previous.get("public_only") == public_only else {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         records = list(pool.map(lambda repo: inspect(repo, cache), repos))
     if use_cache and not target:
         cache_path.parent.mkdir(parents=True, exist_ok=True)
-        cache_path.write_text(json.dumps({"signature": signature, "owner": owner, "public_only": public_only, "repos": {
+        cache_path.write_text(json.dumps({"signature": revision, "owner": owner, "public_only": public_only, "repos": {
             record["repository"]: record for record in records if record["state"] == "active"
         }}, ensure_ascii=False), encoding="utf-8")
     requested = {

@@ -8,3 +8,5 @@ node_modules/
 fleet-snapshot.json
 fleet-report.json
 fleet-summary.json
+
+.fleet-*-evidence.json

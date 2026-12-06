@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from urllib.parse import quote_plus, unquote, urlencode, urlsplit
 
 import inventory as g
+from evidence import immutable
 
 
 def pull_evidence(record):
@@ -28,6 +29,7 @@ def pull_evidence(record):
 
 
 
+@immutable(lambda record: record['head'])
 def python_analysis(record):
     """Analyze changed Python source on the immutable default-branch commit, without importing it."""
     endpoint = f"repos/{record['repository']}/commits/{record['head']}"
@@ -90,7 +92,8 @@ ACTION_NAME = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?
 UNTRUSTED = re.compile(r"\$\{\{[^}]*github\.event\.(?:issue\.(?:title|body)|pull_request\.(?:title|body|head\.ref)|comment\.body|review\.body|discussion\.(?:title|body)|head_commit\.message|commits\b)")
 
 
-def security(record):
+@immutable(lambda record: {path: record['files'][path] for path in record['workflows']})
+def workflow_security(record):
     references, findings = [], []
     for path in record["workflows"]:
         content = g.blob(record["repository"], record["files"][path])
@@ -104,7 +107,8 @@ def security(record):
                     immutable = bool(sep and re.fullmatch(r"[0-9a-fA-F]{40}", revision) and ACTION_NAME.fullmatch(source))
                     if value.startswith("docker://"):
                         immutable = bool(re.search(r"@sha256:[0-9a-fA-F]{64}$", value))
-                    references.append({"file": path, "line": line, "source": source if ACTION_NAME.fullmatch(source) else "external", "immutable": immutable})
+                    references.append({"file": path, "line": line, "source": source if ACTION_NAME.fullmatch(source) else "external", "immutable": immutable,
+                                       "revision": revision if ACTION_NAME.fullmatch(source) and immutable else None})
                     if not immutable:
                         finding(line, "mutable-or-unresolved-action-reference")
             if re.match(r"^\s*permissions:\s*write-all\s*(?:#.*)?$", text):
@@ -113,8 +117,12 @@ def security(record):
                 finding(line, "privileged-pull-request-trigger")
             if UNTRUSTED.search(text):
                 finding(line, "untrusted-event-expression-review")
+    return {"references": references, "unpinned": sum(not item["immutable"] for item in references), "findings": findings}
+
+
+def security(record):
     locked = record["lock_evidence"]["packages"]
-    return {"references": references, "unpinned": sum(not item["immutable"] for item in references), "findings": findings,
+    return {**workflow_security(record),
             "advisories": advisory_matches(locked),
             "queried_versions": {ecosystem: len(packages) for ecosystem, packages in locked.items()},
             "lock_sources": record["lock_evidence"]["locks"],
@@ -172,6 +180,7 @@ def advisory_matches(locked):
     return sorted(matches.values(), key=lambda item: item["id"])
 
 
+@immutable(lambda record: {path: sha for path, sha in record['files'].items() if PurePosixPath(path).name in LOCK_ECOSYSTEMS})
 def lock_evidence(record):
     """Extract resolved public package versions once for Dependency and Security."""
     locks, locked = [], defaultdict(set)
@@ -227,7 +236,8 @@ def github_dependency_links(name, raw):
     return links
 
 
-def dependency(record):
+@immutable(lambda record: record['head'])
+def manifest_evidence(record):
     manifests = []
     repository_links = set()
     for path, sha in record["files"].items():
@@ -257,9 +267,13 @@ def dependency(record):
     files = record["files"]
     dependabot = any(path in files for path in (".github/dependabot.yml", ".github/dependabot.yaml"))
     renovate = any(path in files for path in ("renovate.json", "renovate.json5", ".github/renovate.json", ".github/renovate.json5"))
-    return {"manifests": manifests, "repository_links": sorted(repository_links), "locks": record["lock_evidence"]["locks"],
+    return {"manifests": manifests, "repository_links": sorted(repository_links),
             "tools": sorted({tool for module in record["modules"] for tool in module["tools"]}),
             "dependabot": dependabot, "renovate": renovate, "competing_updaters": dependabot and renovate}
+
+
+def dependency(record):
+    return {**manifest_evidence(record), "locks": record["lock_evidence"]["locks"]}
 
 
 def retry_plan(record, runs):
@@ -403,6 +417,7 @@ def release(record):
 MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(\s*(?:<([^>\n]+)>|([^\s)]+))")
 
 
+@immutable(lambda record: record['head'])
 def docs(record):
     files, paths = record["files"], set(record["paths"])
     names = Counter(PurePosixPath(path).name.casefold() for path in files)
@@ -537,7 +552,8 @@ def coverage_report(path, text):
     return None
 
 
-def quality(record):
+@immutable(lambda record: record['head'])
+def quality_evidence(record):
     evidence = {key: [] for key in QUALITY_PATHS}
     for path in record["paths"]:
         for key, pattern in QUALITY_PATHS.items():
@@ -555,13 +571,18 @@ def quality(record):
                 reports.append({"file": path, **item, "line_rate": item["covered"] / item["total"] if item["total"] else None})
         except (ValueError, KeyError, TypeError, ElementTree.ParseError, subprocess.CalledProcessError) as error:
             reports.append({"file": path, "state": "unavailable", "error": type(error).__name__})
+    return {"test_path_count": len(evidence["test_paths"]), "coverage_paths": evidence["coverage_paths"],
+            "quality_workflows": workflows, "tracked_coverage_reports": reports}
+
+
+def quality(record):
     checks = g.pages(f"repos/{record['repository']}/commits/{record['head']}/check-runs?filter=latest&per_page=100", "check_runs")
     checks = [{"name": item["name"], "status": item["status"], "conclusion": item["conclusion"],
                "annotations": (item.get("output") or {}).get("annotations_count")}
               for item in checks if not item["name"].startswith("Engineering / ")]
-    return {"test_path_count": len(evidence["test_paths"]), "coverage_paths": evidence["coverage_paths"],
-            "quality_workflows": workflows, "tracked_coverage_reports": reports, "head_checks": checks,
+    return {**quality_evidence(record), "head_checks": checks,
             "scope": "tracked reports and existing head check results; does not execute tests or infer coverage from filenames"}
+
 
 
 def deploy(record):

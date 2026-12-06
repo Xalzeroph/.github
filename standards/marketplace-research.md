@@ -78,3 +78,5 @@ Aggregated fleet reports now retain the full observed inventory state, assigned 
 - Workflow: failed job and step metadata, explicit first-attempt failed-job retry plan.
 - Community: project-declared title-to-label rules and add-only label plans.
 - `maintain` is a targeted, opt-in operation; never scheduled. See [workflow runs](https://docs.github.com/en/rest/actions/workflow-runs) and [labels](https://docs.github.com/en/rest/issues/labels). Independent App authentication is still required for actual writes.
+
+Immutable observation caching now extends beyond repository trees to parsed lockfiles, workflow security signals, Python AST observations, manifests, documentation and tracked coverage reports. Live advisory and operational state remains uncached. Reverse dependency traversal includes explicit GitHub Actions and reusable workflow references, not only manifest references.

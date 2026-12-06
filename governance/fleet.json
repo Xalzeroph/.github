@@ -51,7 +51,11 @@
         "pull_requests": "read",
         "contents": "read"
       }
-    }
+    },
+    "immutable_evidence": true,
+    "evidence_inputs": [
+      "pull_evidence"
+    ]
   },
   "quality": {
     "name": "Quality",
@@ -66,7 +70,8 @@
         "checks": "write",
         "contents": "read"
       }
-    }
+    },
+    "immutable_evidence": true
   },
   "security": {
     "name": "Security",
@@ -80,7 +85,11 @@
         "contents": "read",
         "checks": "write"
       }
-    }
+    },
+    "immutable_evidence": true,
+    "evidence_inputs": [
+      "lock_evidence"
+    ]
   },
   "dependency": {
     "name": "Dependency",
@@ -94,7 +103,11 @@
         "contents": "read",
         "checks": "write"
       }
-    }
+    },
+    "immutable_evidence": true,
+    "evidence_inputs": [
+      "lock_evidence"
+    ]
   },
   "workflow": {
     "name": "Workflow",
@@ -158,7 +171,8 @@
         "contents": "read",
         "checks": "write"
       }
-    }
+    },
+    "immutable_evidence": true
   },
   "project": {
     "name": "Project",
@@ -189,6 +203,9 @@
       "maintain": {
         "issues": "write"
       }
-    }
+    },
+    "evidence_inputs": [
+      "pull_evidence"
+    ]
   }
 }
