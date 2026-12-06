@@ -12,7 +12,7 @@ from urllib.parse import quote
 import inventory as g
 from evidence import EvidenceCache
 from workflow_model import workflow_evidence
-from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels
+from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels, public_packages
 
 
 ROLES = json.loads(Path(__file__).with_name("fleet.json").read_text(encoding="utf-8"))
@@ -83,15 +83,23 @@ def plan(args):
                    for record in eligible for key, function in providers]
         for record, key, future in pending:
             record[key] = future.result()
+    account = {}
+    if "release" in roles and args.operation in ("inspect", "advisory"):
+        account["public_packages"] = public_packages(args.owner)
     cache.save()
     summary([f"- Coordinator evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses"])
     assignments = {role: [r["repository"] for r in eligible] for role in roles}
     write(args.snapshot, {"owner": args.owner, "operation": args.operation, "records": eligible if roles else [],
-                          "assignments": assignments,
+                          "assignments": assignments, "account": account,
                           "inventory": [{"repository": r["repository"], "state": r["state"]} for r in records]})
     matrix = {"include": [{"role": role, "credential": f"FLEET_{role.upper()}",
                            "permissions": permissions(role, args.operation),
                            "cache": ROLES[role].get("immutable_evidence", False)} for role in roles]}
+    if not any(r["authorization"].get("publish_security_counts") for r in eligible):
+        for entry in matrix["include"]:
+            if entry["role"] == "security":
+                for permission in ("security_events", "vulnerability_alerts"):
+                    entry["permissions"].pop(permission, None)
     if output := os.environ.get("GITHUB_OUTPUT"):
         with open(output, "a", encoding="utf-8") as stream:
             print("matrix=" + json.dumps(matrix, separators=(",", ":")), file=stream)
@@ -213,7 +221,7 @@ def report(args):
         edges.update((source, owned[target], kind) for target, kind in targets if target in owned and target != source.casefold())
     edges = sorted(edges)
     graph = object_graph(results, snapshot)
-    write(args.output, {"object_graph": graph, "inventory": inventory, "assignments": snapshot["assignments"],
+    write(args.output, {"account": snapshot.get("account", {}), "object_graph": graph, "inventory": inventory, "assignments": snapshot["assignments"],
                         "results": results, "findings": findings, "missing_results": missing,
                         "dependency_edges": [{"dependent": a, "dependency": b, "kind": kind} for a, b, kind in edges]})
     summary(["## Execution coverage",
@@ -275,15 +283,27 @@ def object_graph(results, snapshot):
                 edge(workflow, key, "run")
                 edge(key, node(repo, "commit", run["head"]), "executes")
         elif row["role"] == "deploy":
+            for environment in data.get("environment_definitions", {}).get("data", []):
+                edge(parent, node(repo, "environment", environment["name"]), "defines")
             for deployment in data.get("environments", []):
                 key = node(repo, "deployment", deployment["deployment_id"])
                 edge(parent, key, "contains")
                 edge(key, node(repo, "commit", deployment["sha"]), "deploys")
                 edge(key, node(repo, "environment", deployment["environment"]), "targets")
+        elif row["role"] == "community":
+            for issue in data.get("issues", []):
+                key = node(repo, "issue", issue["number"])
+                edge(parent, key, "contains")
+                if issue["milestone"] is not None:
+                    edge(key, node(repo, "milestone", issue["milestone"]), "scheduled-in")
+            for discussion in data.get("discussions", {}).get("data", {}).get("items", []):
+                edge(parent, node(repo, "discussion", discussion["number"]), "contains")
         elif row["role"] == "release":
             for release in data.get("releases", []):
                 key = node(repo, "release-tag", release["tag"])
                 edge(parent, key, "publishes")
+                for asset in release.get("assets", []):
+                    edge(key, node(repo, "release-asset", asset["id"]), "contains")
         elif row["role"] == "project":
             for milestone in data.get("milestones", []):
                 edge(parent, node(repo, "milestone", milestone["number"]), "contains")
@@ -317,6 +337,15 @@ def impact(args):
                      "scope": "observed explicit package, action and reusable workflow references only"}, indent=2))
 
 
+def coverage(args):
+    registry = read(Path(__file__).resolve().parents[1] / "research/atomic-capabilities.json")
+    capabilities = registry["capabilities"]
+    print(json.dumps({"scope": registry["scope"], "total": len(capabilities),
+                      "states": dict(Counter(row["state"] for row in capabilities)),
+                      "roles": {role: dict(Counter(row["state"] for row in capabilities if row["role"] == role))
+                                for role in ROLES}}, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -344,6 +373,8 @@ def main():
     p.add_argument("--snapshot", default="fleet-snapshot.json")
     p.add_argument("--output", default="fleet-summary.json")
     p.set_defaults(run=report)
+    p = sub.add_parser("coverage")
+    p.set_defaults(run=coverage)
     p = sub.add_parser("impact")
     p.add_argument("--repository", required=True)
     p.add_argument("--report", default="fleet-summary.json")

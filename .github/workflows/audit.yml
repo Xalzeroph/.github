@@ -108,6 +108,9 @@ jobs:
           private-key: ${{ secrets[format('{0}_PRIVATE_KEY', matrix.credential)] }}
           owner: ${{ github.repository_owner }}
           permission-metadata: ${{ matrix.permissions.metadata }}
+          permission-security-events: ${{ matrix.permissions.security_events }}
+          permission-vulnerability-alerts: ${{ matrix.permissions.vulnerability_alerts }}
+          permission-discussions: ${{ matrix.permissions.discussions }}
           permission-statuses: ${{ matrix.permissions.statuses }}
           permission-pages: ${{ matrix.permissions.pages }}
           permission-deployments: ${{ matrix.permissions.deployments }}

@@ -1,0 +1,1097 @@
+{
+  "scope": "Working decomposition of observed native surfaces and Marketplace categories; not an exhaustive product-level census. Implemented means a bounded code path exists, not production App write acceptance. Partial includes optional native reads and unverified write paths.",
+  "capabilities": [
+    {
+      "id": "coordinator.repository-discovery",
+      "role": "coordinator",
+      "name": "repository discovery",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.public-snapshot",
+      "role": "coordinator",
+      "name": "public snapshot",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.dynamic-role-assignment",
+      "role": "coordinator",
+      "name": "dynamic role assignment",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.shared-evidence-providers",
+      "role": "coordinator",
+      "name": "shared evidence providers",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.immutable-evidence-caching",
+      "role": "coordinator",
+      "name": "immutable evidence caching",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.result-aggregation",
+      "role": "coordinator",
+      "name": "result aggregation",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.missing-result-accounting",
+      "role": "coordinator",
+      "name": "missing-result accounting",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.reverse-dependency-traversal",
+      "role": "coordinator",
+      "name": "reverse dependency traversal",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.operation-permission-derivation",
+      "role": "coordinator",
+      "name": "operation permission derivation",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.central-authorization",
+      "role": "coordinator",
+      "name": "central authorization",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.marketplace-listing-collection",
+      "role": "coordinator",
+      "name": "Marketplace listing collection",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.native-object-graph",
+      "role": "coordinator",
+      "name": "native object graph",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.cross-repository-dependency-graph",
+      "role": "coordinator",
+      "name": "cross-repository dependency graph",
+      "state": "partial"
+    },
+    {
+      "id": "coordinator.marketplace-capability-mapping",
+      "role": "coordinator",
+      "name": "Marketplace capability mapping",
+      "state": "partial"
+    },
+    {
+      "id": "coordinator.transient-read-recovery",
+      "role": "coordinator",
+      "name": "transient read recovery",
+      "state": "partial"
+    },
+    {
+      "id": "coordinator.event-coordination",
+      "role": "coordinator",
+      "name": "event coordination",
+      "state": "partial"
+    },
+    {
+      "id": "coordinator.durable-task-journal",
+      "role": "coordinator",
+      "name": "durable task journal",
+      "state": "planned"
+    },
+    {
+      "id": "coordinator.task-dependency-scheduling",
+      "role": "coordinator",
+      "name": "task dependency scheduling",
+      "state": "planned"
+    },
+    {
+      "id": "coordinator.incremental-live-observation-scheduling",
+      "role": "coordinator",
+      "name": "incremental live observation scheduling",
+      "state": "planned"
+    },
+    {
+      "id": "coordinator.rate-budget-adaptive-concurrency",
+      "role": "coordinator",
+      "name": "rate-budget adaptive concurrency",
+      "state": "planned"
+    },
+    {
+      "id": "coordinator.historical-trends",
+      "role": "coordinator",
+      "name": "historical trends",
+      "state": "planned"
+    },
+    {
+      "id": "coordinator.control-dashboard",
+      "role": "coordinator",
+      "name": "control dashboard",
+      "state": "planned"
+    },
+    {
+      "id": "coordinator.product-detail-research",
+      "role": "coordinator",
+      "name": "product detail research",
+      "state": "planned"
+    },
+    {
+      "id": "coordinator.cross-role-maintenance-planning",
+      "role": "coordinator",
+      "name": "cross-role maintenance planning",
+      "state": "planned"
+    },
+    {
+      "id": "coordinator.app-token-identity-verification",
+      "role": "coordinator",
+      "name": "App token identity verification",
+      "state": "conditional"
+    },
+    {
+      "id": "coordinator.installation-lifecycle",
+      "role": "coordinator",
+      "name": "installation lifecycle",
+      "state": "conditional"
+    },
+    {
+      "id": "coordinator.lossless-inbound-webhook-delivery",
+      "role": "coordinator",
+      "name": "lossless inbound webhook delivery",
+      "state": "limited"
+    },
+    {
+      "id": "repository.repository-metadata",
+      "role": "repository",
+      "name": "repository metadata",
+      "state": "implemented"
+    },
+    {
+      "id": "repository.git-tree-enumeration",
+      "role": "repository",
+      "name": "Git tree enumeration",
+      "state": "implemented"
+    },
+    {
+      "id": "repository.git-ref-inventory",
+      "role": "repository",
+      "name": "Git ref inventory",
+      "state": "implemented"
+    },
+    {
+      "id": "repository.branch-rules-observation",
+      "role": "repository",
+      "name": "branch rules observation",
+      "state": "implemented"
+    },
+    {
+      "id": "repository.topic-inventory",
+      "role": "repository",
+      "name": "topic inventory",
+      "state": "implemented"
+    },
+    {
+      "id": "repository.engineering-practice-recommendations",
+      "role": "repository",
+      "name": "engineering practice recommendations",
+      "state": "implemented"
+    },
+    {
+      "id": "repository.repository-lifecycle-observation",
+      "role": "repository",
+      "name": "repository lifecycle observation",
+      "state": "partial"
+    },
+    {
+      "id": "repository.git-object-recovery-planning",
+      "role": "repository",
+      "name": "Git object recovery planning",
+      "state": "planned"
+    },
+    {
+      "id": "repository.settings-change-proposal",
+      "role": "repository",
+      "name": "settings change proposal",
+      "state": "planned"
+    },
+    {
+      "id": "repository.repository-migration",
+      "role": "repository",
+      "name": "repository migration",
+      "state": "planned"
+    },
+    {
+      "id": "repository.independent-backup-and-recovery",
+      "role": "repository",
+      "name": "independent backup and recovery",
+      "state": "planned"
+    },
+    {
+      "id": "repository.repository-activity-history",
+      "role": "repository",
+      "name": "repository activity history",
+      "state": "planned"
+    },
+    {
+      "id": "repository.license-policy-coordination",
+      "role": "repository",
+      "name": "license policy coordination",
+      "state": "planned"
+    },
+    {
+      "id": "code.language-and-module-detection",
+      "role": "code",
+      "name": "language and module detection",
+      "state": "implemented"
+    },
+    {
+      "id": "code.identical-source-grouping",
+      "role": "code",
+      "name": "identical source grouping",
+      "state": "implemented"
+    },
+    {
+      "id": "code.pr-diff-summary",
+      "role": "code",
+      "name": "PR diff summary",
+      "state": "implemented"
+    },
+    {
+      "id": "code.python-head-diff-ast-structure",
+      "role": "code",
+      "name": "Python head-diff AST structure",
+      "state": "implemented"
+    },
+    {
+      "id": "code.api-specification-discovery",
+      "role": "code",
+      "name": "API specification discovery",
+      "state": "implemented"
+    },
+    {
+      "id": "code.python-syntax-and-branch-diagnostics",
+      "role": "code",
+      "name": "Python syntax and branch diagnostics",
+      "state": "partial"
+    },
+    {
+      "id": "code.source-search",
+      "role": "code",
+      "name": "source search",
+      "state": "planned"
+    },
+    {
+      "id": "code.multi-language-syntax-trees",
+      "role": "code",
+      "name": "multi-language syntax trees",
+      "state": "planned"
+    },
+    {
+      "id": "code.control-flow",
+      "role": "code",
+      "name": "control flow",
+      "state": "planned"
+    },
+    {
+      "id": "code.data-flow",
+      "role": "code",
+      "name": "data flow",
+      "state": "planned"
+    },
+    {
+      "id": "code.call-graph",
+      "role": "code",
+      "name": "call graph",
+      "state": "planned"
+    },
+    {
+      "id": "code.semantic-duplicate-analysis",
+      "role": "code",
+      "name": "semantic duplicate analysis",
+      "state": "planned"
+    },
+    {
+      "id": "code.api-contract-comparison",
+      "role": "code",
+      "name": "API contract comparison",
+      "state": "planned"
+    },
+    {
+      "id": "code.source-transformation",
+      "role": "code",
+      "name": "source transformation",
+      "state": "planned"
+    },
+    {
+      "id": "code.repair-proposal",
+      "role": "code",
+      "name": "repair proposal",
+      "state": "planned"
+    },
+    {
+      "id": "code.pr-creation-and-update",
+      "role": "code",
+      "name": "PR creation and update",
+      "state": "planned"
+    },
+    {
+      "id": "code.line-level-review",
+      "role": "code",
+      "name": "line-level review",
+      "state": "planned"
+    },
+    {
+      "id": "quality.test-path-inventory",
+      "role": "quality",
+      "name": "test path inventory",
+      "state": "implemented"
+    },
+    {
+      "id": "quality.coverage-format-parsing",
+      "role": "quality",
+      "name": "coverage format parsing",
+      "state": "implemented"
+    },
+    {
+      "id": "quality.head-checks",
+      "role": "quality",
+      "name": "HEAD checks",
+      "state": "implemented"
+    },
+    {
+      "id": "quality.combined-commit-statuses",
+      "role": "quality",
+      "name": "combined commit statuses",
+      "state": "implemented"
+    },
+    {
+      "id": "quality.quality-workflow-identification",
+      "role": "quality",
+      "name": "quality workflow identification",
+      "state": "partial"
+    },
+    {
+      "id": "quality.coverage-observation",
+      "role": "quality",
+      "name": "coverage observation",
+      "state": "partial"
+    },
+    {
+      "id": "quality.junit-result-ingestion",
+      "role": "quality",
+      "name": "JUnit result ingestion",
+      "state": "planned"
+    },
+    {
+      "id": "quality.coverage-delta",
+      "role": "quality",
+      "name": "coverage delta",
+      "state": "planned"
+    },
+    {
+      "id": "quality.performance-regression",
+      "role": "quality",
+      "name": "performance regression",
+      "state": "planned"
+    },
+    {
+      "id": "quality.runtime-quality-trend",
+      "role": "quality",
+      "name": "runtime quality trend",
+      "state": "planned"
+    },
+    {
+      "id": "quality.native-test-coordination",
+      "role": "quality",
+      "name": "native test coordination",
+      "state": "planned"
+    },
+    {
+      "id": "quality.check-annotations",
+      "role": "quality",
+      "name": "check annotations",
+      "state": "planned"
+    },
+    {
+      "id": "quality.accessibility-diagnostics",
+      "role": "quality",
+      "name": "accessibility diagnostics",
+      "state": "planned"
+    },
+    {
+      "id": "security.workflow-pin-analysis",
+      "role": "security",
+      "name": "workflow pin analysis",
+      "state": "implemented"
+    },
+    {
+      "id": "security.broad-workflow-permissions-detection",
+      "role": "security",
+      "name": "broad workflow permissions detection",
+      "state": "implemented"
+    },
+    {
+      "id": "security.privileged-pr-trigger-detection",
+      "role": "security",
+      "name": "privileged PR trigger detection",
+      "state": "implemented"
+    },
+    {
+      "id": "security.shell-expression-signals",
+      "role": "security",
+      "name": "shell expression signals",
+      "state": "implemented"
+    },
+    {
+      "id": "security.resolved-version-advisory-matching",
+      "role": "security",
+      "name": "resolved version advisory matching",
+      "state": "implemented"
+    },
+    {
+      "id": "security.workflow-expression-security",
+      "role": "security",
+      "name": "workflow expression security",
+      "state": "partial"
+    },
+    {
+      "id": "security.native-code-scanning-aggregate",
+      "role": "security",
+      "name": "native code scanning aggregate",
+      "state": "partial"
+    },
+    {
+      "id": "security.native-dependabot-aggregate",
+      "role": "security",
+      "name": "native Dependabot aggregate",
+      "state": "partial"
+    },
+    {
+      "id": "security.static-taint-propagation",
+      "role": "security",
+      "name": "static taint propagation",
+      "state": "planned"
+    },
+    {
+      "id": "security.transitive-action-provenance",
+      "role": "security",
+      "name": "transitive action provenance",
+      "state": "planned"
+    },
+    {
+      "id": "security.sarif-diagnostics",
+      "role": "security",
+      "name": "SARIF diagnostics",
+      "state": "planned"
+    },
+    {
+      "id": "security.credential-safe-secret-detection",
+      "role": "security",
+      "name": "credential-safe secret detection",
+      "state": "planned"
+    },
+    {
+      "id": "security.artifact-attestation-inspection",
+      "role": "security",
+      "name": "artifact attestation inspection",
+      "state": "planned"
+    },
+    {
+      "id": "security.license-risk-analysis",
+      "role": "security",
+      "name": "license risk analysis",
+      "state": "planned"
+    },
+    {
+      "id": "security.malicious-dependency-detection",
+      "role": "security",
+      "name": "malicious dependency detection",
+      "state": "planned"
+    },
+    {
+      "id": "security.secret-scanning-alerts",
+      "role": "security",
+      "name": "secret scanning alerts",
+      "state": "conditional"
+    },
+    {
+      "id": "security.authorized-native-alert-counts",
+      "role": "security",
+      "name": "authorized native alert counts",
+      "state": "conditional"
+    },
+    {
+      "id": "dependency.manifest-inventory",
+      "role": "dependency",
+      "name": "manifest inventory",
+      "state": "implemented"
+    },
+    {
+      "id": "dependency.lockfile-extraction",
+      "role": "dependency",
+      "name": "lockfile extraction",
+      "state": "implemented"
+    },
+    {
+      "id": "dependency.updater-overlap-detection",
+      "role": "dependency",
+      "name": "updater overlap detection",
+      "state": "implemented"
+    },
+    {
+      "id": "dependency.explicit-github-dependency-links",
+      "role": "dependency",
+      "name": "explicit GitHub dependency links",
+      "state": "implemented"
+    },
+    {
+      "id": "dependency.native-sbom-summary",
+      "role": "dependency",
+      "name": "native SBOM summary",
+      "state": "partial"
+    },
+    {
+      "id": "dependency.dependency-license-inventory",
+      "role": "dependency",
+      "name": "dependency license inventory",
+      "state": "partial"
+    },
+    {
+      "id": "dependency.cross-repository-dependency-propagation",
+      "role": "dependency",
+      "name": "cross-repository dependency propagation",
+      "state": "partial"
+    },
+    {
+      "id": "dependency.transitive-dependency-graph",
+      "role": "dependency",
+      "name": "transitive dependency graph",
+      "state": "planned"
+    },
+    {
+      "id": "dependency.ecosystem-range-solving",
+      "role": "dependency",
+      "name": "ecosystem range solving",
+      "state": "planned"
+    },
+    {
+      "id": "dependency.version-lookup",
+      "role": "dependency",
+      "name": "version lookup",
+      "state": "planned"
+    },
+    {
+      "id": "dependency.upgrade-planning",
+      "role": "dependency",
+      "name": "upgrade planning",
+      "state": "planned"
+    },
+    {
+      "id": "dependency.native-lock-regeneration",
+      "role": "dependency",
+      "name": "native lock regeneration",
+      "state": "planned"
+    },
+    {
+      "id": "dependency.update-pr-lifecycle",
+      "role": "dependency",
+      "name": "update PR lifecycle",
+      "state": "planned"
+    },
+    {
+      "id": "dependency.dependency-compatibility-analysis",
+      "role": "dependency",
+      "name": "dependency compatibility analysis",
+      "state": "planned"
+    },
+    {
+      "id": "workflow.workflow-yaml-structure",
+      "role": "workflow",
+      "name": "workflow YAML structure",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.event-inventory",
+      "role": "workflow",
+      "name": "event inventory",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.job-dependency-topology",
+      "role": "workflow",
+      "name": "job dependency topology",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.dispatch-input-schema",
+      "role": "workflow",
+      "name": "dispatch input schema",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.matrix-dimension-observation",
+      "role": "workflow",
+      "name": "matrix dimension observation",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.native-workflow-registry",
+      "role": "workflow",
+      "name": "native workflow registry",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.workflow-run-outcomes",
+      "role": "workflow",
+      "name": "workflow run outcomes",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.failed-job-and-step-metadata",
+      "role": "workflow",
+      "name": "failed job and step metadata",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.cache-usage-observation",
+      "role": "workflow",
+      "name": "cache usage observation",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.artifact-inventory",
+      "role": "workflow",
+      "name": "artifact inventory",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.elapsed-and-start-delay-observations",
+      "role": "workflow",
+      "name": "elapsed and start delay observations",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.reusable-workflow-graph",
+      "role": "workflow",
+      "name": "reusable workflow graph",
+      "state": "partial"
+    },
+    {
+      "id": "workflow.failed-job-retry-execution",
+      "role": "workflow",
+      "name": "failed-job retry execution",
+      "state": "partial"
+    },
+    {
+      "id": "workflow.shared-workflow-reconciliation",
+      "role": "workflow",
+      "name": "shared workflow reconciliation",
+      "state": "partial"
+    },
+    {
+      "id": "workflow.recursive-reusable-workflow-analysis",
+      "role": "workflow",
+      "name": "recursive reusable workflow analysis",
+      "state": "planned"
+    },
+    {
+      "id": "workflow.runtime-critical-path",
+      "role": "workflow",
+      "name": "runtime critical path",
+      "state": "planned"
+    },
+    {
+      "id": "workflow.job-log-failure-attribution",
+      "role": "workflow",
+      "name": "job log failure attribution",
+      "state": "planned"
+    },
+    {
+      "id": "workflow.native-dispatch-coordination",
+      "role": "workflow",
+      "name": "native dispatch coordination",
+      "state": "planned"
+    },
+    {
+      "id": "workflow.runner-resource-trend",
+      "role": "workflow",
+      "name": "runner resource trend",
+      "state": "planned"
+    },
+    {
+      "id": "workflow.workflow-optimization-proposals",
+      "role": "workflow",
+      "name": "workflow optimization proposals",
+      "state": "planned"
+    },
+    {
+      "id": "workflow.resource-sustainability-analysis",
+      "role": "workflow",
+      "name": "resource sustainability analysis",
+      "state": "planned"
+    },
+    {
+      "id": "release.release-and-tag-inventory",
+      "role": "release",
+      "name": "release and tag inventory",
+      "state": "implemented"
+    },
+    {
+      "id": "release.graphql-release-comparison",
+      "role": "release",
+      "name": "GraphQL release comparison",
+      "state": "implemented"
+    },
+    {
+      "id": "release.conventional-commit-classification",
+      "role": "release",
+      "name": "Conventional Commit classification",
+      "state": "implemented"
+    },
+    {
+      "id": "release.semver-candidate",
+      "role": "release",
+      "name": "SemVer candidate",
+      "state": "implemented"
+    },
+    {
+      "id": "release.release-asset-metadata",
+      "role": "release",
+      "name": "release asset metadata",
+      "state": "implemented"
+    },
+    {
+      "id": "release.public-package-inventory",
+      "role": "release",
+      "name": "public package inventory",
+      "state": "partial"
+    },
+    {
+      "id": "release.version-planning",
+      "role": "release",
+      "name": "version planning",
+      "state": "partial"
+    },
+    {
+      "id": "release.multi-module-version-coordination",
+      "role": "release",
+      "name": "multi-module version coordination",
+      "state": "planned"
+    },
+    {
+      "id": "release.changelog-generation",
+      "role": "release",
+      "name": "changelog generation",
+      "state": "planned"
+    },
+    {
+      "id": "release.release-draft-management",
+      "role": "release",
+      "name": "release draft management",
+      "state": "planned"
+    },
+    {
+      "id": "release.release-pr-lifecycle",
+      "role": "release",
+      "name": "release PR lifecycle",
+      "state": "planned"
+    },
+    {
+      "id": "release.package-version-history",
+      "role": "release",
+      "name": "package version history",
+      "state": "planned"
+    },
+    {
+      "id": "release.artifact-provenance",
+      "role": "release",
+      "name": "artifact provenance",
+      "state": "planned"
+    },
+    {
+      "id": "deploy.deployment-status-observation",
+      "role": "deploy",
+      "name": "deployment status observation",
+      "state": "implemented"
+    },
+    {
+      "id": "deploy.pages-status-observation",
+      "role": "deploy",
+      "name": "Pages status observation",
+      "state": "implemented"
+    },
+    {
+      "id": "deploy.environment-definition-observation",
+      "role": "deploy",
+      "name": "environment definition observation",
+      "state": "implemented"
+    },
+    {
+      "id": "deploy.environment-deployment-relationship",
+      "role": "deploy",
+      "name": "environment deployment relationship",
+      "state": "partial"
+    },
+    {
+      "id": "deploy.deployment-history",
+      "role": "deploy",
+      "name": "deployment history",
+      "state": "planned"
+    },
+    {
+      "id": "deploy.deployment-failure-attribution",
+      "role": "deploy",
+      "name": "deployment failure attribution",
+      "state": "planned"
+    },
+    {
+      "id": "deploy.authorized-native-deployment-coordination",
+      "role": "deploy",
+      "name": "authorized native deployment coordination",
+      "state": "planned"
+    },
+    {
+      "id": "deploy.pages-build-history",
+      "role": "deploy",
+      "name": "Pages build history",
+      "state": "planned"
+    },
+    {
+      "id": "deploy.environment-protection-review",
+      "role": "deploy",
+      "name": "environment protection review",
+      "state": "planned"
+    },
+    {
+      "id": "deploy.external-runtime-monitoring",
+      "role": "deploy",
+      "name": "external runtime monitoring",
+      "state": "limited"
+    },
+    {
+      "id": "docs.readme-inventory",
+      "role": "docs",
+      "name": "README inventory",
+      "state": "implemented"
+    },
+    {
+      "id": "docs.relative-readme-link-observation",
+      "role": "docs",
+      "name": "relative README link observation",
+      "state": "implemented"
+    },
+    {
+      "id": "docs.citation-file-inventory",
+      "role": "docs",
+      "name": "citation file inventory",
+      "state": "implemented"
+    },
+    {
+      "id": "docs.localization-path-inventory",
+      "role": "docs",
+      "name": "localization path inventory",
+      "state": "implemented"
+    },
+    {
+      "id": "docs.documentation-structure-analysis",
+      "role": "docs",
+      "name": "documentation structure analysis",
+      "state": "partial"
+    },
+    {
+      "id": "docs.localization-key-alignment",
+      "role": "docs",
+      "name": "localization key alignment",
+      "state": "planned"
+    },
+    {
+      "id": "docs.api-documentation-generation",
+      "role": "docs",
+      "name": "API documentation generation",
+      "state": "planned"
+    },
+    {
+      "id": "docs.citation-metadata-parsing",
+      "role": "docs",
+      "name": "citation metadata parsing",
+      "state": "planned"
+    },
+    {
+      "id": "docs.knowledge-graph",
+      "role": "docs",
+      "name": "knowledge graph",
+      "state": "planned"
+    },
+    {
+      "id": "docs.documentation-change-proposal",
+      "role": "docs",
+      "name": "documentation change proposal",
+      "state": "planned"
+    },
+    {
+      "id": "docs.research-artifact-linkage",
+      "role": "docs",
+      "name": "research artifact linkage",
+      "state": "planned"
+    },
+    {
+      "id": "docs.media-asset-analysis",
+      "role": "docs",
+      "name": "media asset analysis",
+      "state": "planned"
+    },
+    {
+      "id": "project.milestone-progress",
+      "role": "project",
+      "name": "milestone progress",
+      "state": "implemented"
+    },
+    {
+      "id": "project.overdue-milestone-detection",
+      "role": "project",
+      "name": "overdue milestone detection",
+      "state": "implemented"
+    },
+    {
+      "id": "project.issue-milestone-relationships",
+      "role": "project",
+      "name": "issue milestone relationships",
+      "state": "implemented"
+    },
+    {
+      "id": "project.issue-dependency-graph",
+      "role": "project",
+      "name": "issue dependency graph",
+      "state": "planned"
+    },
+    {
+      "id": "project.work-progress-trends",
+      "role": "project",
+      "name": "work progress trends",
+      "state": "planned"
+    },
+    {
+      "id": "project.task-planning",
+      "role": "project",
+      "name": "task planning",
+      "state": "planned"
+    },
+    {
+      "id": "project.cross-repository-roadmap",
+      "role": "project",
+      "name": "cross-repository roadmap",
+      "state": "planned"
+    },
+    {
+      "id": "project.personal-projects-v2-integration",
+      "role": "project",
+      "name": "personal Projects v2 integration",
+      "state": "conditional"
+    },
+    {
+      "id": "project.actual-developer-time-measurement",
+      "role": "project",
+      "name": "actual developer time measurement",
+      "state": "limited"
+    },
+    {
+      "id": "community.open-pr-discovery",
+      "role": "community",
+      "name": "open PR discovery",
+      "state": "implemented"
+    },
+    {
+      "id": "community.open-issue-summary",
+      "role": "community",
+      "name": "open issue summary",
+      "state": "implemented"
+    },
+    {
+      "id": "community.title-similarity-candidates",
+      "role": "community",
+      "name": "title similarity candidates",
+      "state": "implemented"
+    },
+    {
+      "id": "community.contributor-summary",
+      "role": "community",
+      "name": "contributor summary",
+      "state": "implemented"
+    },
+    {
+      "id": "community.label-proposal",
+      "role": "community",
+      "name": "label proposal",
+      "state": "implemented"
+    },
+    {
+      "id": "community.discussion-discovery",
+      "role": "community",
+      "name": "discussion discovery",
+      "state": "partial"
+    },
+    {
+      "id": "community.add-only-label-execution",
+      "role": "community",
+      "name": "add-only label execution",
+      "state": "partial"
+    },
+    {
+      "id": "community.pr-review-coordination",
+      "role": "community",
+      "name": "PR review coordination",
+      "state": "planned"
+    },
+    {
+      "id": "community.issue-lifecycle",
+      "role": "community",
+      "name": "issue lifecycle",
+      "state": "planned"
+    },
+    {
+      "id": "community.discussion-interaction",
+      "role": "community",
+      "name": "discussion interaction",
+      "state": "planned"
+    },
+    {
+      "id": "community.contribution-attribution",
+      "role": "community",
+      "name": "contribution attribution",
+      "state": "planned"
+    },
+    {
+      "id": "community.issue-pr-linkage",
+      "role": "community",
+      "name": "issue PR linkage",
+      "state": "planned"
+    },
+    {
+      "id": "community.native-support-workflows",
+      "role": "community",
+      "name": "native support workflows",
+      "state": "planned"
+    },
+    {
+      "id": "community.contributor-recognition",
+      "role": "community",
+      "name": "contributor recognition",
+      "state": "planned"
+    },
+    {
+      "id": "community.external-chat-synchronization",
+      "role": "community",
+      "name": "external chat synchronization",
+      "state": "limited"
+    },
+    {
+      "id": "community.user-notifications",
+      "role": "community",
+      "name": "user notifications",
+      "state": "limited"
+    }
+  ]
+}

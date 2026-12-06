@@ -87,10 +87,21 @@ def code(record):
             "api_spec_paths": api_specs, "diff_scope": "live pull request file metadata, not semantic code review"}
 
 
+def security_counts(record):
+    if not record["authorization"].get("publish_security_counts"):
+        return {"state": "not-authorized"}
+    endpoint = f"repos/{record['repository']}"
+    return {name: optional_observation(
+        lambda: g.api(endpoint + suffix + "?state=open&per_page=100", "--paginate", "--slurp",
+                      "--jq", "map(length) | add // 0"), lambda count: {"open": count})
+        for name, suffix in (("code_scanning", "/code-scanning/alerts"), ("dependabot", "/dependabot/alerts"))}
+
+
 def security(record):
     locked = record["lock_evidence"]["packages"]
     return {**{key: record['workflow_evidence'][key] for key in ('references', 'findings', 'unpinned')},
             "unavailable_definitions": [model["file"] for model in record["workflow_evidence"]["models"] if model.get("state") == "unavailable"],
+            "native_alert_counts": security_counts(record),
             "advisories": advisory_matches(locked),
             "queried_versions": {ecosystem: len(packages) for ecosystem, packages in locked.items()},
             "lock_sources": record["lock_evidence"]["locks"],
@@ -240,8 +251,21 @@ def manifest_evidence(record):
             "dependabot": dependabot, "renovate": renovate, "competing_updaters": dependabot and renovate}
 
 
+def sbom_summary(data):
+    sbom = data["sbom"]
+    packages = sbom.get("packages", [])
+    relationships = sbom.get("relationships", [])
+    return {"format": sbom["spdxVersion"], "packages": len(packages),
+            "relationships": dict(Counter(r["relationshipType"] for r in relationships)),
+            "declared_licenses": dict(Counter(p.get("licenseDeclared") or "NOASSERTION" for p in packages)),
+            "versioned_packages": sum(bool(p.get("versionInfo")) for p in packages),
+            "scope": "GitHub dependency graph export; not a complete transitive resolution or license verdict"}
+
+
 def dependency(record):
-    return {**manifest_evidence(record), "locks": record["lock_evidence"]["locks"]}
+    sbom = optional_observation(
+        lambda: g.api(f"repos/{record['repository']}/dependency-graph/sbom"), sbom_summary)
+    return {**manifest_evidence(record), "locks": record["lock_evidence"]["locks"], "native_sbom": sbom}
 
 
 def retry_plan(record, runs):
@@ -374,13 +398,28 @@ def release_delta(record, tag):
     return delta
 
 
+PACKAGE_TYPES = ("npm", "maven", "rubygems", "nuget", "container", "docker")
+
+
+def public_packages(owner):
+    """One owner-wide public package observation; never include private packages."""
+    return {kind: optional_observation(
+        lambda: g.pages(f"users/{owner}/packages?package_type={kind}&visibility=public&per_page=100"),
+        lambda rows: [{"id": item["id"], "name": item["name"], "versions": item["version_count"],
+                       "repository": (item.get("repository") or {}).get("full_name")}
+                      for item in rows if item.get("visibility") == "public"])
+        for kind in PACKAGE_TYPES}
+
+
 def release(record):
     endpoint = f"repos/{record['repository']}"
-    releases = g.api(endpoint + "/releases?per_page=10")
+    releases = [r for r in g.api(endpoint + "/releases?per_page=10") if not r["draft"]]
     tags = g.api(endpoint + "/tags?per_page=10")
-    result = {"releases": [{"tag": r["tag_name"], "draft": r["draft"], "prerelease": r["prerelease"]} for r in releases],
+    result = {"releases": [{"tag": r["tag_name"], "id": r["id"], "prerelease": r["prerelease"],
+                            "assets": [{"id": asset["id"], "size": asset["size"], "downloads": asset["download_count"],
+                                        "digest": asset.get("digest")} for asset in r.get("assets", [])]} for r in releases],
               "tags": [tag["name"] for tag in tags], "window": "latest ten releases and tags"}
-    stable = next((r for r in releases if not r["draft"] and not r["prerelease"]), None)
+    stable = next((r for r in releases if not r["prerelease"]), None)
     if stable:
         result["since_release"] = release_delta(record, stable["tag_name"])
     return result
@@ -456,6 +495,37 @@ def apply_labels(record):
     return {"applied": applied}
 
 
+DISCUSSIONS = """
+query($owner:String!,$name:String!,$cursor:String){
+ repository(owner:$owner,name:$name){
+  discussions(first:100,after:$cursor){
+   totalCount nodes{number closed isAnswered category{name}} pageInfo{hasNextPage endCursor}
+  }
+ }
+}
+"""
+
+
+def discussion_evidence(record):
+    if not record["metadata"].get("has_discussions"):
+        return {"state": "not-enabled"}
+    owner, name = record["repository"].split("/", 1)
+    def collect():
+        cursor, items = None, []
+        while True:
+            response = g.api("graphql", payload={"query": DISCUSSIONS, "variables": {
+                "owner": owner, "name": name, "cursor": cursor}})
+            if response.get("errors"):
+                raise ValueError("Discussion query unavailable")
+            page = response["data"]["repository"]["discussions"]
+            items.extend({"number": item["number"], "closed": item["closed"], "answered": item["isAnswered"],
+                          "category": item["category"]["name"]} for item in page["nodes"])
+            if not page["pageInfo"]["hasNextPage"]:
+                return {"total": page["totalCount"], "items": items}
+            cursor = page["pageInfo"]["endCursor"]
+    return optional_observation(collect, lambda value: value)
+
+
 def community(record):
     if record["pull_evidence"] is None:
         raise ValueError("Open pull request evidence unavailable")
@@ -481,7 +551,9 @@ def community(record):
         lambda rows: {"sampled_contributors": len(rows or []),
                       "sampled_contributions": sum(row["contributions"] for row in rows or []),
                       "scope": "first page of public contributor records"})
-    return {"contributors": contributors, "sampled_open_issues": sum("pull_request" not in item for item in items),
+    discussions = discussion_evidence(record)
+    return {"discussions": discussions, "contributors": contributors, "sampled_open_issues": sum("pull_request" not in item for item in items),
+            "issues": [{"number": item["number"], "milestone": (item.get("milestone") or {}).get("number")} for item in items if "pull_request" not in item],
             "label_plan": label_plan(record, items),
             "open_pull_requests": len(record["pull_evidence"]),
             "draft_pull_requests": sum(p["draft"] for p in record["pull_evidence"]),
@@ -593,7 +665,13 @@ def deploy(record):
         lambda: g.api(endpoint + "/pages"),
         lambda data: {key: data.get(key) for key in ("status", "build_type", "source", "https_enforced")})
         if record["metadata"].get("has_pages") else {"state": "not-enabled"})
-    return {"pages": pages, "environments": environments, "sampled_deployments": len(deployments),
+    definitions = optional_observation(
+        lambda: g.pages(endpoint + "/environments?per_page=100", "environments"),
+        lambda rows: [{"name": item["name"], "id": item["id"],
+                       "protection_rule_types": [rule["type"] for rule in item.get("protection_rules", [])],
+                       "deployment_branch_policy": item.get("deployment_branch_policy")}
+                      for item in rows])
+    return {"environment_definitions": definitions, "pages": pages, "environments": environments, "sampled_deployments": len(deployments),
             "scope": "latest deployment per environment in the most recent 100 GitHub deployments; no external monitoring"}
 
 

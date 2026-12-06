@@ -79,9 +79,9 @@
   {
     "surface": "code-scanning",
     "owner": "security",
-    "state": "missing",
-    "current": "No SARIF integration",
-    "next": "Public native scanning results and annotations"
+    "state": "partial",
+    "current": "Explicitly authorized aggregate open alert counts; no location or message export",
+    "next": "Actual App-token authorization; SARIF ingestion and reporting"
   },
   {
     "surface": "secret-scanning",
@@ -93,16 +93,16 @@
   {
     "surface": "dependabot-alerts",
     "owner": "security",
-    "state": "missing",
-    "current": "Public advisory matching is not repository alert ingestion",
-    "next": "Authorized alert metadata"
+    "state": "partial",
+    "current": "Explicitly authorized aggregate open alert counts",
+    "next": "Actual App-token authorization and update lifecycle"
   },
   {
     "surface": "dependency-graph",
     "owner": "dependency",
     "state": "partial",
-    "current": "Supported manifest and lock evidence",
-    "next": "Native dependency graph SBOM, ecosystem resolution"
+    "current": "Supported manifest/lock evidence and native SPDX SBOM summary",
+    "next": "Ecosystem resolution and dependency update lifecycle"
   },
   {
     "surface": "issues",
@@ -114,9 +114,9 @@
   {
     "surface": "discussions",
     "owner": "community",
-    "state": "missing",
-    "current": "Not implemented",
-    "next": "Native GraphQL discovery and authorized interaction"
+    "state": "partial",
+    "current": "GraphQL discussion metadata with pagination",
+    "next": "Authorized interaction"
   },
   {
     "surface": "releases",
@@ -128,9 +128,9 @@
   {
     "surface": "packages",
     "owner": "release",
-    "state": "missing",
-    "current": "Not implemented",
-    "next": "Native package metadata and artifact provenance"
+    "state": "partial",
+    "current": "Owner-level public package inventory; six native package types",
+    "next": "Version and provenance lifecycle"
   },
   {
     "surface": "deployments",
@@ -142,9 +142,9 @@
   {
     "surface": "environments",
     "owner": "deploy",
-    "state": "missing",
-    "current": "Not implemented",
-    "next": "Permission-scoped environment metadata"
+    "state": "partial",
+    "current": "Native environment definitions and protection-rule type metadata",
+    "next": "Authorized deployment coordination"
   },
   {
     "surface": "pages",

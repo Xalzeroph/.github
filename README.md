@@ -64,3 +64,5 @@ Community defaults are inherited by eligible repositories without local override
 The fleet keeps project-specific Actions and domain commands in their own repositories. Shared immutable evidence is cached separately from live observations. The `impact` subcommand traverses the observed cross-repository graph from a changed dependency without running downstream workflows.
 
 Projects need no governance adapter or configuration for read-only observation. Central authorization is declared in `governance/authorizations.json`; project Actions remain autonomous. The native Actions projection and object graph are available in the fleet report.
+
+`python governance/fleet.py coverage` summarizes the working atomic capability registry, with distinct implemented, partial, planned, conditional and limited states. The count is a development inventory rather than a claim of total Marketplace parity.

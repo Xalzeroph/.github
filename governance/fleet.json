@@ -81,11 +81,15 @@
     "domain": "engineering",
     "operations": {
       "inspect": {
-        "contents": "read"
+        "contents": "read",
+        "security_events": "read",
+        "vulnerability_alerts": "read"
       },
       "advisory": {
         "contents": "read",
-        "checks": "write"
+        "checks": "write",
+        "security_events": "read",
+        "vulnerability_alerts": "read"
       }
     },
     "evidence_inputs": [
@@ -157,12 +161,14 @@
     "operations": {
       "inspect": {
         "deployments": "read",
-        "pages": "read"
+        "pages": "read",
+        "actions": "read"
       },
       "advisory": {
         "deployments": "read",
         "checks": "write",
-        "pages": "read"
+        "pages": "read",
+        "actions": "read"
       }
     }
   },
@@ -201,11 +207,13 @@
     "domain": "knowledge",
     "operations": {
       "inspect": {
-        "issues": "read"
+        "issues": "read",
+        "discussions": "read"
       },
       "advisory": {
         "issues": "read",
-        "checks": "write"
+        "checks": "write",
+        "discussions": "read"
       },
       "maintain": {
         "issues": "write"
