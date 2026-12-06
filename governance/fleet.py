@@ -10,12 +10,13 @@ import subprocess
 from urllib.parse import quote
 
 import inventory as g
-from capabilities import HANDLERS, lock_evidence, pull_evidence
+from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels
 
 
 ROLES = json.loads(Path(__file__).with_name("fleet.json").read_text(encoding="utf-8"))
 OPERATIONS = tuple(ROLES["coordinator"]["operations"])
 WORKERS = {role: spec for role, spec in ROLES.items() if role != "coordinator"}
+MAINTENANCE = {"workflow": ("retry_workflow_ids", retry_failed), "community": ("issue_labels", apply_labels)}
 
 
 def permissions(role, operation):
@@ -53,6 +54,8 @@ def summary(lines):
 
 
 def plan(args):
+    if args.operation == "maintain" and (not args.repository or args.role not in MAINTENANCE):
+        raise SystemExit("Maintenance requires one explicit repository and an implemented worker role")
     records = g.collect(args.owner, installation=args.installed, public_only=True, target=args.repository, public_cache=args.cache)
     active = [r for r in records if r["state"] == "active"]
     roles = [role for role, spec in WORKERS.items() if args.operation in spec["operations"] and (not args.role or role == args.role)]
@@ -61,13 +64,16 @@ def plan(args):
         eligible = [r for r in active if r["config"].get("advisory_checks") is True]
     elif args.operation == "reconcile":
         eligible = [r for r in active if r["decision"] == "update"]
+    elif args.operation == "maintain":
+        setting, _ = MAINTENANCE[args.role]
+        eligible = [r for r in active if r["config"].get("maintenance", {}).get(setting)]
     if not eligible:
         roles = []
     if {"security", "dependency"}.intersection(roles):
         with ThreadPoolExecutor() as pool:
             for record, evidence in zip(eligible, pool.map(lock_evidence, eligible)):
                 record["lock_evidence"] = evidence
-    if {"code", "community"}.intersection(roles):
+    if args.operation != "maintain" and {"code", "community"}.intersection(roles):
         with ThreadPoolExecutor() as pool:
             for record, evidence in zip(eligible, pool.map(pull_evidence, eligible)):
                 record["pull_evidence"] = evidence
@@ -113,6 +119,8 @@ def execute(record, role, operation, slug):
         if operation == "reconcile":
             repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
             result["result"] = {"decision": g.apply(repo, record, record["plan"])}
+        elif operation == "maintain":
+            result["result"] = MAINTENANCE[role][1](record)
         else:
             result["result"] = HANDLERS[role](record)
             if operation == "advisory" and record["config"].get("advisory_checks") is True:
@@ -131,7 +139,7 @@ def work(args):
     if operation not in ROLES[role]["operations"]:
         raise SystemExit("Operation not assigned to this worker")
     slug = os.environ.get("FLEET_APP_SLUG")
-    mutation = operation in ("advisory", "reconcile")
+    mutation = operation in ("advisory", "reconcile", "maintain")
     if mutation and not (args.installed and slug):
         raise SystemExit("This operation requires the worker's own installed GitHub App")
     assigned = set(snapshot["assignments"].get(role, []))
@@ -178,13 +186,17 @@ def report(args):
     observed = {(r["role"], r["repository"]) for r in results}
     missing = [{"role": role, "repository": repo} for role, repo in sorted(expected - observed)]
     inventory = snapshot["inventory"]
+    owned = {r["repository"].casefold(): r["repository"] for r in inventory if r["state"] == "active"}
+    edges = sorted({(r["repository"], owned[target]) for r in results if r["role"] == "dependency"
+                    for target in r.get("result", {}).get("repository_links", []) if target in owned and target != r["repository"].casefold()})
     write(args.output, {"inventory": inventory, "assignments": snapshot["assignments"],
-                        "results": results, "findings": findings, "missing_results": missing})
+                        "results": results, "findings": findings, "missing_results": missing,
+                        "dependency_edges": [{"dependent": a, "dependency": b} for a, b in edges]})
     summary(["## Execution coverage",
              f"- Inventory unavailable: {sum(r['state'] == 'unavailable' for r in inventory)}",
              f"- Assigned tasks: {len(expected)}",
              f"- Completed tasks: {sum(r['state'] == 'completed' for r in results)}",
-             f"- Missing task results: {len(missing)}"])
+             f"- Missing task results: {len(missing)}", f"- Explicit cross-repository dependency edges: {len(edges)}"])
     summary(["## Cross-worker observations", "| Repository | Role | Signals |", "| --- | --- | ---: |",
              *[f"| {r['repository']} | {r['role']} | {r['count']} |" for r in findings]])
     summary(["## Fleet results", "| Worker | Completed | Unavailable | Published checks |", "| --- | ---: | ---: | ---: |",

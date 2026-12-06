@@ -7,5 +7,9 @@
       "path": ".",
       "command": "ruff check ."
     }
-  ]
+  ],
+  "maintenance": {
+    "retry_workflow_ids": [],
+    "issue_labels": {}
+  }
 }

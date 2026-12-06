@@ -270,7 +270,8 @@ def ci_status(repo):
         latest.setdefault(run["workflow_id"], {
             "name": run["name"], "status": run["status"],
             "conclusion": run["conclusion"], "url": run["html_url"],
-            "id": run["id"], "attempt": run.get("run_attempt"),
+            "id": run["id"], "attempt": run.get("run_attempt"), "head": run["head_sha"],
+            "workflow_id": run["workflow_id"], "event": run["event"], "created_at": run["created_at"],
         })
     return {"latest": list(latest.values()), "recent_conclusions": dict(Counter(run["conclusion"] or run["status"] for run in runs)), "sample_size": len(runs),
             "median_start_delay_seconds": median(queued) if queued else None,

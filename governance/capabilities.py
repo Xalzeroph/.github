@@ -1,6 +1,7 @@
 """Independent domain observations over a shared immutable repository snapshot."""
 
 from collections import Counter, defaultdict
+import ast
 import json
 from pathlib import PurePosixPath
 import posixpath
@@ -27,6 +28,44 @@ def pull_evidence(record):
 
 
 
+def python_analysis(record):
+    """Analyze changed Python source on the immutable default-branch commit, without importing it."""
+    endpoint = f"repos/{record['repository']}/commits/{record['head']}"
+    try:
+        changed = g.api(endpoint + "?per_page=100")
+    except subprocess.CalledProcessError:
+        return {"state": "unavailable", "files": [], "scope": "head commit diff unavailable"}
+    sources = [item for item in changed.get("files", []) if item["filename"].endswith(".py")
+               and item["status"] != "removed"]
+    results = []
+    for item in sources:
+        path = item["filename"]
+        try:
+            tree = ast.parse(g.blob(record["repository"], item["sha"]), filename=path)
+        except (SyntaxError, ValueError, UnicodeError, subprocess.CalledProcessError) as error:
+            results.append({"file": path, "state": "unavailable", "error": type(error).__name__,
+                            "line": getattr(error, "lineno", None)})
+            continue
+        functions, imports, classes, branches = 0, set(), 0, 0
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                functions += 1
+            elif isinstance(node, ast.ClassDef):
+                classes += 1
+            elif isinstance(node, ast.Import):
+                imports.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom):
+                if node.module:
+                    imports.add("." * node.level + node.module)
+            if isinstance(node, (ast.If, ast.For, ast.AsyncFor, ast.While, ast.IfExp, ast.ExceptHandler, ast.Match)):
+                branches += 1
+            elif isinstance(node, ast.BoolOp):
+                branches += len(node.values) - 1
+        results.append({"file": path, "functions": functions, "classes": classes,
+                        "import_count": len(imports), "branch_nodes": branches})
+    return {"files": results, "scope": "Python files in first page of default-branch head commit diff; syntax and structural branch counts only"}
+
+
 def code(record):
     if record["pull_evidence"] is None:
         raise ValueError("Open pull request evidence unavailable")
@@ -36,11 +75,13 @@ def code(record):
         files = g.pages(endpoint)
         extensions = Counter(PurePosixPath(item["filename"]).suffix.casefold() or "(none)" for item in files)
         changes.append({"number": pull["number"], "observed_head": pull["head"], "files": len(files),
+                        "status_counts": dict(Counter(item["status"] for item in files)),
                         "additions": sum(item["additions"] for item in files), "deletions": sum(item["deletions"] for item in files),
                         "extensions": dict(extensions), "api_file_limit_reached": len(files) == 3000})
     api_specs = [p for p in record["paths"] if PurePosixPath(p).name.casefold() in
                  {"openapi.yaml", "openapi.yml", "openapi.json", "swagger.yaml", "swagger.yml", "swagger.json"} or p.endswith(".proto")]
     return {"modules": record["modules"], **record["structure"], "open_pr_diffs": changes,
+            "python_analysis": python_analysis(record),
             "api_spec_paths": api_specs, "diff_scope": "live pull request file metadata, not semantic code review"}
 
 
@@ -149,13 +190,52 @@ def lock_evidence(record):
     return {"locks": locks, "packages": {key: sorted(values) for key, values in locked.items()}}
 
 
+GITHUB_REPOSITORY = re.compile(r"(?:https?://github\.com/|ssh://git@github\.com/|git@github\.com:|github:)([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)", re.I)
+
+
+def github_dependency_links(name, raw):
+    """Extract GitHub repository URLs only from dependency declarations, not project metadata."""
+    try:
+        if name == "package.json":
+            data = json.loads(raw)
+            values = [data.get(key, {}) for key in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies", "overrides")]
+        elif name == "pyproject.toml":
+            data = tomllib.loads(raw)
+            project = data.get("project", {})
+            tool = data.get("tool", {})
+            values = [project.get("dependencies", []), project.get("optional-dependencies", {}),
+                      data.get("dependency-groups", {}), tool.get("uv", {}).get("sources", {}),
+                      tool.get("poetry", {}).get("dependencies", {})]
+        elif name == "Cargo.toml":
+            data = tomllib.loads(raw)
+            values = [data.get(key, {}) for key in ("dependencies", "dev-dependencies", "build-dependencies")]
+            values.append(data.get("workspace", {}).get("dependencies", {}))
+        else:
+            values = [line for line in raw.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+    except (ValueError, TypeError, AttributeError):
+        return set()
+    links = set()
+    while values:
+        value = values.pop()
+        if isinstance(value, dict):
+            values.extend(value.values())
+        elif isinstance(value, list):
+            values.extend(value)
+        elif isinstance(value, str):
+            for owner, repo in GITHUB_REPOSITORY.findall(value):
+                links.add(f"{owner}/{repo.removesuffix('.git')}".casefold())
+    return links
+
+
 def dependency(record):
     manifests = []
+    repository_links = set()
     for path, sha in record["files"].items():
         name = PurePosixPath(path).name
         if name not in ("package.json", "pyproject.toml", "Cargo.toml", "requirements.txt"):
             continue
         raw = g.blob(record["repository"], sha)
+        repository_links.update(github_dependency_links(name, raw))
         try:
             if name == "package.json":
                 data = json.loads(raw)
@@ -177,9 +257,34 @@ def dependency(record):
     files = record["files"]
     dependabot = any(path in files for path in (".github/dependabot.yml", ".github/dependabot.yaml"))
     renovate = any(path in files for path in ("renovate.json", "renovate.json5", ".github/renovate.json", ".github/renovate.json5"))
-    return {"manifests": manifests, "locks": record["lock_evidence"]["locks"],
+    return {"manifests": manifests, "repository_links": sorted(repository_links), "locks": record["lock_evidence"]["locks"],
             "tools": sorted({tool for module in record["modules"] for tool in module["tools"]}),
             "dependabot": dependabot, "renovate": renovate, "competing_updaters": dependabot and renovate}
+
+
+def retry_plan(record, runs):
+    """Only propose reruns of explicitly selected native workflows at the observed HEAD."""
+    selected = set(record["config"].get("maintenance", {}).get("retry_workflow_ids", []))
+    return [{"run_id": run["id"], "workflow_id": run["workflow_id"], "attempt": run["attempt"], "head": run["head"]}
+            for run in runs if run["workflow_id"] in selected and run["head"] == record["head"]
+            and run["conclusion"] in ("failure", "timed_out") and run["attempt"] == 1]
+
+
+def retry_failed(record):
+    repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
+    if g.ref(repo) != record["head"]:
+        return {"state": "changed", "submitted": []}
+    runs = g.ci_status(repo)["latest"]
+    plan = retry_plan(record, runs)
+    submitted = []
+    for item in plan:
+        endpoint = f"repos/{record['repository']}/actions/runs/{item['run_id']}"
+        current = g.api(endpoint)
+        if current["run_attempt"] != item["attempt"] or current["head_sha"] != item["head"] or current["conclusion"] not in ("failure", "timed_out"):
+            continue
+        g.api(endpoint + "/rerun-failed-jobs", "--method", "POST")
+        submitted.append(item["run_id"])
+    return {"submitted": submitted, "candidates": plan}
 
 
 def workflow(record):
@@ -199,6 +304,22 @@ def workflow(record):
                 result[name]["sample_count"] = len(data["artifacts"])
         except (subprocess.CalledProcessError, KeyError, TypeError) as error:
             result[name] = {"state": "unavailable", "error": type(error).__name__}
+    failed = []
+    for run in result["runs"]["latest"]:
+        if run["conclusion"] not in ("failure", "timed_out"):
+            continue
+        try:
+            jobs = g.pages(endpoint + f"runs/{run['id']}/attempts/{run['attempt']}/jobs?per_page=100", "jobs")
+            failed.append({"run_id": run["id"], "workflow_id": run["workflow_id"], "head": run["head"],
+                           "attempt": run["attempt"], "jobs": [
+                               {"name": j["name"], "conclusion": j["conclusion"], "steps": [
+                                   {"name": step["name"], "number": step["number"], "conclusion": step["conclusion"]}
+                                   for step in j.get("steps", []) if step["conclusion"] in ("failure", "timed_out")]}
+                               for j in jobs if j["conclusion"] in ("failure", "timed_out")]})
+        except (subprocess.CalledProcessError, KeyError) as error:
+            failed.append({"run_id": run["id"], "state": "unavailable", "error": type(error).__name__})
+    result["failed_jobs"] = failed
+    result["maintenance_plan"] = retry_plan(record, result["runs"]["latest"])
     return result
 
 
@@ -312,6 +433,42 @@ def docs(record):
             "link_scope": "inline relative README links; generated paths and code examples may need review"}
 
 
+def label_plan(record, items):
+    """Use explicit project rules and add labels only; never remove existing labels."""
+    rules = record["config"].get("maintenance", {}).get("issue_labels", {})
+    if not rules:
+        return []
+    patterns = {label: tuple(word.casefold() for word in words if word)
+                for label, words in rules.items()}
+    plans = []
+    for item in items:
+        if "pull_request" in item:
+            continue
+        title = item["title"].casefold()
+        current = {label["name"] for label in item["labels"]}
+        labels = sorted(label for label, words in patterns.items()
+                        if label not in current and any(word in title for word in words))
+        if labels:
+            plans.append({"number": item["number"], "labels": labels})
+    return plans
+
+
+def apply_labels(record):
+    repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
+    if g.ref(repo) != record["head"]:
+        return {"state": "changed", "applied": []}
+    endpoint = f"repos/{record['repository']}"
+    items = g.pages(endpoint + "/issues?state=open&per_page=100")
+    existing = {label["name"] for label in g.pages(endpoint + "/labels?per_page=100")}
+    applied = []
+    for item in label_plan(record, items):
+        labels = sorted(existing.intersection(item["labels"]))
+        if labels:
+            g.api(endpoint + f"/issues/{item['number']}/labels", "--method", "POST", payload={"labels": labels})
+            applied.append({"number": item["number"], "labels": labels})
+    return {"applied": applied}
+
+
 def community(record):
     if record["pull_evidence"] is None:
         raise ValueError("Open pull request evidence unavailable")
@@ -333,6 +490,7 @@ def community(record):
         for term in terms:
             inverted[term].add(number)
     return {"sampled_open_issues": sum("pull_request" not in item for item in items),
+            "label_plan": label_plan(record, items),
             "open_pull_requests": len(record["pull_evidence"]),
             "draft_pull_requests": sum(p["draft"] for p in record["pull_evidence"]),
             "labels": dict(Counter(label["name"] for item in items for label in item.get("labels", []))),

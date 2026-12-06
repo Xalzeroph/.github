@@ -17,6 +17,9 @@
       },
       "reconcile": {
         "contents": "read"
+      },
+      "maintain": {
+        "contents": "read"
       }
     }
   },
@@ -40,11 +43,13 @@
     "domain": "engineering",
     "operations": {
       "inspect": {
-        "pull_requests": "read"
+        "pull_requests": "read",
+        "contents": "read"
       },
       "advisory": {
         "checks": "write",
-        "pull_requests": "read"
+        "pull_requests": "read",
+        "contents": "read"
       }
     }
   },
@@ -106,6 +111,10 @@
       "reconcile": {
         "contents": "write",
         "workflows": "write"
+      },
+      "maintain": {
+        "actions": "write",
+        "contents": "read"
       }
     }
   },
@@ -176,6 +185,9 @@
       "advisory": {
         "issues": "read",
         "checks": "write"
+      },
+      "maintain": {
+        "issues": "write"
       }
     }
   }

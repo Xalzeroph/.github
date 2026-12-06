@@ -5,7 +5,7 @@ on:
       operation:
         description: Fleet operation
         type: choice
-        options: [inspect, audit, advisory, reconcile]
+        options: [inspect, audit, advisory, reconcile, maintain]
         default: inspect
       repository:
         description: Optional repository name

@@ -70,3 +70,11 @@ Future work includes actual opt-in update PR lifecycle, language-aware code anal
 The [category feasibility map](../research/marketplace-capabilities.json) covers every functional category in the observed official category list (31; Recently added is a filter). It assigns a primary owner, native subset and explicit limit. Native/partial/conditional labels are feasibility classifications, not implemented-feature claims.
 
 Aggregated fleet reports now retain the full observed inventory state, assigned tasks and missing results, so an unavailable repository or absent worker report is not represented as a clean result.
+
+### Native maintenance and analysis expansion
+
+- Code: immutable head-commit Python AST observations and PR change status counts.
+- Dependency: GitHub repository references in dependency declarations, joined to the observed account inventory.
+- Workflow: failed job and step metadata, explicit first-attempt failed-job retry plan.
+- Community: project-declared title-to-label rules and add-only label plans.
+- `maintain` is a targeted, opt-in operation; never scheduled. See [workflow runs](https://docs.github.com/en/rest/actions/workflow-runs) and [labels](https://docs.github.com/en/rest/issues/labels). Independent App authentication is still required for actual writes.
