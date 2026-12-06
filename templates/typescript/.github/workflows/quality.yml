@@ -1,0 +1,9 @@
+# Replace main with a pinned commit and adapt the script.
+name: Quality
+on: [push, pull_request]
+jobs:
+  quality:
+    uses: Xalzeroph/.github/.github/workflows/typescript.yml@main
+    with:
+      node-version: '22'
+      script: check

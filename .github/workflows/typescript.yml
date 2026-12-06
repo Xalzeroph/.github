@@ -1,0 +1,30 @@
+name: JavaScript and TypeScript quality
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        required: true
+        type: string
+      script:
+        description: Project-owned pnpm script
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Project quality command
+        env:
+          QUALITY_SCRIPT: ${{ inputs.script }}
+        run: pnpm run "$QUALITY_SCRIPT"

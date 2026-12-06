@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a reproducible defect
+body:
+  - type: textarea
+    id: bug-description
+    attributes:
+      label: Describe the bug
+      description: Explain the observed behavior and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Provide the smallest reproducible example, commands, or relevant logs. Remove credentials and private data.
+    validations:
+      required: true
+  - type: textarea
+    id: system-info
+    attributes:
+      label: Environment
+      description: Relevant operating system, runtime, dependency versions, and commit.
+  - type: checkboxes
+    id: contributions
+    attributes:
+      label: Contributions
+      options:
+        - label: I am willing to investigate or submit a fix.

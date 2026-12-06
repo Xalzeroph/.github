@@ -1,0 +1,25 @@
+name: Python quality
+on:
+  workflow_call:
+    inputs:
+      command:
+        description: Project-owned command in the locked uv environment
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Project quality command
+        env:
+          QUALITY_COMMAND: ${{ inputs.command }}
+        run: uv run --locked bash -c "$QUALITY_COMMAND"
