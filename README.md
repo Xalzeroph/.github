@@ -17,6 +17,12 @@ To opt in, adapt [the configuration example](templates/governance.json) into a p
 
 Reusable workflows are pinned to the last commit changing each workflow. The [public audit](.github/workflows/audit.yml) runs on policy changes, a daily schedule and explicit dispatch. It never reads private repositories or writes project settings. Authenticated local execution can include private projects; its cache and reports must not be published.
 
+## Policy extension
+
+[Policy data](governance/policy.json) defines manifest signatures, tool evidence, implied tools, reusable workflow inputs, managed paths and structural signals. [Practice data](governance/practices.json) maps those signals to advice. Adding a recognized tool or changing a signal's paths, topics or workflow tokens does not require modifying the engine.
+
+The inventory traverses each changed tree once, reuses observations by owner, revision and policy fingerprint, and queries workflow versions only for opted-in toolchains. Concurrency uses the executor runtime default unless overridden with `--workers`. Repository names and project-specific commands are not embedded in the engine.
+
 ## Engineering practices
 
 The [practice catalog](governance/practices.json) is the authority for industry references, recommendation levels, evidence and guidance. The inventory reports applicable practices independently of workflow reconciliation. It never changes branch protection, rulesets, merge permissions, commit history or project architecture.

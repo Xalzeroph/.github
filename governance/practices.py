@@ -1,51 +1,62 @@
-"""Resolve advisory practices from evidence and project-local preferences."""
+"""Derive advisory practices from declarative evidence and local preferences."""
 
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path
+import re
 
 
-CATALOG_PATH = Path(__file__).with_name("practices.json")
-CATALOG = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+CATALOG = json.loads(Path(__file__).with_name("practices.json").read_text(encoding="utf-8"))
 
 
-def observe(paths, modules):
-    """Extract inexpensive structural signals without inferring team size or API stability."""
-    names = {PurePosixPath(path).name.casefold() for path in paths}
-    facts = set()
-    if len(modules) > 1:
-        facts.add("multi-module")
-    if any(set(module["tools"]) - {"cargo", "pip"} for module in modules) or "cargo.lock" in names:
-        facts.add("locked-dependencies")
-    if "citation.cff" in names or any(
-        PurePosixPath(path).suffix.casefold() == ".tex"
-        and any(part.casefold() in {"paper", "papers", "manuscript"} for part in PurePosixPath(path).parts[:-1])
-        for path in paths
-    ):
-        facts.add("research-artifact")
-    if any(
-        path.casefold().startswith(("docs/adr/", "docs/architecture/", "architecture/"))
-        or PurePosixPath(path).name.casefold() == "architecture.md"
-        for path in paths
-    ):
-        facts.add("architecture-docs")
-    for path in paths:
-        if not path.startswith(".github/workflows/"):
-            continue
-        tokens = set(PurePosixPath(path).stem.casefold().replace("_", "-").split("-"))
-        if tokens & {"release", "deploy", "publish"}:
-            facts.add("delivery-workflow")
-        if tokens & {"release", "package", "pypi", "crates", "npm"}:
-            facts.add("distribution-workflow")
-    return sorted(facts)
+class Evidence:
+    """Collect structural signals while visiting repository paths."""
+
+    def __init__(self, rules, lock_files):
+        self.rules = rules
+        self.lock_files = lock_files
+        self.facts = set()
+        self.paths = {
+            key: re.compile("|".join(f"(?:{pattern})" for pattern in rule["paths"]))
+            for key, rule in rules.items() if rule.get("paths")
+        }
+        self.workflow_tokens = {
+            key: set(rule["workflow_tokens"])
+            for key, rule in rules.items() if rule.get("workflow_tokens")
+        }
+        self.lock_signals = {
+            key for key, rule in rules.items() if rule.get("dependency_files") == "locks"
+        }
+
+    def visit(self, path, workflow):
+        if path.name in self.lock_files:
+            self.facts.update(self.lock_signals)
+        normalized = str(path).casefold()
+        for key, pattern in self.paths.items():
+            if key not in self.facts and pattern.fullmatch(normalized):
+                self.facts.add(key)
+        if workflow:
+            tokens = set(re.split(r"[-_]+", path.stem.casefold()))
+            self.facts.update(
+                key for key, wanted in self.workflow_tokens.items() if wanted & tokens
+            )
+
+    def finish(self, modules):
+        self.facts.update(
+            key for key, rule in self.rules.items()
+            if "minimum_modules" in rule and len(modules) >= rule["minimum_modules"]
+        )
+        return sorted(self.facts)
 
 
-def recommend(record, repo):
+def recommend(record, repo, rules):
     if record["state"] != "active":
         return []
     config = record["config"]
     facts = set(record["signals"]) | set(config.get("context", []))
-    if {"research", "scientific-computing", "reproducibility"} & set(repo.get("topics", [])):
-        facts.add("research")
+    topics = set(repo.get("topics", []))
+    facts.update(
+        key for key, rule in rules.items() if topics.intersection(rule.get("topics", []))
+    )
     preferences = config.get("practices", {})
     result = []
     for key, practice in CATALOG.items():

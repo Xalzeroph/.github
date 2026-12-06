@@ -16,19 +16,6 @@
     "Project.toml": "julia",
     "pubspec.yaml": "dart"
   },
-  "locks": {
-    "uv.lock": "uv",
-    "poetry.lock": "poetry",
-    "Pipfile.lock": "pipenv",
-    "requirements.txt": "pip",
-    "pnpm-lock.yaml": "pnpm",
-    "package-lock.json": "npm",
-    "yarn.lock": "yarn",
-    "bun.lock": "bun",
-    "bun.lockb": "bun",
-    "Cargo.lock": "cargo",
-    "go.sum": "go"
-  },
   "ignored_directories": [
     "node_modules",
     ".venv",
@@ -37,30 +24,149 @@
     "third-party",
     "__pycache__"
   ],
-  "workflows": {
+  "tools": {
     "uv": {
-      "file": "python.yml",
-      "input": "command"
+      "stack": "python",
+      "files": [
+        "uv.lock"
+      ],
+      "workflow": {
+        "file": "python.yml",
+        "inputs": [
+          "command"
+        ]
+      }
+    },
+    "poetry": {
+      "stack": "python",
+      "files": [
+        "poetry.lock"
+      ]
+    },
+    "pipenv": {
+      "stack": "python",
+      "files": [
+        "Pipfile.lock"
+      ]
+    },
+    "pip": {
+      "stack": "python",
+      "files": [
+        "requirements.txt"
+      ],
+      "dependency_manifest": true
     },
     "pnpm": {
-      "file": "typescript.yml",
-      "input": "script"
+      "stack": "javascript",
+      "files": [
+        "pnpm-lock.yaml"
+      ],
+      "workflow": {
+        "file": "typescript.yml",
+        "inputs": [
+          "script",
+          "node-version"
+        ]
+      }
+    },
+    "npm": {
+      "stack": "javascript",
+      "files": [
+        "package-lock.json"
+      ]
+    },
+    "yarn": {
+      "stack": "javascript",
+      "files": [
+        "yarn.lock"
+      ]
+    },
+    "bun": {
+      "stack": "javascript",
+      "files": [
+        "bun.lock",
+        "bun.lockb"
+      ]
     },
     "cargo": {
-      "file": "rust.yml",
-      "input": "command"
+      "stack": "rust",
+      "files": [
+        "Cargo.lock"
+      ],
+      "implied_by": [
+        "Cargo.toml"
+      ],
+      "workflow": {
+        "file": "rust.yml",
+        "inputs": [
+          "command"
+        ]
+      }
+    },
+    "go": {
+      "stack": "go",
+      "files": [
+        "go.sum"
+      ]
     }
   },
-  "tool_stacks": {
-    "uv": "python",
-    "poetry": "python",
-    "pipenv": "python",
-    "pip": "python",
-    "pnpm": "javascript",
-    "npm": "javascript",
-    "yarn": "javascript",
-    "bun": "javascript",
-    "cargo": "rust",
-    "go": "go"
+  "paths": {
+    "configuration": ".github/governance.json",
+    "managed_workflow": ".github/workflows/shared-quality.yml",
+    "workflow_directory": ".github/workflows",
+    "workflow_extensions": [
+      ".yml",
+      ".yaml"
+    ],
+    "cache": ".governance-cache.json"
+  },
+  "excluded_repository_flags": [
+    "archived",
+    "fork",
+    "disabled"
+  ],
+  "signals": {
+    "multi-module": {
+      "minimum_modules": 2
+    },
+    "locked-dependencies": {
+      "dependency_files": "locks"
+    },
+    "research-artifact": {
+      "paths": [
+        "(?:.*/)?citation\\.cff",
+        "(?:.*/)?(?:paper|papers|manuscript)/.*\\.tex"
+      ]
+    },
+    "architecture-docs": {
+      "paths": [
+        "(?:.*/)?architecture\\.md",
+        "docs/(?:adr|architecture)/.+",
+        "architecture/.+"
+      ]
+    },
+    "delivery-workflow": {
+      "workflow_tokens": [
+        "release",
+        "deploy",
+        "publish"
+      ]
+    },
+    "distribution-workflow": {
+      "workflow_tokens": [
+        "release",
+        "package",
+        "pypi",
+        "crates",
+        "npm"
+      ]
+    },
+    "research": {
+      "topics": [
+        "research",
+        "scientific-computing",
+        "reproducibility"
+      ]
+    }
   }
 }
