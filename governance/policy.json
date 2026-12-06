@@ -50,5 +50,17 @@
       "file": "rust.yml",
       "input": "command"
     }
+  },
+  "tool_stacks": {
+    "uv": "python",
+    "poetry": "python",
+    "pipenv": "python",
+    "pip": "python",
+    "pnpm": "javascript",
+    "npm": "javascript",
+    "yarn": "javascript",
+    "bun": "javascript",
+    "cargo": "rust",
+    "go": "go"
   }
 }

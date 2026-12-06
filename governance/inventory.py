@@ -78,12 +78,18 @@ def discover(entries):
         if not module["stacks"]:
             continue
         tools = set(module["tools"])
+        compatible = {tool for tool, stack in POLICY["tool_stacks"].items() if stack in module["stacks"]}
+        tools.intersection_update(compatible)
+        inherited = set()
         for parent in PurePosixPath(root).parents:
-            tools.update(modules.get(str(parent), {}).get("tools", ()))
+            candidates = compatible.intersection(modules.get(str(parent), {}).get("tools", ()))
+            inherited.update(candidates)
+        inherited.difference_update(tools)
         if "rust" in module["stacks"]:
             tools.add("cargo")
         result.append({
             "path": root, "stacks": sorted(module["stacks"]), "tools": sorted(tools),
+            "inherited_tool_hints": sorted(inherited - tools),
             "available_workflows": sorted(tools.intersection(POLICY["workflows"])),
         })
     return result
@@ -100,14 +106,14 @@ def inspect(repo, cache):
         head = ref(repo)
         old = cache.get(name)
         if old and old["head"] == head:
-            return record | old | {"cached": True}
+            return old | record | {"cached": True}
         entries = tree(name, head)
         blobs = {entry["path"]: entry["sha"] for entry in entries if entry["type"] == "blob"}
         config = json.loads(blob(name, blobs[CONFIG])) if CONFIG in blobs else {}
         managed = blob(name, blobs[MANAGED]) if MANAGED in blobs else None
         return record | {
             "state": "active", "head": head, "modules": discover(entries),
-            "workflows": sorted(p for p in blobs if p.startswith(".github/workflows/")),
+            "workflows": sorted(p for p in blobs if p.startswith(".github/workflows/") and p.endswith((".yml", ".yaml"))),
             "config": config, "managed": managed, "managed_sha": blobs.get(MANAGED),
             "cached": False,
         }
@@ -200,6 +206,8 @@ def main():
             action = "review"
             plan = {"reason": str(error)}
         record["decision"] = action
+        if "content" in plan:
+            record["planned_workflow"] = MANAGED
         if "reason" in plan:
             record["decision_reason"] = plan["reason"]
     if not args.public_owner:
