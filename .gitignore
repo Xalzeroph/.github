@@ -12,3 +12,5 @@ fleet-summary.json
 .fleet-*-evidence.json
 
 .fleet-libs/
+
+fleet-journal.jsonl

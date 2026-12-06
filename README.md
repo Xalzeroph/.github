@@ -66,3 +66,5 @@ The fleet keeps project-specific Actions and domain commands in their own reposi
 Projects need no governance adapter or configuration for read-only observation. Central authorization is declared in `governance/authorizations.json`; project Actions remain autonomous. The native Actions projection and object graph are available in the fleet report.
 
 `python governance/fleet.py coverage` summarizes the working atomic capability registry, with distinct implemented, partial, planned, conditional and limited states. The count is a development inventory rather than a claim of total Marketplace parity.
+
+Use `fleet.py work --journal <path>` for same-snapshot read-only recovery and `fleet.py compare --before <report> --after <report>` for observation differences. Project-native execution remains independent.

@@ -1,16 +1,18 @@
 """Coordinate a self-owned GitHub App fleet through a shared public snapshot."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import Counter, defaultdict, deque
 import json
 import os
 from pathlib import Path
 import subprocess
 from urllib.parse import quote
+from uuid import uuid4
 
 import inventory as g
-from evidence import EvidenceCache
+from evidence import EvidenceCache, fingerprint
+from journal import Journal
 from workflow_model import workflow_evidence
 from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels, public_packages
 
@@ -40,7 +42,10 @@ def catalog(args):
 
 
 def write(path, data):
-    Path(path).write_text(json.dumps(data, ensure_ascii=True, indent=2), encoding="utf-8")
+    path = Path(path)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=True, indent=2), encoding="utf-8")
+    temporary.replace(path)
 
 
 def read(path):
@@ -89,7 +94,7 @@ def plan(args):
     cache.save()
     summary([f"- Coordinator evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses"])
     assignments = {role: [r["repository"] for r in eligible] for role in roles}
-    write(args.snapshot, {"owner": args.owner, "operation": args.operation, "records": eligible if roles else [],
+    write(args.snapshot, {"inspection_id": uuid4().hex, "owner": args.owner, "operation": args.operation, "records": eligible if roles else [],
                           "assignments": assignments, "account": account,
                           "inventory": [{"repository": r["repository"], "state": r["state"]} for r in records]})
     matrix = {"include": [{"role": role, "credential": f"FLEET_{role.upper()}",
@@ -165,19 +170,43 @@ def work(args):
         allowed = {repo["full_name"] for repo in g.repositories(snapshot["owner"], installation=True, public_only=True)}
         records = [record for record in records if record["repository"] in allowed]
     cache = EvidenceCache(args.evidence_cache, snapshot["owner"])
+    journal = Journal(args.journal, snapshot, role) if args.journal and operation == "inspect" else None
+    pending = journal.pending(records) if journal else records
+    resumed = len(records) - len(pending)
+    results = {}
     with ThreadPoolExecutor() as pool:
-        results = list(pool.map(lambda record: cache.invoke(execute, record, role, operation, slug), records))
+        futures = {pool.submit(cache.invoke, execute, record, role, operation, slug): record for record in pending}
+        for future in as_completed(futures):
+            result = future.result()
+            if journal:
+                journal.append(result)
+            results[result["repository"]] = result
+    if journal:
+        results = journal.results
+    results = [results[record["repository"]] for record in records]
+    snapshot_id = fingerprint(snapshot)
+    for result in results:
+        result["snapshot_id"] = snapshot_id
     cache.save()
     write(args.report, results)
     summary([f"## {ROLES[role]['name']}", f"- Identity: {slug or 'read-only public analysis (no worker App)'}",
-             f"- Evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses",
+             f"- Evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses", f"- Resumed tasks: {resumed}",
              *[f"- {state}: {count}" for state, count in sorted(Counter(r["state"] for r in results).items())]])
     if any(r["state"] != "completed" for r in results):
         raise SystemExit(1)
 
 
 def report(args):
-    results = [item for path in sorted(Path(args.directory).glob("**/*.json")) for item in read(path)]
+    snapshot = read(args.snapshot)
+    snapshot_id = fingerprint(snapshot)
+    expected = {(role, repo) for role, repos in snapshot["assignments"].items() for repo in repos}
+    rows = {}
+    for path in sorted(Path(args.directory).glob("**/*.json")):
+        for item in read(path):
+            key = (item["role"], item["repository"])
+            if key in expected and item.get("snapshot_id") == snapshot_id:
+                rows[key] = item
+    results = list(rows.values())
     findings = []
     for item in results:
         data = item.get("result", {})
@@ -201,8 +230,6 @@ def report(args):
             count = sum(item["overdue"] for item in data.get("milestones", []))
         if count:
             findings.append({"repository": item["repository"], "role": role, "count": count})
-    snapshot = read(args.snapshot)
-    expected = {(role, repo) for role, repos in snapshot["assignments"].items() for repo in repos}
     observed = {(r["role"], r["repository"]) for r in results}
     missing = [{"role": role, "repository": repo} for role, repo in sorted(expected - observed)]
     inventory = snapshot["inventory"]
@@ -221,7 +248,7 @@ def report(args):
         edges.update((source, owned[target], kind) for target, kind in targets if target in owned and target != source.casefold())
     edges = sorted(edges)
     graph = object_graph(results, snapshot)
-    write(args.output, {"account": snapshot.get("account", {}), "object_graph": graph, "inventory": inventory, "assignments": snapshot["assignments"],
+    write(args.output, {"snapshot_id": snapshot_id, "owner": snapshot["owner"], "operation": snapshot["operation"], "account": snapshot.get("account", {}), "object_graph": graph, "inventory": inventory, "assignments": snapshot["assignments"],
                         "results": results, "findings": findings, "missing_results": missing,
                         "dependency_edges": [{"dependent": a, "dependency": b, "kind": kind} for a, b, kind in edges]})
     summary(["## Execution coverage",
@@ -346,6 +373,30 @@ def coverage(args):
                                 for role in ROLES}}, indent=2))
 
 
+def compare_reports(args):
+    old, new = read(args.before), read(args.after)
+    if old["owner"] != new["owner"] or old["operation"] != "inspect" or new["operation"] != "inspect":
+        raise SystemExit("Compare inspection reports from the same owner")
+    def observations(report):
+        return {(row["repository"], row["role"]): row for row in report["results"] if row["state"] == "completed"}
+    before, after = observations(old), observations(new)
+    changes = []
+    for key in sorted(before.keys() & after.keys()):
+        a, b = before[key], after[key]
+        fields = sorted(name for name in a["result"].keys() | b["result"].keys()
+                        if a["result"].get(name) != b["result"].get(name))
+        if fields or a["head"] != b["head"]:
+            changes.append({"repository": key[0], "role": key[1], "head_changed": a["head"] != b["head"], "changed_fields": fields})
+    result = {"changes": changes, "comparable": len(before.keys() & after.keys()),
+              "no_longer_observed": [list(key) for key in sorted(before.keys() - after.keys())],
+              "newly_observed": [list(key) for key in sorted(after.keys() - before.keys())],
+              "scope": "observed report differences, not a causal diagnosis"}
+    if args.output:
+        write(args.output, result)
+    else:
+        print(json.dumps(result, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -367,12 +418,18 @@ def main():
     p.add_argument("--snapshot", default="fleet-snapshot.json")
     p.add_argument("--report", default="fleet-report.json")
     p.add_argument("--evidence-cache", help="Public immutable observation cache")
+    p.add_argument("--journal", help="Read-only inspection checkpoint; never resumes mutations")
     p.set_defaults(run=work)
     p = sub.add_parser("report")
     p.add_argument("--directory", required=True)
     p.add_argument("--snapshot", default="fleet-snapshot.json")
     p.add_argument("--output", default="fleet-summary.json")
     p.set_defaults(run=report)
+    p = sub.add_parser("compare")
+    p.add_argument("--before", required=True)
+    p.add_argument("--after", required=True)
+    p.add_argument("--output")
+    p.set_defaults(run=compare_reports)
     p = sub.add_parser("coverage")
     p.set_defaults(run=coverage)
     p = sub.add_parser("impact")

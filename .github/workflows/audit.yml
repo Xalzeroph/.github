@@ -82,6 +82,7 @@ jobs:
         if: steps.plan.outputs.work == 'true'
         with:
           name: fleet-snapshot
+          overwrite: true
           path: fleet-snapshot.json
           retention-days: 1
   workers:
@@ -127,6 +128,12 @@ jobs:
           path: .fleet-worker-evidence.json
           key: fleet-evidence-${{ matrix.role }}-${{ hashFiles('governance/*.py', 'governance/*.json') }}-${{ github.run_id }}
           restore-keys: fleet-evidence-${{ matrix.role }}-${{ hashFiles('governance/*.py', 'governance/*.json') }}-
+      - name: Restore same-run inspection journal
+        if: github.run_attempt > 1 && (inputs.operation == '' || inputs.operation == 'inspect')
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: fleet-checkpoint-${{ matrix.role }}
       - name: Execute assigned capability
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
@@ -134,12 +141,21 @@ jobs:
           INSTALLED: ${{ steps.app.outputs.token != '' }}
           ROLE: ${{ matrix.role }}
         run: |
-          args=(--role "$ROLE" --evidence-cache .fleet-worker-evidence.json)
+          args=(--role "$ROLE" --evidence-cache .fleet-worker-evidence.json --journal fleet-journal.jsonl)
           [[ "$INSTALLED" != true ]] || args+=(--installed)
           python governance/fleet.py work "${args[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && (inputs.operation == '' || inputs.operation == 'inspect')
+        with:
+          name: fleet-checkpoint-${{ matrix.role }}
+          path: fleet-journal.jsonl
+          retention-days: 1
+          overwrite: true
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          overwrite: true
           name: fleet-report-${{ matrix.role }}
           path: fleet-report.json
           retention-days: 1
@@ -163,5 +179,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: fleet-summary
+          overwrite: true
           path: fleet-summary.json
           retention-days: 1

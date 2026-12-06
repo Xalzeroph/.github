@@ -14,6 +14,7 @@ from urllib.parse import quote, quote_plus, unquote, urlencode, urlsplit
 
 import inventory as g
 from evidence import immutable
+from lock_model import ECOSYSTEMS as LOCK_ECOSYSTEMS, parse as parse_lock
 
 
 def pull_evidence(record):
@@ -63,9 +64,23 @@ def python_analysis(record):
                 branches += 1
             elif isinstance(node, ast.BoolOp):
                 branches += len(node.values) - 1
+        call_sites = Counter()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call):
+                target = node.func
+                names = []
+                while isinstance(target, ast.Attribute):
+                    names.append(target.attr)
+                    target = target.value
+                if isinstance(target, ast.Name):
+                    names.append(target.id)
+                    call_sites[".".join(reversed(names))] += 1
+                else:
+                    call_sites["<dynamic>"] += 1
         results.append({"file": path, "functions": functions, "classes": classes,
-                        "import_count": len(imports), "branch_nodes": branches})
-    return {"files": results, "scope": "Python files in first page of default-branch head commit diff; syntax and structural branch counts only"}
+                        "import_count": len(imports), "branch_nodes": branches,
+                        "call_site_counts": dict(call_sites)})
+    return {"files": results, "scope": "Python files in first page of default-branch head commit diff; syntax, structural branch counts and syntactic call sites; not resolved call graph"}
 
 
 def code(record):
@@ -108,30 +123,6 @@ def security(record):
             "scope": "YAML-structured workflow signals and reviewed advisories for supported resolved versions; not a malware verdict"}
 
 
-LOCK_ECOSYSTEMS = {"uv.lock": "pip", "poetry.lock": "pip", "Cargo.lock": "rust", "package-lock.json": "npm"}
-PACKAGE = re.compile(r"(?:@[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]+")
-VERSION = re.compile(r"[0-9][A-Za-z0-9.+!_-]*")
-
-
-def lock_packages(name, raw):
-    if name == "package-lock.json":
-        data = json.loads(raw)
-        if "packages" in data:
-            entries = [(p.get("name") or path.rsplit("node_modules/", 1)[-1], p.get("version"))
-                       for path, p in data["packages"].items() if "node_modules/" in path and not p.get("link")]
-        else:
-            entries, pending = [], [data.get("dependencies", {})]
-            while pending:
-                for package, item in pending.pop().items():
-                    entries.append((package, item.get("version")))
-                    if item.get("dependencies"):
-                        pending.append(item["dependencies"])
-    else:
-        entries = [(p.get("name"), p.get("version")) for p in tomllib.loads(raw).get("package", [])]
-    return {(package, version) for package, version in entries if isinstance(package, str) and isinstance(version, str)
-            and PACKAGE.fullmatch(package) and VERSION.fullmatch(version)}
-
-
 def advisory_batches(ecosystem, packages):
     """Bound GET request size and respect GitHub's documented 1000-package limit."""
     batch, size = [], 0
@@ -162,20 +153,22 @@ def advisory_matches(locked):
 @immutable(lambda record: {path: sha for path, sha in record['files'].items() if PurePosixPath(path).name in LOCK_ECOSYSTEMS})
 def lock_evidence(record):
     """Extract resolved public package versions once for Dependency and Security."""
-    locks, locked = [], defaultdict(set)
+    locks, locked, graphs = [], defaultdict(set), []
     for path, sha in record["files"].items():
         name = PurePosixPath(path).name
         if name not in LOCK_ECOSYSTEMS:
             continue
         ecosystem = LOCK_ECOSYSTEMS[name]
         try:
-            packages = lock_packages(name, g.blob(record["repository"], sha))
+            graph = parse_lock(name, g.blob(record["repository"], sha))
+            packages = graph.pop("packages")
         except (subprocess.CalledProcessError, ValueError, TypeError, AttributeError, KeyError) as error:
             locks.append({"file": path, "ecosystem": ecosystem, "state": "unavailable", "error": type(error).__name__})
             continue
-        locked[ecosystem].update(packages)
+        locked[ecosystem].update(map(tuple, packages))
+        graphs.append({"file": path, "ecosystem": ecosystem, **graph})
         locks.append({"file": path, "ecosystem": ecosystem, "resolved_versions": len(packages)})
-    return {"locks": locks, "packages": {key: sorted(values) for key, values in locked.items()}}
+    return {"locks": locks, "packages": {key: sorted(values) for key, values in locked.items()}, "graphs": graphs}
 
 
 GITHUB_REPOSITORY = re.compile(r"(?:https?://github\.com/|ssh://git@github\.com/|git@github\.com:|github:)([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)", re.I)
@@ -265,7 +258,7 @@ def sbom_summary(data):
 def dependency(record):
     sbom = optional_observation(
         lambda: g.api(f"repos/{record['repository']}/dependency-graph/sbom"), sbom_summary)
-    return {**manifest_evidence(record), "locks": record["lock_evidence"]["locks"], "native_sbom": sbom}
+    return {**manifest_evidence(record), "locks": record["lock_evidence"]["locks"], "native_sbom": sbom, "resolved_lock_graphs": record["lock_evidence"]["graphs"]}
 
 
 def retry_plan(record, runs):
@@ -357,6 +350,7 @@ def release_delta(record, tag):
     owner, name = record["repository"].split("/", 1)
     variables = {"owner": owner, "name": name, "base": "refs/tags/" + tag, "head": record["head"], "cursor": None}
     counts = Counter()
+    groups = defaultdict(list)
     delta = None
     breaking = False
     while True:
@@ -373,13 +367,16 @@ def release_delta(record, tag):
         connection = compared["commits"]
         for commit in connection["nodes"]:
             match = CONVENTIONAL.match(commit["messageHeadline"])
-            counts[match.group(1).lower() if match else "unclassified"] += 1
+            category = match.group(1).lower() if match else "unclassified"
+            counts[category] += 1
+            groups[category].append(commit["messageHeadline"])
             breaking |= bool(match and match.group(2) or BREAKING.search(commit["messageBody"] or ""))
         page = connection["pageInfo"]
         if not page["hasNextPage"]:
             break
         variables["cursor"] = page["endCursor"]
     delta["commit_categories"] = dict(counts)
+    delta["changelog_sections"] = dict(groups)
     delta["breaking_signal"] = breaking
     version = STABLE_VERSION.fullmatch(tag)
     if version and delta["status"] in ("AHEAD", "IDENTICAL"):
@@ -655,6 +652,9 @@ def deploy(record):
     latest = {}
     for item in deployments:
         latest.setdefault(item["environment"], item)
+    history = defaultdict(list)
+    for item in deployments:
+        history[item["environment"]].append({"id": item["id"], "sha": item["sha"], "created_at": item["created_at"]})
     environments = []
     for environment, item in sorted(latest.items()):
         statuses = g.api(endpoint + f"/deployments/{item['id']}/statuses?per_page=1")
@@ -671,7 +671,10 @@ def deploy(record):
                        "protection_rule_types": [rule["type"] for rule in item.get("protection_rules", [])],
                        "deployment_branch_policy": item.get("deployment_branch_policy")}
                       for item in rows])
-    return {"environment_definitions": definitions, "pages": pages, "environments": environments, "sampled_deployments": len(deployments),
+    page_builds = (optional_observation(lambda: g.api(endpoint + "/pages/builds?per_page=100"),
+        lambda rows: [{"status": item["status"], "commit": item["commit"], "duration_ms": item.get("duration"), "created_at": item["created_at"]} for item in rows])
+        if record["metadata"].get("has_pages") and pages.get("data", {}).get("build_type") == "legacy" else {"state": "not-applicable"})
+    return {"page_builds": page_builds, "environment_definitions": definitions, "pages": pages, "environments": environments, "deployment_history": dict(history), "sampled_deployments": len(deployments),
             "scope": "latest deployment per environment in the most recent 100 GitHub deployments; no external monitoring"}
 
 

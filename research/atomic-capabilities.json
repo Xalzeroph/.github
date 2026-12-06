@@ -101,7 +101,7 @@
       "id": "coordinator.durable-task-journal",
       "role": "coordinator",
       "name": "durable task journal",
-      "state": "planned"
+      "state": "implemented"
     },
     {
       "id": "coordinator.task-dependency-scheduling",
@@ -125,7 +125,7 @@
       "id": "coordinator.historical-trends",
       "role": "coordinator",
       "name": "historical trends",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "coordinator.control-dashboard",
@@ -305,7 +305,7 @@
       "id": "code.call-graph",
       "role": "code",
       "name": "call graph",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "code.semantic-duplicate-analysis",
@@ -569,7 +569,7 @@
       "id": "dependency.transitive-dependency-graph",
       "role": "dependency",
       "name": "transitive dependency graph",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "dependency.ecosystem-range-solving",
@@ -719,7 +719,7 @@
       "id": "workflow.runner-resource-trend",
       "role": "workflow",
       "name": "runner resource trend",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "workflow.workflow-optimization-proposals",
@@ -785,7 +785,7 @@
       "id": "release.changelog-generation",
       "role": "release",
       "name": "changelog generation",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "release.release-draft-management",
@@ -839,7 +839,7 @@
       "id": "deploy.deployment-history",
       "role": "deploy",
       "name": "deployment history",
-      "state": "planned"
+      "state": "implemented"
     },
     {
       "id": "deploy.deployment-failure-attribution",
@@ -857,7 +857,7 @@
       "id": "deploy.pages-build-history",
       "role": "deploy",
       "name": "Pages build history",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "deploy.environment-protection-review",
@@ -1092,6 +1092,12 @@
       "role": "community",
       "name": "user notifications",
       "state": "limited"
+    },
+    {
+      "id": "dependency.lock-graph-cycle-analysis",
+      "role": "dependency",
+      "name": "resolved lock graph cycle analysis",
+      "state": "implemented"
     }
   ]
 }

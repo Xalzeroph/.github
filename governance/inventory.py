@@ -259,14 +259,19 @@ def ci_status(repo):
     runs = api(f"repos/{name}/actions/runs?branch={branch}&per_page=100")["workflow_runs"]
     latest = {}
     elapsed, queued = [], []
+    by_workflow = defaultdict(lambda: {"outcomes": Counter(), "elapsed": [], "queued": []})
     for run in runs:
+        observed = by_workflow[run["workflow_id"]]
+        observed["outcomes"][run["conclusion"] or run["status"]] += 1
         if run.get("run_started_at"):
             start = datetime.fromisoformat(run["run_started_at"].replace("Z", "+00:00"))
             created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
             queued.append((start - created).total_seconds())
+            observed["queued"].append(queued[-1])
             if run["status"] == "completed":
                 updated = datetime.fromisoformat(run["updated_at"].replace("Z", "+00:00"))
                 elapsed.append((updated - start).total_seconds())
+                observed["elapsed"].append(elapsed[-1])
         latest.setdefault(run["workflow_id"], {
             "name": run["name"], "status": run["status"],
             "conclusion": run["conclusion"], "url": run["html_url"],
@@ -276,6 +281,10 @@ def ci_status(repo):
     return {"latest": list(latest.values()), "recent_conclusions": dict(Counter(run["conclusion"] or run["status"] for run in runs)), "sample_size": len(runs),
             "median_start_delay_seconds": median(queued) if queued else None,
             "median_observed_elapsed_seconds": median(elapsed) if elapsed else None,
+            "workflow_statistics": [{"workflow_id": key, "outcomes": dict(item["outcomes"]),
+                                     "median_elapsed_seconds": median(item["elapsed"]) if item["elapsed"] else None,
+                                     "median_start_delay_seconds": median(item["queued"]) if item["queued"] else None}
+                                    for key, item in by_workflow.items()],
             "timing_scope": "created to started, started to last update; not billed compute or job duration"}
 
 

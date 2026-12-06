@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict, deque
 from pathlib import PurePosixPath
+from math import prod
 import re
 import subprocess
 
@@ -120,6 +121,7 @@ def parse(path, text):
                "matrix_dynamic": matrix is not None and not axes,
                "matrix_include": len(sequence(axes.get("include"))), "matrix_exclude": len(sequence(axes.get("exclude"))),
                "steps": len(sequence(spec.get("steps"))), "reusable": "uses" in spec}
+        job["matrix_base_combinations"] = (prod(job["matrix_axes"].values()) if job["matrix_axes"] and all(v is not None for v in job["matrix_axes"].values()) else None)
         jobs[name] = job
         inspect_permissions(spec.get("permissions"), name)
         for step, item in [(None, spec), *((i, mapping(node)) for i, node in enumerate(sequence(spec.get("steps")), 1))]:
@@ -145,8 +147,16 @@ def workflow_evidence(record):
         except (yaml.YAMLError, UnicodeError, ValueError, RecursionError, subprocess.CalledProcessError) as error:
             models.append({"file": path, "state": "unavailable", "error": type(error).__name__})
     references = [ref for model in models for ref in model.get("references", [])]
+    local_calls = {model["file"]: {"needs": []} for model in models}
+    external_calls = []
+    for ref in references:
+        if ref["kind"] == "local-workflow":
+            local_calls[ref["file"]]["needs"].append(ref["source"].removeprefix("./"))
+        elif ref["kind"] == "workflow":
+            external_calls.append({key: ref[key] for key in ("file", "source", "revision", "immutable")})
+    calls = {"local": local_calls, "topology": topology(local_calls), "external": external_calls}
     findings = [item for model in models for item in model.get("findings", [])]
-    return {"models": models, "references": references, "findings": findings,
+    return {"models": models, "references": references, "findings": findings, "reusable_calls": calls,
             "unpinned": sum(not ref["immutable"] for ref in references),
             "events": dict(Counter(event for model in models for event in model.get("events", []))),
             "jobs": sum(len(model.get("jobs", {})) for model in models),
