@@ -1,25 +1,27 @@
-# GitHub App setup
+# Self-owned GitHub App fleet
 
-Register a private GitHub App in your personal account. Use the governance repository as its homepage, disable webhooks, and grant Contents (read/write), Workflows (write), Actions (read) and Checks (read/write). Metadata is granted by GitHub. Select only repositories you intend to manage; start with public repositories including the governance repository. Do not grant administration, secrets or billing permissions.
+The [fleet catalog](../governance/fleet.json) defines the Coordinator and seven worker roles, their operations and registration permissions. Register private Apps under the account at https://github.com/settings/apps/new, using the role name if available, or a descriptive engineering name if unavailable. Disable webhooks and use the governance repository as homepage. GitHub may require account reauthentication and installation approval. Registration does not require a server.
 
-After registration, install the App, generate a private key and set the repository variable `GOVERNANCE_APP_CLIENT_ID` to the App's Client ID and the repository secret `GOVERNANCE_APP_PRIVATE_KEY` to the downloaded PEM. GitHub CLI accepts the key from standard input; do not put the key in source, command arguments or chat.
+Install the Coordinator on the public repositories to be inventoried; install each worker only on public repositories it should operate on. Use the permissions in the catalog, not administration, secrets or billing permissions. GitHub grants metadata read automatically.
+
+For each role, set a variable `FLEET_<ROLE>_CLIENT_ID` and secret `FLEET_<ROLE>_PRIVATE_KEY` in the central repository. The role identifier is uppercase; the actual App name can differ. Use the App Client ID and the downloaded private PEM. For example, from the central repository:
 
 ```sh
-gh variable set GOVERNANCE_APP_CLIENT_ID --body "<client-id>"
-gh secret set GOVERNANCE_APP_PRIVATE_KEY < /path/to/app.private-key.pem
+gh secret set FLEET_COORDINATOR_PRIVATE_KEY < /path/to/app.private-key.pem
+gh variable set FLEET_COORDINATOR_CLIENT_ID --body "<client-id>"
 ```
 
-The [Governance audit workflow](../.github/workflows/audit.yml) runs on the default branch. Its existing schedule discovers installed public repositories; manual dispatch can select a single repository.
+Store the secret before the variable. Never copy private keys into source, chat, artifacts or downstream repositories. All credentials in the central repository remain a common trust domain; job-level token scoping does not isolate the underlying repository administrators.
+
+The [Engineering fleet](../.github/workflows/audit.yml) workflow runs one shared public inventory followed by a dynamic worker matrix. A final job summarizes reports. GitHub-hosted standard runners and one-day public artifacts are used; no external hosting or paid API is required. Configure account spending controls before enabling any billed usage.
 
 | Operation | Behavior |
 | --- | --- |
-| audit | Read-only engineering inventory |
-| status | Default-branch workflow status summary |
-| reconcile | Atomic updates to explicitly opted-in shared workflows |
-| advisory | Upsert a neutral check on repositories with `"advisory_checks": true` |
+| audit | Coordinator inventory only |
+| inspect | Parallel read-only observations by all selected workers |
+| advisory | Worker observations plus neutral checks where the project declares `"advisory_checks": true` |
+| reconcile | Workflow worker atomically reconciles explicitly opted-in shared workflows |
 
-Each operation requests only its own installation token permissions. Tokens are revoked by the official action after the job. The App key stays in the governance repository; do not distribute it to downstream repositories.
+Without an App, public read-only analysis uses the workflow token; no independent identity is claimed. Write operations require the worker's own installed App. Workers intersect the shared public snapshot with their installation repository list. Tokens are revoked by the official action after the job. The public workflow never scans private repositories and never executes downstream code. Local inventory continues to support authorized private repositories.
 
-Private repositories remain available through authenticated local inventory, not public workflow logs. Public workflow dispatch and scheduled runs use standard hosted runners. Do not attach paid runners or external services. This setup has no centralized inbound webhook listener: changes are detected at audit time or by authorized repository dispatch. New repository registration and access follow the App installation configuration.
-
-The controller does not create required checks, auto-merge pull requests, publish releases or modify repository settings. Those actions require separate explicit project policy and capability implementation.
+Security analyzes literal workflow references, not arbitrary source or malicious behavior. Dependency reports manifest groups and existing ownership; it does not upgrade dependencies. Release and Community report bounded recent windows, not exhaustive historical records. No employee auto-merges, publishes releases, runs untrusted commands or makes unsolicited code changes. This architecture has no centralized webhook receiver; scheduled reconciliation discovers changes, and repository dispatch is an optional authenticated trigger. Downstream event forwarding is not automatically installed.

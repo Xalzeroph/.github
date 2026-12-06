@@ -1,0 +1,99 @@
+{
+  "coordinator": {
+    "name": "Coordinator",
+    "description": "Repository discovery and engineering task planning",
+    "permissions": {
+      "contents": "read"
+    },
+    "operations": []
+  },
+  "code": {
+    "name": "Code",
+    "description": "Module and engineering practice analysis",
+    "permissions": {
+      "contents": "read",
+      "checks": "write"
+    },
+    "operations": [
+      "inspect",
+      "advisory"
+    ]
+  },
+  "security": {
+    "name": "Security",
+    "description": "Workflow supply-chain reference analysis",
+    "permissions": {
+      "contents": "read",
+      "checks": "write"
+    },
+    "operations": [
+      "inspect",
+      "advisory"
+    ]
+  },
+  "dependency": {
+    "name": "Dependency",
+    "description": "Dependency manifest and update ownership analysis",
+    "permissions": {
+      "contents": "read",
+      "checks": "write"
+    },
+    "operations": [
+      "inspect",
+      "advisory"
+    ]
+  },
+  "workflow": {
+    "name": "Workflow",
+    "description": "CI status and opted-in workflow reconciliation",
+    "permissions": {
+      "contents": "write",
+      "actions": "read",
+      "workflows": "write",
+      "checks": "write"
+    },
+    "operations": [
+      "inspect",
+      "advisory",
+      "reconcile"
+    ]
+  },
+  "release": {
+    "name": "Release",
+    "description": "Release and tag inventory",
+    "permissions": {
+      "contents": "read",
+      "checks": "write"
+    },
+    "operations": [
+      "inspect",
+      "advisory"
+    ]
+  },
+  "docs": {
+    "name": "Docs",
+    "description": "Documentation and research artifact inventory",
+    "permissions": {
+      "contents": "read",
+      "checks": "write"
+    },
+    "operations": [
+      "inspect",
+      "advisory"
+    ]
+  },
+  "community": {
+    "name": "Community",
+    "description": "Open issue and pull request inventory",
+    "permissions": {
+      "contents": "read",
+      "issues": "read",
+      "pull_requests": "read",
+      "checks": "write"
+    },
+    "operations": [
+      "inspect",
+      "advisory"
+    ]
+  }
+}

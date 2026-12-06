@@ -17,9 +17,9 @@ To opt in, adapt [the configuration example](templates/governance.json) into a p
 
 Reusable workflows are pinned to the last commit changing each workflow. The [public audit](.github/workflows/audit.yml) runs on policy changes, a daily schedule and explicit dispatch. It never reads private repositories or writes project settings. Authenticated local execution can include private projects; its cache and reports must not be published.
 
-## Native GitHub App
+## Self-owned GitHub App fleet
 
-The existing [governance workflow](.github/workflows/audit.yml) supports four operations: audit, status, reconcile and advisory. App authentication is optional for public audit and required for other cloud operations. See [App setup](standards/github-app.md). The cloud controller processes only public repositories, uses the installation's repository list, and never executes project-provided commands in a privileged job. No external service is required.
+The [fleet catalog](governance/fleet.json) defines a Coordinator and seven specialized workers: Code, Security, Dependency, Workflow, Release, Docs and Community. The [Engineering fleet](.github/workflows/audit.yml) creates one shared public inventory, assigns the selected workers through a dynamic Actions matrix, and aggregates their reports. Independent App identities can be installed separately; read-only public operations work before registration. Advisory checks and reconciliation require the respective worker identity. See [registration and capabilities](standards/github-app.md). No third-party App or external hosting is required.
 
 ## Policy extension
 

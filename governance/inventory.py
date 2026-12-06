@@ -6,7 +6,6 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
-import os
 from pathlib import Path, PurePosixPath
 import subprocess
 from urllib.parse import quote
@@ -143,6 +142,12 @@ def inspect(repo, cache):
             "state": "active", "head": head, "modules": modules,
             "signals": signals,
             "workflows": workflows,
+            "files": {path: sha for path, sha in blobs.items() if (
+                path.startswith(WORKFLOW_DIRECTORY) and path.endswith(WORKFLOW_EXTENSIONS) or PurePosixPath(path).name in POLICY["manifests"]
+                or PurePosixPath(path).name in LOCK_FILES
+                or PurePosixPath(path).name.casefold() in {"readme.md", "citation.cff", "changelog.md", "license", "license.md", "security.md"}
+                or path == ".github/dependabot.yml" or path == "renovate.json"
+            )},
             "config": config, "managed": managed,
             "cached": False,
         }
@@ -237,58 +242,24 @@ def ci_status(repo):
     return list(latest.values())
 
 
-def publish_advice(record, slug):
-    """Upsert the app's own neutral check on the observed commit."""
-    name, head = record["repository"], record["head"]
-    check_name = "Engineering governance / advisory"
-    query = quote(check_name, safe="")
-    endpoint = f"repos/{name}/check-runs"
-    checks = pages(f"repos/{name}/commits/{head}/check-runs?check_name={query}&per_page=100", "check_runs")
-    existing = next((check for check in checks if (check.get("app") or {}).get("slug") == slug), None)
-    summary = "\n".join(f"- {item['id']}: {', '.join(item['evidence'])}" for item in record["practices"])
-    body = {
-        "name": check_name, "status": "completed", "conclusion": "neutral",
-        "output": {"title": "Advisory engineering practices", "summary": summary or "No additional practices recommended."},
-    }
-    if existing:
-        api(f"{endpoint}/{existing['id']}", "--method", "PATCH", payload=body)
-    else:
-        api(endpoint, "--method", "POST", payload=body | {"head_sha": head})
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--workers", type=int, help="Override the executor runtime default")
-    identity = parser.add_mutually_exclusive_group()
-    identity.add_argument("--public-owner", help="Audit public repositories only; never write")
-    identity.add_argument("--installation-owner", help="Use an installation token; public repositories only")
-    parser.add_argument("--repository", help="Limit to an exact repository name or owner/name")
-    parser.add_argument("--observe-ci", action="store_true", help="Summarize recent workflow status")
-    parser.add_argument("--publish-checks", action="store_true", help="Publish opted-in neutral advisory checks")
-    parser.add_argument("--apply", action="store_true", help="Reconcile explicitly opted-in repositories")
-    args = parser.parse_args()
-    if args.apply and args.public_owner:
-        parser.error("Public audit is read-only")
-    slug = os.environ.get("GOVERNANCE_APP_SLUG")
-    if args.publish_checks and (not args.installation_owner or not slug):
-        parser.error("Publishing checks requires an authenticated installation identity")
-    owner = args.public_owner or args.installation_owner or api("user")["login"]
-    public_only = bool(args.public_owner or args.installation_owner)
-    if args.installation_owner:
+def repositories(owner, installation=False, public_only=False, target=None):
+    if installation:
         candidates = pages("installation/repositories?per_page=100", "repositories")
-    elif args.public_owner:
+    elif public_only:
         candidates = pages(f"users/{owner}/repos?type=owner&per_page=100")
     else:
         candidates = pages("user/repos?affiliation=owner&per_page=100")
-    repos = sorted(
+    return sorted(
         (repo for repo in candidates
          if repo["owner"]["login"].casefold() == owner.casefold()
          and (not public_only or repo["visibility"] == "public")
-         and (not args.repository or args.repository.casefold() in {
-             repo["name"].casefold(), repo["full_name"].casefold()
-         })),
+         and (not target or target.casefold() in {repo["name"].casefold(), repo["full_name"].casefold()})),
         key=lambda repo: repo["full_name"].casefold(),
     )
+
+
+def collect(owner, *, installation=False, public_only=False, target=None, workers=None):
+    repos = repositories(owner, installation, public_only, target)
     cache_path = ROOT / PATHS["cache"]
     digest = hashlib.sha256()
     for path in sorted((ROOT / "governance").iterdir()):
@@ -296,49 +267,59 @@ def main():
             digest.update(path.name.encode())
             digest.update(path.read_bytes())
     signature = digest.hexdigest()
-    previous = (
-        json.loads(cache_path.read_text(encoding="utf-8"))
-        if not public_only and cache_path.exists() else {}
-    )
+    previous = json.loads(cache_path.read_text(encoding="utf-8")) if not public_only and cache_path.exists() else {}
     cache = previous.get("repos", {}) if previous.get("signature") == signature and previous.get("owner") == owner else {}
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         records = list(pool.map(lambda repo: inspect(repo, cache), repos))
-    requested_tools = {
+    if not public_only and not target:
+        cache_path.write_text(json.dumps({"signature": signature, "owner": owner, "repos": {
+            record["repository"]: record for record in records if record["state"] == "active"
+        }}, ensure_ascii=False), encoding="utf-8")
+    requested = {
         job.get("tool") for record in records if record["state"] == "active"
         for job in record["config"].get("quality", [])
     }
-    versions = revisions(owner, requested_tools)
+    versions = revisions(owner, requested)
     for repo, record in zip(repos, records):
         try:
             plan = resolve(record, owner, versions)
-            action = apply(repo, record, plan) if args.apply else plan["action"]
         except (subprocess.CalledProcessError, ValueError, KeyError) as error:
-            action = "review"
-            plan = {"reason": str(error)}
-        record["decision"] = action
+            plan = {"action": "review", "reason": str(error)}
+        record["decision"] = plan["action"]
         record["practices"] = recommend(record, repo, POLICY["signals"])
-        if record["state"] == "active":
+        record["plan"] = plan
+        record["default_branch"] = repo["default_branch"]
+    return records
+
+
+def public_record(record):
+    return {k: v for k, v in record.items() if k not in ("config", "managed", "plan", "files")}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workers", type=int, help="Override the executor runtime default")
+    parser.add_argument("--public-owner", help="Audit public repositories only; never write")
+    parser.add_argument("--repository", help="Limit to an exact repository name or owner/name")
+    parser.add_argument("--apply", action="store_true", help="Reconcile explicitly opted-in repositories")
+    args = parser.parse_args()
+    if args.apply and args.public_owner:
+        parser.error("Public audit is read-only")
+    owner = args.public_owner or api("user")["login"]
+    records = collect(owner, public_only=bool(args.public_owner), target=args.repository, workers=args.workers)
+    for record in records:
+        if args.apply:
+            repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
             try:
-                if args.observe_ci:
-                    record["ci"] = ci_status(repo)
-                if args.publish_checks and record["config"].get("advisory_checks") is True:
-                    publish_advice(record, slug)
-                    record["check"] = "published"
-            except (subprocess.CalledProcessError, ValueError, KeyError):
-                record["observation"] = "unavailable"
-        if "content" in plan:
+                record["decision"] = apply(repo, record, record["plan"])
+            except (subprocess.CalledProcessError, ValueError, KeyError) as error:
+                record["decision"] = "review"
+                record["decision_reason"] = str(error)
+        if "reason" in record["plan"]:
+            record["decision_reason"] = record["plan"]["reason"]
+        if "content" in record["plan"]:
             record["planned_workflow"] = MANAGED
-        if "reason" in plan:
-            record["decision_reason"] = plan["reason"]
-    if not public_only and not args.repository:
-        cache_path.write_text(json.dumps({"signature": signature, "owner": owner, "repos": {
-            record["repository"]: {k: v for k, v in record.items() if k not in ("decision", "decision_reason", "cached", "practices", "planned_workflow", "ci", "check", "observation")}
-            for record in records if record["state"] == "active"
-        }}, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps([
-        {k: v for k, v in record.items() if k not in ("config", "managed")}
-        for record in records
-    ], indent=2, ensure_ascii=True))
+    print(json.dumps([public_record(record) for record in records], indent=2, ensure_ascii=True))
 
 
 if __name__ == "__main__":
