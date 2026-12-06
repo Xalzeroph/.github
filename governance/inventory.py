@@ -142,7 +142,7 @@ def inspect(repo, cache):
             "state": "active", "head": head, "modules": modules,
             "signals": signals,
             "workflows": workflows,
-            "config": config, "managed": managed, "managed_sha": blobs.get(MANAGED),
+            "config": config, "managed": managed,
             "cached": False,
         }
     except (subprocess.CalledProcessError, ValueError, KeyError) as error:
@@ -196,16 +196,27 @@ def resolve(record, owner, versions):
 def apply(repo, record, plan):
     if plan["action"] != "update":
         return plan["action"]
-    if ref(repo) != record["head"]:
-        return "changed during scan; retry"
+    # GitHub commits the file only if the branch still has the observed head.
     payload = {
-        "message": "Reconcile shared engineering workflow",
-        "branch": repo["default_branch"],
-        "content": base64.b64encode(plan["content"].encode()).decode(),
+        "query": """
+            mutation($input: CreateCommitOnBranchInput!) {
+                createCommitOnBranch(input: $input) { commit { oid } }
+            }
+        """,
+        "variables": {"input": {
+            "branch": {
+                "repositoryNameWithOwner": repo["full_name"],
+                "branchName": repo["default_branch"],
+            },
+            "expectedHeadOid": record["head"],
+            "message": {"headline": "Reconcile shared engineering workflow"},
+            "fileChanges": {"additions": [{
+                "path": MANAGED,
+                "contents": base64.b64encode(plan["content"].encode()).decode(),
+            }]},
+        }},
     }
-    if record["managed_sha"]:
-        payload["sha"] = record["managed_sha"]
-    api(f"repos/{repo['full_name']}/contents/{MANAGED}", "--method", "PUT", payload=payload)
+    api("graphql", payload=payload)
     return "applied"
 
 
@@ -219,7 +230,10 @@ def main():
         parser.error("Public audit is read-only")
     owner = args.public_owner or api("user")["login"]
     endpoint = f"users/{owner}/repos?type=owner&per_page=100" if args.public_owner else "user/repos?affiliation=owner&per_page=100"
-    repos = sorted(pages(endpoint), key=lambda repo: repo["full_name"].casefold())
+    repos = sorted(
+        (repo for repo in pages(endpoint) if not args.public_owner or repo["visibility"] == "public"),
+        key=lambda repo: repo["full_name"].casefold(),
+    )
     cache_path = ROOT / PATHS["cache"]
     digest = hashlib.sha256()
     for path in sorted((ROOT / "governance").iterdir()):
@@ -227,10 +241,11 @@ def main():
             digest.update(path.name.encode())
             digest.update(path.read_bytes())
     signature = digest.hexdigest()
-    previous = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
+    previous = (
+        json.loads(cache_path.read_text(encoding="utf-8"))
+        if not args.public_owner and cache_path.exists() else {}
+    )
     cache = previous.get("repos", {}) if previous.get("signature") == signature and previous.get("owner") == owner else {}
-    if args.public_owner:
-        cache = {}
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         records = list(pool.map(lambda repo: inspect(repo, cache), repos))
     requested_tools = {
@@ -257,7 +272,7 @@ def main():
             for record in records if record["state"] == "active"
         }}, ensure_ascii=False), encoding="utf-8")
     print(json.dumps([
-        {k: v for k, v in record.items() if k not in ("config", "managed", "managed_sha")}
+        {k: v for k, v in record.items() if k not in ("config", "managed")}
         for record in records
     ], indent=2, ensure_ascii=True))
 

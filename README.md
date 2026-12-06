@@ -11,7 +11,7 @@ python governance/inventory.py
 python governance/inventory.py --apply
 ```
 
-The first command reports recommendations and differences. The second reconciles only explicitly opted-in projects. Project-owned commands remain authoritative; no formatters, dependencies or project files are automatically replaced. The generated workflow is the only managed file. Existing unrelated workflows are untouched. Cache entries are local and keyed by default-branch revision and policy source.
+The first command reports recommendations and differences. The second reconciles only explicitly opted-in projects. Project-owned commands remain authoritative; no formatters, dependencies or project files are automatically replaced. The generated workflow is the only managed file. Existing unrelated workflows are untouched. Updates use GitHub's atomic commit-on-branch API with the observed head revision, so concurrent changes cannot silently invalidate the plan. Cache entries are local and keyed by default-branch revision and policy source.
 
 To opt in, adapt [the configuration example](templates/governance.json) into a project's `.github/governance.json`. Each quality job names an observed tool, module path and project-owned command (or pnpm script and Node version). Leave the file absent to receive recommendations only. Set `quality` to an empty array to stop reconciliation; remove the generated workflow locally if it is no longer needed.
 
@@ -46,6 +46,8 @@ These preferences affect advice only. They do not create checks, require a PR or
 Direct main commits remain suitable for solo maintenance and generated assets; use review when it contributes materially. See [working practices](standards/working-practices.md).
 
 ## Resources
+
+- [AI-assisted development](AI_POLICY.md) and [security policy](SECURITY.md)
 
 - [Engineering standards](standards/engineering.md) and [research standards](standards/research.md)
 - [Shared tooling presets](presets/)
