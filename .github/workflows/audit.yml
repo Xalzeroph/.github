@@ -1,0 +1,28 @@
+name: Governance audit
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [governance-changed]
+  push:
+    branches: [main]
+    paths:
+      - 'governance/**'
+      - '.github/workflows/**'
+  schedule:
+    - cron: '31 5 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: governance-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Inspect public repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python governance/inventory.py --public-owner "${{ github.repository_owner }}"

@@ -1,0 +1,54 @@
+{
+  "manifests": {
+    "pyproject.toml": "python",
+    "setup.py": "python",
+    "requirements.txt": "python",
+    "package.json": "javascript",
+    "Cargo.toml": "rust",
+    "CMakeLists.txt": "cmake",
+    "go.mod": "go",
+    "pom.xml": "java",
+    "build.gradle": "java",
+    "build.gradle.kts": "java",
+    "Makefile": "make",
+    "lakefile.lean": "lean",
+    "lakefile.toml": "lean",
+    "Project.toml": "julia",
+    "pubspec.yaml": "dart"
+  },
+  "locks": {
+    "uv.lock": "uv",
+    "poetry.lock": "poetry",
+    "Pipfile.lock": "pipenv",
+    "requirements.txt": "pip",
+    "pnpm-lock.yaml": "pnpm",
+    "package-lock.json": "npm",
+    "yarn.lock": "yarn",
+    "bun.lock": "bun",
+    "bun.lockb": "bun",
+    "Cargo.lock": "cargo",
+    "go.sum": "go"
+  },
+  "ignored_directories": [
+    "node_modules",
+    ".venv",
+    "vendor",
+    "third_party",
+    "third-party",
+    "__pycache__"
+  ],
+  "workflows": {
+    "uv": {
+      "file": "python.yml",
+      "input": "command"
+    },
+    "pnpm": {
+      "file": "typescript.yml",
+      "input": "script"
+    },
+    "cargo": {
+      "file": "rust.yml",
+      "input": "command"
+    }
+  }
+}

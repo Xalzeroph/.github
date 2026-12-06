@@ -1,0 +1,9 @@
+{
+  "quality": [
+    {
+      "tool": "uv",
+      "path": ".",
+      "command": "ruff check ."
+    }
+  ]
+}

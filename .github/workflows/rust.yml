@@ -1,0 +1,26 @@
+name: Rust quality
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        type: string
+        default: '.'
+      command:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Project quality command
+        env:
+          QUALITY_COMMAND: ${{ inputs.command }}
+        run: bash -c "$QUALITY_COMMAND"

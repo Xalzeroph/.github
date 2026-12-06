@@ -2,6 +2,9 @@ name: Python quality
 on:
   workflow_call:
     inputs:
+      working-directory:
+        type: string
+        default: '.'
       command:
         description: Project-owned command in the locked uv environment
         required: true
@@ -11,6 +14,9 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:

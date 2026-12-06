@@ -1,21 +1,28 @@
 # Engineering governance
 
-Shared engineering standards, community defaults and reusable automation for Xalzeroph's repositories. Projects retain ownership of their architecture, dependencies, execution commands and licenses.
+Shared community defaults, engineering standards and adaptive repository governance.
 
-## Integration
+## How it works
 
-| Capability | Entry point |
-| --- | --- |
-| Community defaults | Automatically inherited by eligible repositories without local overrides |
-| Engineering standards | [Engineering](standards/engineering.md) and [Research](standards/research.md) |
-| Reusable CI | [Python](.github/workflows/python.yml) and [JavaScript/TypeScript](.github/workflows/typescript.yml) |
-| Dependency policy | [Renovate preset](default.json) |
-| Repository inventory | `python governance/inventory.py` |
-| Tool configuration | [Presets](presets/) |
-| Caller examples | [Templates](templates/) |
+The inventory discovers owned repositories through GitHub CLI, reads their default-branch Git trees, and derives module-level capabilities from manifests and lockfiles. Nested projects and multiple toolchains are represented independently. Forks, archived and disabled repositories are excluded from changes.
 
-Use repository-owned commands and pinned workflow revisions. Reference the Renovate preset via `"extends": ["github>Xalzeroph/.github"]` after enabling Renovate in a participating project.
+```sh
+python governance/inventory.py
+python governance/inventory.py --apply
+```
 
-Inventory uses the authenticated GitHub CLI and emits results locally. It excludes forks, archived and disabled repositories from migration. It never writes repository settings, publishes private metadata or replaces project-specific workflows.
+The first command reports recommendations and differences. The second reconciles only explicitly opted-in projects. Project-owned commands remain authoritative; no formatters, dependencies or project files are automatically replaced. The generated workflow is the only managed file. Existing unrelated workflows are untouched. Cache entries are local and keyed by default-branch revision and policy source.
 
-See [upstream provenance](UPSTREAM.md) for the adapted sources and license.
+To opt in, adapt [the configuration example](templates/governance.json) into a project's `.github/governance.json`. Each quality job names an observed tool, module path and project-owned command (or pnpm script and Node version). Leave the file absent to receive recommendations only. Set `quality` to an empty array to stop reconciliation; remove the generated workflow locally if it is no longer needed.
+
+Reusable workflows are pinned to the last commit changing each workflow. The [public audit](.github/workflows/audit.yml) runs on policy changes, a daily schedule and explicit dispatch. It never reads private repositories or writes project settings. Authenticated local execution can include private projects; its cache and reports must not be published.
+
+## Resources
+
+- [Engineering standards](standards/engineering.md) and [research standards](standards/research.md)
+- [Shared tooling presets](presets/)
+- [Reusable workflows](.github/workflows/)
+- [Renovate preset](default.json), opt in with `"extends": ["github>Xalzeroph/.github"]`
+- [Upstream provenance](UPSTREAM.md)
+
+Community defaults are inherited by eligible repositories without local overrides. All other capabilities require explicit integration. Each project retains its architecture, dependencies, license and execution interface.

@@ -2,6 +2,9 @@ name: JavaScript and TypeScript quality
 on:
   workflow_call:
     inputs:
+      working-directory:
+        type: string
+        default: '.'
       node-version:
         required: true
         type: string
@@ -14,15 +17,21 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: ${{ inputs.working-directory }}/package.json
       - uses: actions/setup-node@v7.0.0
         with:
           node-version: ${{ inputs.node-version }}
           cache: pnpm
+          cache-dependency-path: '**/pnpm-lock.yaml'
       - run: pnpm install --frozen-lockfile
       - name: Project quality command
         env:
