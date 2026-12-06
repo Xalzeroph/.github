@@ -7,7 +7,7 @@ import subprocess
 
 
 def api(*args):
-    return json.loads(subprocess.check_output(["gh", "api", *args], text=True))
+    return json.loads(subprocess.check_output(["gh", "api", *args], encoding="utf-8"))
 
 
 def inspect(repo):
