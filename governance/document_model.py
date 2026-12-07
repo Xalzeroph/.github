@@ -7,7 +7,7 @@ import subprocess
 from urllib.parse import unquote, urlsplit
 
 import inventory as g
-from evidence import immutable
+from evidence import immutable, fingerprint
 
 LINK = re.compile(r"(?P<image>!)?\[(?P<label>[^\]\n]*)\]\(\s*(?:<(?P<angle>[^>\n]+)>|(?P<bare>[^\s)]+))")
 FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})")
@@ -65,7 +65,7 @@ def project_document(path, text, exact, folded):
             if resolved in exact:
                 links.append({"line": number, "target": resolved})
                 continue
-            missing.append({"file": path, "line": number})
+            missing.append({"file": path, "line": number, "target_digest": fingerprint(resolved)})
             candidates = folded.get(resolved.casefold(), set())
             # Exact case correction only. No inferred destination, fragment or escaping rewrite.
             tail = line[match.end():]

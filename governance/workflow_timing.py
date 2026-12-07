@@ -49,7 +49,7 @@ def analyze(record, result):
         data = attempt.get("data", {})
         value = declared_duration_path(model, data.get("jobs", [])) if model and data.get("state") == "observed" else None
         if value is not None:
-            paths.append({"run_id": attempt["run_id"], "attempt": attempt["attempt"], **value})
+            paths.append({"run_id": attempt["run_id"], "workflow_id": attempt["workflow_id"], "attempt": attempt["attempt"], **value})
         else:
             unmatched += 1
     return {"paths": paths, "unmatched": unmatched,
@@ -61,7 +61,7 @@ def optimization_proposals(result):
     for path in result["declared_duration_paths"]["paths"]:
         if path["all_job_seconds"] > path["duration_sum_seconds"]:
             proposals.append({"kind": "critical-chain-review", "run_id": path["run_id"],
-                              "attempt": path["attempt"], "jobs": path["jobs"],
+                              "attempt": path["attempt"], "workflow_id": path["workflow_id"], "jobs": path["jobs"],
                               "chain_seconds": path["duration_sum_seconds"],
                               "total_job_seconds": path["all_job_seconds"]})
     for observation in result["runs"].get("workflow_statistics", []):

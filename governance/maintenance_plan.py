@@ -2,19 +2,23 @@
 
 from collections import defaultdict
 from evidence import fingerprint
+from problem_lifecycle import problem_id, material_digest
 
 
 def plan(results, missing):
-    tasks = {}
+    tasks, materials, legacy, recovered = {}, defaultdict(set), defaultdict(set), set()
     unavailable = {(row["repository"], row["role"]) for row in results if row["state"] != "completed"}
     unavailable.update((row["repository"], row["role"]) for row in missing)
     successful = {(row["repository"], row["role"]): row for row in results if row["state"] == "completed"}
     observed = {key: row["result"] for key, row in successful.items()}
 
     def add(repo, role, operation, evidence, prerequisites=()):
-        identifier = fingerprint([repo, role, operation, evidence])[:24]
-        tasks[identifier] = {"id": identifier, "repository": repo, "role": role, "operation": operation,
-                             "evidence": evidence, "requires": sorted(prerequisites), "state": "proposed"}
+        identifier = problem_id(repo, role, operation, evidence)
+        materials[identifier].add(material_digest(operation, evidence))
+        legacy[identifier].add(fingerprint([repo, role, operation, evidence])[:24])
+        task = tasks.setdefault(identifier, {"id": identifier, "repository": repo, "role": role,
+                             "operation": operation, "evidence": evidence, "requires": [], "state": "proposed"})
+        task["requires"] = sorted(set(task["requires"]) | set(prerequisites))
         return identifier
 
     for repo, role in sorted(unavailable):
@@ -27,7 +31,8 @@ def plan(results, missing):
                 add(repo, role, "review-repository-setting", change)
         elif role == "security":
             for advisory in data.get("advisories", []):
-                risk = add(repo, role, "review-advisory", {"advisory": advisory["id"], "severity": advisory["severity"]})
+                risk = add(repo, role, "review-advisory", {"advisory": advisory["id"], "severity": advisory["severity"],
+                    "package_candidates": advisory.get("package_candidates", [])})
                 if (repo, "dependency") in observed:
                     add(repo, "dependency", "investigate-affected-version", {"advisory": advisory["id"],
                         "package_candidates": advisory.get("package_candidates", [])}, [risk])
@@ -36,24 +41,33 @@ def plan(results, missing):
                     "advisory": advisory["id"], "severity": advisory["severity"],
                     "package_candidates": advisory.get("package_candidates", [])})
             for finding in data.get("findings", []):
-                add(repo, role, "review-workflow-signal", {k: finding[k] for k in ("file", "line", "rule") if k in finding})
+                add(repo, role, "review-workflow-signal", {k: finding[k] for k in ("file", "line", "rule", "job", "step") if k in finding})
         elif role == "workflow":
             for proposal in data.get("optimization_proposals", {}).get("proposals", []):
                 add(repo, role, "review-workflow-optimization", proposal)
-            for run in data.get("failed_jobs", []):
-                evidence = {"run_id": run["run_id"], "head": run.get("head"), "attempt": run.get("attempt")}
+            for run in data.get("runs", {}).get("latest", []):
+                evidence = {"workflow_id": run["workflow_id"], "run_id": run["id"],
+                            "head": run.get("head"), "attempt": run.get("attempt"), "conclusion": run["conclusion"]}
+                if run["conclusion"] == "success":
+                    recovered.add(problem_id(repo, role, "investigate-failed-run", evidence))
+                    continue
+                if run["conclusion"] not in ("failure", "timed_out"):
+                    continue
                 diagnostic = add(repo, role, "investigate-failed-run", evidence)
                 quality = observed.get((repo, "quality"), {})
-                failures = [check["id"] for check in quality.get("head_checks", []) if check["conclusion"] == "failure"]
+                failures = [check for check in quality.get("head_checks", []) if check["conclusion"] == "failure"]
                 if failures and successful[(repo, "quality")]["head"] == run.get("head"):
-                    add(repo, "quality", "review-failed-checks", {"checks": sorted(failures), "run_id": run["run_id"]}, [diagnostic])
+                    add(repo, "quality", "review-failed-checks", {"checks": sorted(c["id"] for c in failures),
+                        "check_names": sorted({c["name"] for c in failures}), "workflow_id": run["workflow_id"],
+                        "run_id": run["id"]}, [diagnostic])
         elif role == "docs":
             for path in data.get("unlinked_citation_files", []):
                 add(repo, role, "review-research-artifact-linkage", {"file": path})
             for document in data.get("document_structure", []):
                 if document["repairs"]:
                     add(repo, role, "propose-case-link-repair", {"file": document["file"],
-                        "head": successful[(repo, role)]["head"], "lines": [fix["line"] for fix in document["repairs"]]})
+                        "head": successful[(repo, role)]["head"], "lines": [fix["line"] for fix in document["repairs"]],
+                        "targets": sorted({fingerprint([fix["before"], fix["after"]]) for fix in document["repairs"]})})
             for finding in data.get("missing_local_links", []):
                 add(repo, role, "repair-relative-link", finding)
             for group in data.get("artifact_evidence", {}).get("localization", []):
@@ -68,11 +82,13 @@ def plan(results, missing):
                     if flow.get("structurally_unreachable_lines"):
                         add(repo, role, "review-python-unreachable-statements", {
                             "file": row["file"], "scope": scope, "lines": flow["structurally_unreachable_lines"],
+                            "count": len(flow["structurally_unreachable_lines"]),
                             "head": successful[(repo, role)]["head"]})
             for row in data.get("multilingual_analysis", {}).get("files", []):
                 if row.get("state") == "syntax-error":
                     add(repo, role, "review-language-syntax", {
                         "file": row["file"], "language": row["language"], "diagnostics": row["diagnostics"],
+                        "diagnostic_kinds": sorted({d["kind"] for d in row["diagnostics"]}),
                         "head": successful[(repo, role)]["head"]})
             for change in data.get("artifact_evidence", {}).get("api_changes", []):
                 if change["removed_routes"] or change["potential_breaking_changes"]:
@@ -87,7 +103,8 @@ def plan(results, missing):
                              if check.get("conclusion") in ("failure", "timed_out", "action_required")]
             if failed_checks:
                 diagnostic = add(repo, role, "review-head-quality-failures", {
-                    "head": successful[(repo, role)]["head"], "checks": sorted(failed_checks)})
+                    "head": successful[(repo, role)]["head"], "checks": sorted(failed_checks),
+                    "check_names": sorted({c["name"] for c in data.get("head_checks", []) if c["id"] in set(failed_checks)})})
                 for model in workflow.get("definitions", {}).get("models", []):
                     if model["file"] in quality_paths and "workflow_dispatch" in model.get("events", []):
                         add(repo, "workflow", "review-native-quality-dispatch", {
@@ -138,15 +155,21 @@ def plan(results, missing):
                 if run["conclusion"] in ("failure", "timed_out"):
                     failures[run["head"]].append(run["id"])
             for environment in data.get("environments", []):
+                evidence = {"environment": environment["environment"], "state": environment["state"],
+                            "deployment": environment["deployment_id"], "head": environment["sha"],
+                            "same_revision_failed_runs": sorted(failures[environment["sha"]])}
                 if environment["state"] in ("failure", "error"):
-                    add(repo, role, "review-deployment-failure", {"deployment": environment["deployment_id"],
-                        "head": environment["sha"], "same_revision_failed_runs": sorted(failures[environment["sha"]])})
+                    add(repo, role, "review-deployment-failure", evidence)
+                elif environment["state"] == "success":
+                    recovered.add(problem_id(repo, role, "review-deployment-failure", evidence))
         elif role == "project":
             for milestone in data.get("milestones", []):
                 if milestone["overdue"]:
                     add(repo, role, "review-overdue-milestone", {"number": milestone["number"], "due_on": milestone["due_on"]})
     by_role = defaultdict(int)
-    for task in tasks.values():
+    for key, task in tasks.items():
+        task["material"] = fingerprint(sorted(materials[key]))
+        task["legacy_ids"] = sorted(legacy[key])
         by_role[task["role"]] += 1
-    return {"tasks": list(tasks.values()), "counts_by_role": dict(by_role),
+    return {"tasks": list(tasks.values()), "counts_by_role": dict(by_role), "recovered": sorted(recovered),
             "scope": "read-only proposals with evidence prerequisites; no automatic code edits or native writes"}

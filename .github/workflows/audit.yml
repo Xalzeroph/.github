@@ -24,10 +24,47 @@ permissions:
 env:
   FLEET_RATE_STATE: .fleet-rate-stop.json
 concurrency:
-  group: ${{ (github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner) || (github.event_name == 'repository_dispatch' && github.event.sender.login == github.repository_owner) || (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && github.event.sender.login == github.repository_owner && (github.event.issue.title == '/fleet inspect' || startsWith(github.event.issue.title, '/fleet inspect '))))) && 'governance-fleet' || format('fleet-ignored-{0}', github.run_id) }}
+  group: ${{ (github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner) || (github.event_name == 'repository_dispatch' && github.event.sender.login == github.repository_owner) || (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && github.event.sender.login == github.repository_owner && (github.event.issue.title == '/fleet inspect' || startsWith(github.event.issue.title, '/fleet inspect ') || startsWith(github.event.issue.title, '/fleet decision '))))) && 'governance-fleet' || format('fleet-ignored-{0}', github.run_id) }}
   cancel-in-progress: false
   queue: max
 jobs:
+  decision:
+    if: github.ref_name == github.event.repository.default_branch && github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && github.event.sender.login == github.repository_owner && startsWith(github.event.issue.title, '/fleet decision ')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Restore shared API cooldown
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .fleet-rate-stop.json
+          key: fleet-rate-stop-${{ github.run_id }}-${{ github.run_attempt }}-decision
+          restore-keys: fleet-rate-stop-
+      - name: Check shared API cooldown
+        id: rate
+        run: python governance/transport.py
+      - name: Record owner decision
+        if: steps.rate.outputs.blocked != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python governance/control.py decide
+      - name: Record API cooldown
+        if: always()
+        id: rate-result
+        run: python governance/transport.py
+      - name: Share newly observed API cooldown
+        if: always() && steps.rate-result.outputs.recorded == 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .fleet-rate-stop.json
+          key: fleet-rate-stop-${{ github.run_id }}-${{ github.run_attempt }}-decision
+      - name: Mark deferred decision
+        if: always() && steps.rate-result.outputs.blocked == 'true'
+        run: exit 1
   coordinator:
     if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner) || (github.event_name == 'repository_dispatch' && github.event.sender.login == github.repository_owner) || (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && github.event.sender.login == github.repository_owner && (github.event.issue.title == '/fleet inspect' || startsWith(github.event.issue.title, '/fleet inspect '))))
     runs-on: ubuntu-latest

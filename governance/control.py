@@ -11,12 +11,14 @@ import subprocess
 import inventory as g
 from evidence import fingerprint
 from history import accumulate, summarize
+from problem_lifecycle import reconcile, problem_counts, apply_decision
 
 STATE_BRANCH = "fleet-state"
 RECOVERY_BRANCH = STATE_BRANCH + "-recovery"
 STATE_FILE = "fleet-state.json"
 INBOX_MARKER = "<!-- fleet-inbox:v1 -->"
 COMMAND = re.compile(r"/fleet inspect(?: ([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?|\*))?(?: ([a-z]+))?")
+DECISION = re.compile(r"/fleet decision ([0-9a-f]{24}) (ignore|accept|resume|snooze)(?: (\d{4}-\d{2}-\d{2}))?")
 
 
 def utc():
@@ -114,26 +116,6 @@ def counts(report):
                 [f"{r['repository']}:inventory" for r in inventory])) if unavailable or missing or inventory else None}
 
 
-def project_signals(report):
-    failures = {}
-    for row in report["results"]:
-        if row["state"] != "completed":
-            continue
-        data = row["result"]
-        repo, role = row["repository"], row["role"]
-        if role == "workflow":
-            for run in data.get("runs", {}).get("latest", []):
-                if run["conclusion"] in ("failure", "timed_out"):
-                    key = fingerprint([repo, role, run["id"], run["attempt"]])
-                    failures[key] = {"repository": repo, "role": role}
-        elif role == "deploy":
-            for environment in data.get("environments", []):
-                if environment["state"] in ("failure", "error"):
-                    key = fingerprint([repo, role, environment["deployment_id"], environment["state"]])
-                    failures[key] = {"repository": repo, "role": role}
-    return failures
-
-
 def operation_outcomes(report):
     outcomes = Counter()
     for row in report["results"]:
@@ -163,7 +145,14 @@ def update_state(previous, report, snapshot, run_url, now):
                          "started_at": snapshot["started_at"], "source_sha": snapshot.get("source_sha"), **counts(report)}
     if report["operation"] != "inspect":
         state["last_run"]["outcomes"] = operation_outcomes(report)
-    if report["operation"] != "inspect" or not snapshot["full_inspection"]:
+    if report["operation"] != "inspect":
+        return state
+    tasks, events, initialized = reconcile(previous, report, snapshot["full_inspection"], now)
+    state["proposals"] = tasks
+    state["problem_lifecycle_initialized"] = initialized
+    state["problem_events"] = events
+    state.pop("project_signals", None)
+    if not snapshot["full_inspection"]:
         return state
     latest = state["last_run"]
     prior = previous.get("latest_inspection", {})
@@ -177,31 +166,16 @@ def update_state(previous, report, snapshot, run_url, now):
         state["history"] = accumulate(previous.get("history", {}).get("series", {}), report, now)
     previous_tasks = previous.get("proposals", {})
     visible = {row["repository"] for row in report["inventory"] if row["state"] == "active"}
-    tasks = {}
     plan = report.get("maintenance_proposals", {})
-    for item in plan.get("tasks", []):
-        if item["repository"] not in visible:
-            continue
-        key = item["id"]
-        tasks[key] = {"id": key, "repository": item["repository"], "role": item["role"],
-                      "operation": item["operation"], "requires": item["requires"], "state": "proposed",
-                      "first_seen": previous_tasks.get(key, {}).get("first_seen", now), "last_seen": now}
-    # Missing observations cannot prove a previously seen task was resolved.
-    if latest["failure_signature"]:
-        for key, item in previous_tasks.items():
-            if key not in tasks and item["repository"] in visible:
-                tasks[key] = {**item, "state": "observation-incomplete"}
-    state["proposals"] = tasks
-    signals = project_signals(report)
-    if latest["failure_signature"]:
-        signals = {**previous.get("project_signals", {}), **signals}
-    state["project_signals"] = signals
+    active = {key for key, task in tasks.items() if task["state"] == "proposed"}
+    signals = sum(task["state"] == "proposed" and task["operation"] in ("investigate-failed-run", "review-deployment-failure")
+                  for task in tasks.values())
     state["latest_inspection"] = {**latest, "snapshot": report["snapshot_id"], "workers": workers,
         "active_repositories": len(visible), "graph_nodes": len(report["object_graph"]["nodes"]),
         "graph_edges": len(report["object_graph"]["edges"]),
-        "proposal_count": len(tasks), "new_proposals": len(tasks.keys() - previous_tasks.keys()),
-        "project_failure_signals": len(signals),
-        "no_longer_observed": len(previous_tasks.keys() - tasks.keys()),
+        "proposal_count": len(active), "new_proposals": len(active - previous_tasks.keys()),
+        "project_failure_signals": signals,
+        "no_longer_observed": sum(task["state"] != "proposed" for task in tasks.values()),
         "waves": [len(wave) for wave in plan.get("schedule", {}).get("waves", [])],
         "repository_roadmap": report.get("repository_roadmap", {})}
     return state
@@ -222,7 +196,8 @@ def dashboard(state):
                   f"Missing: {latest['missing']} · Unavailable: {latest['unavailable']} · Inventory unavailable: {latest['inventory_unavailable']}", "",
                   f"Engineering graph: {latest['graph_nodes']} nodes, {latest['graph_edges']} edges", "",
                   "| Worker | Assigned | Completed | Proposed work |", "| --- | ---: | ---: | ---: |"]
-        proposed = Counter(item["role"] for item in state["proposals"].values())
+        proposed = Counter(item["role"] for item in state["proposals"].values()
+                           if item["state"] == "proposed" and item.get("decision", "open") == "open")
         for role, row in latest["workers"].items():
             lines.append(f"| {role} | {row['assigned']} | {row['completed']} | {proposed[role]} |")
         lines += ["", f"## Proposed work ({latest['proposal_count']})", "",
@@ -231,8 +206,23 @@ def dashboard(state):
                   "", "Proposed work is not completed maintenance. A missing signal is not proof of a fix.",
                   "", "[Machine-readable proposal index](fleet-state.json)", "",
                   "| Role | Operation | Proposals |", "| --- | --- | ---: |"]
-        for (role, operation), number in sorted(Counter((item["role"], item["operation"]) for item in state["proposals"].values()).items()):
+        for (role, operation), number in sorted(Counter((item["role"], item["operation"]) for item in state["proposals"].values()
+                                                          if item["state"] == "proposed" and item.get("decision", "open") == "open").items()):
             lines.append(f"| {role} | {operation} | {number} |")
+    problems = state.get("proposals", {})
+    stats = problem_counts(problems)
+    lines += ["", "## Persistent problem memory", "",
+              f"Actionable: **{stats['active']}** · Muted: **{stats['muted']}** · Not currently observed: {stats['not_observed']} · Confirmed recoveries: {stats['recovered']}", "",
+              "Decisions are remembered across runs. Missing evidence is not proof of a repair.",
+              "Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accept`, `/fleet decision ID snooze YYYY-MM-DD`, or `/fleet decision ID resume`.", "",
+              "| Problem ID | Repository | Role / concern | Observation | Decision |", "| --- | --- | --- | --- | --- |"]
+    for key, item in sorted(problems.items(), key=lambda pair: (pair[1]["repository"], pair[1]["role"], pair[1]["operation"], pair[0])):
+        if item["state"] != "proposed" and item.get("decision", "open") == "open":
+            continue
+        decision = item.get("decision", "open")
+        if decision == "snoozed":
+            decision += " until " + item["until"]
+        lines.append(f"| `{key}` | {item['repository']} | {item['role']} / {item['operation']} | {item['state']} | {decision} |")
     if latest and latest.get("repository_roadmap"):
         roadmap = latest["repository_roadmap"]
         lines += ["", "## Observed repository dependency roadmap", "",
@@ -245,7 +235,7 @@ def dashboard(state):
     lines += ["", "## Last run", "", f"[{last['operation']}]({last['url']}) · {last['at']} · {last['completed']}/{last['expected']} worker tasks completed",
               *([f"Reported operation outcomes: {last['outcomes']}"] if last.get("outcomes") else []),
               "", "## Submit a task", "", "Create a central Issue with the exact title `/fleet inspect`, `/fleet inspect Noetrium` or `/fleet inspect * security`.",
-              "Only owner-authored read-only commands are accepted. Authorized maintenance operations use the Actions dispatch form; an App identity is required.",
+              "Only owner-authored inspection and problem-decision commands are accepted. Authorized downstream maintenance uses the Actions dispatch form; an App identity is required.",
               "", "Sensitive findings and raw reports are not copied into this public dashboard.", ""]
     return "\n".join(lines)
 
@@ -386,6 +376,18 @@ def plan_notices(repository, previous, state, run_url, now):
         identifier = fingerprint(key)[:24]
         outbox[identifier] = {"title": title, "body": body, "created_at": now.isoformat()}
 
+    for key, why in state.pop("problem_events", []):
+        problem = state["proposals"][key]
+        if problem.get("decision", "open") != "open":
+            continue
+        identifier = fingerprint(["problem", key, problem["notice_sequence"]])[:24]
+        outbox[identifier] = {"title": why.replace("-", " ").capitalize() + " engineering concern",
+                              "body": f"{problem['repository']} · {problem['role']} / {problem['operation']} · `{key}`\n\n{links}",
+                              "problem": key, "created_at": now.isoformat()}
+    # A queued notification for a muted or no-longer-observed problem is obsolete.
+    outbox = {key: value for key, value in outbox.items()
+              if not value.get("problem") or (state.get("proposals", {}).get(value["problem"], {}).get("decision", "open") == "open"
+                                              and state.get("proposals", {}).get(value["problem"], {}).get("state") == "proposed")}
     if last["operation"] not in ("inspect", "audit"):
         enqueue("Maintenance operation result",
                 f"Operation: {last['operation']}. Assigned: {last['expected']}; worker responses: {last['completed']}. "
@@ -397,20 +399,17 @@ def plan_notices(repository, previous, state, run_url, now):
             week = now.strftime("%G-W%V")
             notices = previous.get("notices", {})
             failed, prior = latest["failure_signature"], notices.get("failure")
-            signals = set(state.get("project_signals", {}))
-            new_signals = signals - set(notices.get("project_signals", []))
+            stats = problem_counts(state.get("proposals", {}))
             kind = "inspection-incomplete" if failed and failed != prior else "inspection-recovered" if prior and not failed else None
-            if new_signals and kind is None:
-                kind = "new-project-failure"
             if kind is None and notices.get("week") != week:
                 kind = "weekly-digest"
             if kind:
                 enqueue(kind.replace("-", " ").capitalize(),
                         f"Worker tasks: {latest['completed']}/{latest['expected']}; missing: {latest['missing']}; unavailable: {latest['unavailable']}; "
-                        f"inventory unavailable: {latest['inventory_unavailable']}. New public CI/deployment failure signals: {len(new_signals)}. "
+                        f"inventory unavailable: {latest['inventory_unavailable']}. Actionable concerns: {stats['active']}; muted: {stats['muted']}. "
                         f"These are observations, not confirmed root causes.\n\n{links}",
-                        [kind, week, failed, prior, sorted(new_signals)])
-                state["notices"] = {"week": week, "failure": failed, "project_signals": sorted(signals)}
+                        [kind, week, failed, prior])
+                state["notices"] = {"week": week, "failure": failed}
     state["outbox"] = outbox
 
 
@@ -503,6 +502,46 @@ def publish(args):
     print("Operations console:", f"https://github.com/{repository}/tree/{STATE_BRANCH}")
 
 
+def decide(args):
+    """Central owner-only decision. No App credentials or inspection needed."""
+    from datetime import date
+    data = event()
+    repository = os.environ["GITHUB_REPOSITORY"]
+    owner = repository.split("/", 1)[0]
+    if data.get("sender", {}).get("login", "").casefold() != owner.casefold():
+        return
+    number = data["issue"]["number"]
+    endpoint = f"repos/{repository}/issues/{number}"
+    issue = g.api(endpoint)
+    if issue["state"] != "open" or issue["user"]["login"].casefold() != owner.casefold():
+        return
+    match = DECISION.fullmatch(issue["title"])
+    if not match:
+        raise ValueError("Use /fleet decision ID ignore|accept|resume|snooze [YYYY-MM-DD]")
+    key, command, until = match.groups()
+    if (command == "snooze") != bool(until):
+        raise ValueError("Only snooze takes a UTC date")
+    if until and date.fromisoformat(until) <= utc().date():
+        raise ValueError("Snooze date must be in the future (UTC)")
+    source = os.environ["GITHUB_SHA"]
+    if g.ref({"full_name": repository, "default_branch": os.environ["GITHUB_REF_NAME"]}) != source:
+        raise ValueError("Central policy changed; reopen the command")
+    head, recovered, state = read_state(repository, source)
+    problem = state.get("proposals", {}).get(key)
+    if not problem or "material" not in problem:
+        raise ValueError("Unknown problem ID; use the current operations console")
+    updated = apply_decision(problem, command, until, number)
+    if updated != problem:
+        state["proposals"][key] = updated
+        state["outbox"] = {identifier: item for identifier, item in state.get("outbox", {}).items()
+                           if item.get("problem") != key}
+        head = g.commit_files(repository, STATE_BRANCH, head, "Record owner problem decision",
+                              {"README.md": dashboard(state), STATE_FILE: json.dumps(state, ensure_ascii=True, indent=2) + "\n"})
+    checkpoint(repository, head, recovered)
+    g.api(endpoint, "--method", "PATCH", payload={"state": "closed", "state_reason": "completed"})
+    print("Owner problem decision recorded:", key, command)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -515,6 +554,8 @@ def main():
     p.add_argument("--report", default="fleet-summary.json")
     p.add_argument("--snapshot", default="fleet-snapshot.json")
     p.set_defaults(run=publish)
+    p = sub.add_parser("decide")
+    p.set_defaults(run=decide)
     args = parser.parse_args()
     args.run(args)
 
