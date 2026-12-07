@@ -424,12 +424,28 @@ PACKAGE_TYPES = ("npm", "maven", "rubygems", "nuget", "container", "docker")
 
 
 def public_packages(owner):
-    """One owner-wide public package observation; never include private packages."""
+    """Observe public package versions once at account scope, not once per repository."""
+    def project(kind, rows):
+        packages = []
+        for item in rows:
+            if item.get("visibility") != "public":
+                continue
+            name = item["name"]
+            associated = item.get("repository") or {}
+            versions = optional_observation(
+                lambda: g.pages(f"users/{quote(owner, safe='')}/packages/{quote(kind, safe='')}/{quote(name, safe='')}/versions?state=active&per_page=100"),
+                lambda entries: [{"id": entry["id"], "name": entry["name"],
+                                  "created_at": entry["created_at"], "updated_at": entry["updated_at"],
+                                  "tags": (entry.get("metadata") or {}).get("container", {}).get("tags", [])}
+                                 for entry in entries])
+            packages.append({"id": item["id"], "name": name, "versions": item["version_count"],
+                             "repository": associated.get("full_name") if associated.get("private") is False else None,
+                             "version_history": versions})
+        return packages
+
     return {kind: optional_observation(
         lambda: g.pages(f"users/{owner}/packages?package_type={kind}&visibility=public&per_page=100"),
-        lambda rows: [{"id": item["id"], "name": item["name"], "versions": item["version_count"],
-                       "repository": (item.get("repository") or {}).get("full_name")}
-                      for item in rows if item.get("visibility") == "public"])
+        lambda rows: project(kind, rows))
         for kind in PACKAGE_TYPES}
 
 
@@ -557,6 +573,18 @@ def issue_evidence(record):
             for item in rows if "pull_request" not in item]
 
 
+def contributor_attribution(rows):
+    # GitHub's public contributor endpoint may be cached for several hours.
+    # Exclude anonymous email identities and use only native public attribution.
+    attributed = [{"login": row["login"], "contributions": row["contributions"]}
+                  for row in rows or [] if row.get("login") and row.get("type") == "User"]
+    attributed.sort(key=lambda row: (-row["contributions"], row["login"].casefold()))
+    return {"sampled_contributors": len(rows or []),
+            "sampled_contributions": sum(row["contributions"] for row in rows or []),
+            "attribution": attributed,
+            "scope": "paginated GitHub contributor attribution, not developer effort or a notification"}
+
+
 def community(record):
     if record["pull_evidence"] is None:
         raise ValueError("Open pull request evidence unavailable")
@@ -580,10 +608,8 @@ def community(record):
         for term in terms:
             inverted[term].add(number)
     contributors = optional_observation(
-        lambda: g.api(f"repos/{record['repository']}/contributors?per_page=100"),
-        lambda rows: {"sampled_contributors": len(rows or []),
-                      "sampled_contributions": sum(row["contributions"] for row in rows or []),
-                      "scope": "first page of public contributor records"})
+        lambda: g.pages(f"repos/{record['repository']}/contributors?per_page=100"),
+        contributor_attribution)
     discussions = discussion_evidence(record)
     linked = defaultdict(list)
     for pull in record["pull_evidence"]:
@@ -607,6 +633,32 @@ def optional_observation(read, project):
         return {"state": "observed", "data": project(read())}
     except (subprocess.CalledProcessError, ValueError, KeyError, TypeError) as error:
         return {"state": "unavailable", "error": type(error).__name__}
+
+
+# Repository-local policy is a proposal, never permission to change settings.
+BOOLEAN_SETTINGS = frozenset((
+    "has_issues", "has_projects", "has_wiki", "has_discussions",
+    "allow_merge_commit", "allow_squash_merge", "allow_rebase_merge",
+    "allow_auto_merge", "delete_branch_on_merge", "allow_update_branch",
+))
+
+
+def settings_proposals(record):
+    desired = record["config"].get("repository_settings", {})
+    if not isinstance(desired, dict):
+        return {"state": "unavailable", "reason": "invalid-settings-policy"}
+    changes, unobserved, unsupported = [], [], []
+    for name, value in sorted(desired.items()):
+        if name not in BOOLEAN_SETTINGS or type(value) is not bool:
+            unsupported.append(name)
+            continue
+        actual = record["metadata"].get(name)
+        if actual is None:
+            unobserved.append(name)
+        elif actual != value:
+            changes.append({"setting": name, "observed": actual, "desired": value})
+    return {"state": "observed", "changes": changes, "unobserved": unobserved,
+            "unsupported": unsupported, "scope": "repository-local opt-in policy; no settings writes"}
 
 
 def repository(record):
@@ -637,9 +689,17 @@ def repository(record):
                            for reference, item in sorted(latest_activity.items())
                            if reference not in existing_refs and item["activity_type"] == "branch_deletion"
                            and item.get("before") and set(item["before"]) != {"0"}]
-    return {"ref_recovery_candidates": recovery_candidates, "activity": activity, "license": license_info, "branch_rules": rules, "metadata": record["metadata"], "engineering_practices": record["practices"],
+    # Only candidates need a live object lookup. Missing objects remain proposals,
+    # never a reason to create a branch from an unrelated revision.
+    for candidate in recovery_candidates:
+        oid = candidate["previous_oid"]
+        candidate["object_observation"] = optional_observation(
+            lambda: g.api(f"repos/{record['repository']}/git/commits/{quote(oid, safe='')}"),
+            lambda item: {"oid": item["sha"], "tree": item["tree"]["sha"]})
+    return {"settings_proposals": settings_proposals(record),
+            "ref_recovery_candidates": recovery_candidates, "activity": activity, "license": license_info, "branch_rules": rules, "metadata": record["metadata"], "engineering_practices": record["practices"],
             "project_policy_present": bool(record["config"]), "default_branch": record["default_branch"],
-            "refs": refs, "ref_scope": "reference inventory and recent deleted-branch candidates; object reachability is not verified"}
+            "refs": refs, "ref_scope": "reference inventory and recent deleted-branch candidates with native commit-object observation; no ref creation"}
 
 
 QUALITY = g.POLICY["quality_evidence"]

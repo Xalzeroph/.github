@@ -23,6 +23,8 @@ def plan(results, missing):
         if role == "repository":
             for candidate in data.get("ref_recovery_candidates", []):
                 add(repo, role, "review-deleted-branch-recovery", candidate)
+            for change in data.get("settings_proposals", {}).get("changes", []):
+                add(repo, role, "review-repository-setting", change)
         elif role == "security":
             for advisory in data.get("advisories", []):
                 risk = add(repo, role, "review-advisory", {"advisory": advisory["id"], "severity": advisory["severity"]})
@@ -63,6 +65,21 @@ def plan(results, missing):
                     add(repo, role, "review-api-contract-change", {"file": change["file"], "parent": change["parent"],
                         "removed_routes": change["removed_routes"], "changes": change["potential_breaking_changes"]})
         elif role == "quality":
+            # Coordinate quality work through Workflow's existing native dispatch
+            # operation; never invent a test command or bypass local ownership.
+            workflow = observed.get((repo, "workflow"), {})
+            quality_paths = set(data.get("quality_workflows", []))
+            failed_checks = [check["id"] for check in data.get("head_checks", [])
+                             if check.get("conclusion") in ("failure", "timed_out", "action_required")]
+            if failed_checks:
+                diagnostic = add(repo, role, "review-head-quality-failures", {
+                    "head": successful[(repo, role)]["head"], "checks": sorted(failed_checks)})
+                for model in workflow.get("definitions", {}).get("models", []):
+                    if model["file"] in quality_paths and "workflow_dispatch" in model.get("events", []):
+                        add(repo, "workflow", "review-native-quality-dispatch", {
+                            "file": model["file"], "head": successful[(repo, role)]["head"],
+                            "required_inputs": sorted(key for key, spec in model.get("dispatch_inputs", {}).items()
+                                                      if spec["required"] and not spec["has_default"])}, [diagnostic])
             for delta in data.get("coverage_delta", []):
                 if delta.get("delta", 0) < 0:
                     add(repo, role, "review-coverage-decrease", delta)
@@ -73,6 +90,8 @@ def plan(results, missing):
                 if report["outcomes"]["failed"] or report["outcomes"]["error"]:
                     add(repo, role, "review-tracked-test-failures", {"file": report["file"], "outcomes": report["outcomes"]})
         elif role == "community":
+            for pair in data.get("similar_issue_pairs", []):
+                add(repo, role, "review-similar-issues", pair)
             for pull in data.get("pull_reviews", []):
                 if not pull["draft"] and (pull["review_decision"] in ("REVIEW_REQUIRED", "CHANGES_REQUESTED") or pull["merge_state"] in ("BLOCKED", "DIRTY")):
                     add(repo, role, "review-pull-readiness", {"number": pull["number"], "head": pull["head"],

@@ -209,13 +209,15 @@
       "id": "repository.git-object-recovery-planning",
       "role": "repository",
       "name": "Git object recovery planning",
-      "state": "partial"
+      "state": "partial",
+      "implementation_scope": "Deleted-ref candidates now include live native commit-object observation; no restore without authorization."
     },
     {
       "id": "repository.settings-change-proposal",
       "role": "repository",
       "name": "settings change proposal",
-      "state": "planned"
+      "state": "implemented",
+      "implementation_scope": "Read-only Boolean settings policy comparison and durable review proposals."
     },
     {
       "id": "repository.repository-migration",
@@ -407,7 +409,8 @@
       "id": "quality.native-test-coordination",
       "role": "quality",
       "name": "native test coordination",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Evidence-backed native workflow_dispatch proposals for failed head checks; execution reuses Workflow's existing authorized dispatch."
     },
     {
       "id": "quality.check-annotations",
@@ -803,7 +806,8 @@
       "id": "release.package-version-history",
       "role": "release",
       "name": "package version history",
-      "state": "planned"
+      "state": "conditional",
+      "implementation_scope": "Public package version pagination at account scope, subject to GitHub Packages endpoint access; unavailable is explicit."
     },
     {
       "id": "release.artifact-provenance",
@@ -1061,7 +1065,8 @@
       "id": "community.contribution-attribution",
       "role": "community",
       "name": "contribution attribution",
-      "state": "planned"
+      "state": "implemented",
+      "implementation_scope": "Paginated public GitHub contributor attribution, excluding anonymous email identities."
     },
     {
       "id": "community.issue-pr-linkage",
@@ -1073,13 +1078,15 @@
       "id": "community.native-support-workflows",
       "role": "community",
       "name": "native support workflows",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Evidence-backed similar-issue and PR readiness review tasks; downstream issue changes require opt-in."
     },
     {
       "id": "community.contributor-recognition",
       "role": "community",
       "name": "contributor recognition",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Public native attribution and rolling counts; no unsolicited comments or mentions."
     },
     {
       "id": "community.external-chat-synchronization",

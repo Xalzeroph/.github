@@ -16,7 +16,12 @@ def metrics(role, data):
     if role == "project":
         return {"open_work": data.get("open_work"), "closed_work": data.get("closed_work")}
     if role == "community":
-        return {"open_issues": data.get("sampled_open_issues"), "open_pulls": data.get("open_pull_requests")}
+        contributors = data.get("contributors", {})
+        return {"open_issues": data.get("sampled_open_issues"), "open_pulls": data.get("open_pull_requests"),
+                "observed_contributors": contributors.get("data", {}).get("sampled_contributors")
+                if contributors.get("state") == "observed" else None,
+                "observed_contributions": contributors.get("data", {}).get("sampled_contributions")
+                if contributors.get("state") == "observed" else None}
     if role == "quality":
         checks = data.get("head_checks", [])
         tests = data.get("artifact_evidence", {}).get("tests", [])

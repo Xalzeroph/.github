@@ -374,6 +374,8 @@ def collect(owner, *, installation=False, public_only=False, target=None, worker
         record["metadata"] = {key: repo.get(key) for key in (
             "has_issues", "has_projects", "has_wiki", "has_discussions",
             "has_pages", "is_template", "archived", "disabled", "fork",
+            "allow_merge_commit", "allow_squash_merge", "allow_rebase_merge",
+            "allow_auto_merge", "delete_branch_on_merge", "allow_update_branch",
             "created_at", "pushed_at", "updated_at", "open_issues_count",
             "language", "size", "topics", "stargazers_count", "forks_count", "subscribers_count",
         )}

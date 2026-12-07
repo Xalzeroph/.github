@@ -273,7 +273,7 @@ def report(args):
             key = (item["role"], item["repository"])
             if key in expected and item.get("snapshot_id") == snapshot_id:
                 rows[key] = item
-    results = list(rows.values())
+    results = [rows[key] for key in sorted(rows)]
     findings = []
     for item in results:
         data = item.get("result", {})
