@@ -17,8 +17,6 @@ on:
     types: [opened, reopened]
   repository_dispatch:
     types: [governance-changed]
-  push:
-    paths: ['governance/**', '.github/workflows/**']
   schedule:
     - cron: '31 5 * * *'
 permissions:
@@ -59,6 +57,11 @@ jobs:
           permission-contents: read
           permission-issues: ${{ (inputs.operation == '' || inputs.operation == 'inspect' || inputs.operation == 'advisory') && 'read' || '' }}
           permission-pull-requests: ${{ (inputs.operation == '' || inputs.operation == 'inspect' || inputs.operation == 'advisory') && 'read' || '' }}
+      - name: Check current API allowance
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+        run: |
+          gh api rate_limit --jq '.resources.core | {remaining, reset, limit}'
       - name: Restore public inventory cache
         if: steps.route.outputs.repository == ''
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25

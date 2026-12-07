@@ -21,7 +21,7 @@ The first command reports recommendations and differences. The second reconciles
 
 To opt in, adapt [the configuration example](templates/governance.json) into a project's `.github/governance.json`. Each quality job names an observed tool, module path and project-owned command (or pnpm script and Node version). Leave the file absent to receive recommendations only. Set `quality` to an empty array to stop reconciliation; remove the generated workflow locally if it is no longer needed.
 
-Reusable workflows are pinned to the last commit changing each workflow. The [public audit](.github/workflows/audit.yml) runs on policy changes, a daily schedule and explicit dispatch. It never reads private repositories or writes project settings. Authenticated local execution can include private projects; its cache and reports must not be published.
+Reusable workflows are pinned to the last commit changing each workflow. The [public audit](.github/workflows/audit.yml) runs on a daily schedule and explicit requests; source changes run offline quality checks. It never reads private repositories or writes project settings. Authenticated local execution can include private projects; its cache and reports must not be published.
 
 ## Self-owned GitHub App fleet
 

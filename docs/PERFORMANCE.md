@@ -23,3 +23,8 @@ be observed before increasing parallelism.
 Report actual request counts, cache/coalescing counters, rate-stop
 events and workflow step durations from a specific run. No measured
 maximum throughput or universal latency guarantee is established here.
+
+Source-only commits execute offline CLI checks instead of a fleet-wide
+remote scan. A targeted public request resolves the repository directly
+rather than enumerating the account inventory. Live API allowance is
+reported at the start of an inspection.

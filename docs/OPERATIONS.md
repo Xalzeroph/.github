@@ -1,7 +1,8 @@
 # Operations
 
 The [Engineering fleet workflow](../.github/workflows/audit.yml) runs
-scheduled inspection, source-triggered inspection and explicit dispatch.
+scheduled inspection and explicit requests. Source changes run the independent
+local quality workflow without enumerating downstream repositories.
 Owner-authored inspect issues are read-only task requests. Mutation is
 routed through explicit authorized workflow operations.
 

@@ -295,6 +295,11 @@ def ci_status(repo):
 def repositories(owner, installation=False, public_only=False, target=None):
     if installation:
         candidates = pages("installation/repositories?per_page=100", "repositories")
+    elif public_only and target:
+        prefix, separator, name = target.rpartition("/")
+        if separator and prefix.casefold() != owner.casefold():
+            return []
+        candidates = [api(f"repos/{quote(owner, safe='')}/{quote(name, safe='')}")]
     elif public_only:
         candidates = pages(f"users/{owner}/repos?type=owner&per_page=100")
     else:

@@ -23,3 +23,7 @@ verification rather than generating redundant test infrastructure.
 
 See [CONTRIBUTING.md](../CONTRIBUTING.md) and
 [engineering standards](../standards/engineering.md).
+
+Source checks are independent of fleet inspection, following the separation
+of change planning and expensive jobs in [uv](https://github.com/astral-sh/uv/blob/main/.github/workflows/plan.yml).
+The offline quality workflow does not consume repository inspection quota.
