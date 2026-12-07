@@ -125,3 +125,59 @@ def approved_patch(record, role):
         return {"state": "no-changes", "submitted": False}
     return draft_patch(record, role, patches, spec["title"],
                        "Owner-approved revision-bound replacements. Review the native diff before merging.")
+
+
+def discussion_response(record):
+    """One explicitly authorized response to an existing public discussion."""
+    import os
+    from evidence import fingerprint
+
+    spec = record["authorization"]["maintenance"]["discussion_response"]
+    if not record["metadata"].get("has_discussions"):
+        return {"state": "not-enabled", "submitted": False}
+    number, body = int(spec["number"]), spec["body"]
+    if number < 1 or not isinstance(body, str) or not body.strip():
+        raise ValueError("Discussion response requires an explicit number and body")
+    repo = record["repository"]
+    owner, name = repo.split("/", 1)
+    marker = "<!-- fleet-discussion:" + fingerprint([repo, number, body])[:24] + " -->"
+    actor = os.environ["FLEET_APP_SLUG"] + "[bot]"
+    variables = {"owner": owner, "name": name, "number": number, "cursor": None}
+    query = """
+    query($owner:String!,$name:String!,$number:Int!,$cursor:String){
+      repository(owner:$owner,name:$name){
+        visibility
+        discussion(number:$number){
+          id closed locked
+          comments(first:100,after:$cursor){
+            nodes{body author{login}}
+            pageInfo{hasNextPage endCursor}
+          }
+        }
+      }
+    }
+    """
+    while True:
+        data = g.api("graphql", payload={"query": query, "variables": variables})
+        if data.get("errors"):
+            raise ValueError("Discussion observation unavailable")
+        target = data["data"]["repository"]
+        item = target["discussion"]
+        if target["visibility"] != "PUBLIC" or not item or item["closed"] or item["locked"]:
+            return {"state": "discussion-unavailable", "submitted": False}
+        page = item["comments"]
+        if any((comment.get("author") or {}).get("login") == actor and marker in comment["body"]
+               for comment in page["nodes"]):
+            return {"state": "already-posted", "submitted": False, "discussion": number}
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        variables["cursor"] = page["pageInfo"]["endCursor"]
+    response = g.api("graphql", payload={"query": """
+        mutation($input:AddDiscussionCommentInput!){
+          addDiscussionComment(input:$input){comment{id}}
+        }
+        """, "variables": {"input": {"discussionId": item["id"],
+                                    "body": body + "\n\n" + marker}}})
+    if response.get("errors") or not response.get("data", {}).get("addDiscussionComment"):
+        raise ValueError("Discussion response not confirmed")
+    return {"state": "posted", "submitted": True, "discussion": number}

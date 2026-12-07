@@ -34,6 +34,9 @@
       },
       "propose-patch": {
         "contents": "read"
+      },
+      "discussion-response": {
+        "contents": "read"
       }
     }
   },
@@ -280,6 +283,9 @@
       "maintain": {
         "issues": "write",
         "contents": "read"
+      },
+      "discussion-response": {
+        "discussions": "write"
       }
     },
     "evidence_inputs": [

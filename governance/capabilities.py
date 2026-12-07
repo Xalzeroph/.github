@@ -67,6 +67,9 @@ def security(record):
             "unavailable_definitions": [model["file"] for model in record["workflow_evidence"]["models"] if model.get("state") == "unavailable"],
             "native_alert_counts": security_counts(record), "native_secret_alert_count": secret_counts(record), "tracked_sarif": record["artifact_evidence"]["sarif"], "pinned_provenance": record["workflow_provenance"],
             "advisories": advisory_matches(locked),
+            "malware_advisories": (optional_observation(lambda: advisory_matches(locked, "malware"), lambda rows: rows)
+                                   if record["authorization"].get("inspect_malware_advisories")
+                                   else {"state": "not-authorized"}),
             "queried_versions": {ecosystem: len(packages) for ecosystem, packages in locked.items()},
             "lock_sources": record["lock_evidence"]["locks"],
             "scope": "YAML-structured workflow signals and reviewed advisories for supported resolved versions; not a malware verdict"}
@@ -87,7 +90,7 @@ def advisory_batches(ecosystem, packages):
         yield "advisories?" + urlencode({"ecosystem": ecosystem, "affects": ",".join(batch), "per_page": 100})
 
 
-def advisory_matches(locked):
+def advisory_matches(locked, kind="reviewed"):
     matches = {}
     for ecosystem, packages in sorted(locked.items()):
         names = defaultdict(set)
@@ -96,7 +99,7 @@ def advisory_matches(locked):
         for package, version in packages:
             names[normalized(package)].add(version)
         for endpoint in advisory_batches(ecosystem, packages):
-            for advisory in g.pages(endpoint):
+            for advisory in g.pages(endpoint + "&type=" + kind):
                 if advisory.get("withdrawn_at"):
                     continue
                 identifier = advisory["ghsa_id"]

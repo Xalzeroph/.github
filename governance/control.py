@@ -55,7 +55,23 @@ def route(args):
     data = event()
     operation, target, role = args.operation, args.repository, args.role
     admitted = True
-    if os.environ.get("GITHUB_EVENT_NAME") == "issues":
+    event_name = os.environ.get("GITHUB_EVENT_NAME")
+    if event_name == "repository_dispatch":
+        owner = data["repository"]["owner"]["login"]
+        payload = data.get("client_payload") or {}
+        target = payload.get("repository", "")
+        role = payload.get("role", "")
+        operation = "inspect"
+        # An explicit owned target is required; a malformed dispatch must
+        # never expand into a full fleet inspection.
+        admitted = (data["sender"]["login"].casefold() == owner.casefold()
+                    and isinstance(target, str) and isinstance(role, str)
+                    and bool(re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?", target))
+                    and (not role or role in role_ids()))
+        if admitted and "/" in target:
+            prefix, target = target.split("/", 1)
+            admitted = prefix.casefold() == owner.casefold()
+    if event_name == "issues":
         owner = data["repository"]["owner"]["login"]
         roles = role_ids()
         item = request(data["issue"], owner, roles)

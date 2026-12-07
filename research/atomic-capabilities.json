@@ -113,7 +113,8 @@
       "id": "coordinator.incremental-live-observation-scheduling",
       "role": "coordinator",
       "name": "incremental live observation scheduling",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Owner-authenticated repository_dispatch with explicit repository and optional role selects a narrow live inspection; invalid events never fan out. Daily full reconciliation remains; automatic event ingestion and freshness-driven scheduler remain unimplemented."
     },
     {
       "id": "coordinator.rate-budget-adaptive-concurrency",
@@ -522,7 +523,8 @@
       "id": "security.malicious-dependency-detection",
       "role": "security",
       "name": "malicious dependency detection",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Opt-in GitHub native malware advisory matching against observed registry-candidate locked versions; not unknown malware detection."
     },
     {
       "id": "security.secret-scanning-alerts",
@@ -1076,7 +1078,8 @@
       "id": "community.discussion-interaction",
       "role": "community",
       "name": "discussion interaction",
-      "state": "planned"
+      "state": "conditional",
+      "implementation_scope": "Explicit public discussion response using native GraphQL, stable receipt marker and existing mutation guard; requires additional Discussions write permission and central authorization, not currently enabled."
     },
     {
       "id": "community.contribution-attribution",

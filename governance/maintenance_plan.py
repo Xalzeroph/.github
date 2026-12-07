@@ -31,6 +31,10 @@ def plan(results, missing):
                 if (repo, "dependency") in observed:
                     add(repo, "dependency", "investigate-affected-version", {"advisory": advisory["id"],
                         "package_candidates": advisory.get("package_candidates", [])}, [risk])
+            for advisory in data.get("malware_advisories", {}).get("data", []):
+                add(repo, role, "review-known-malware-advisory", {
+                    "advisory": advisory["id"], "severity": advisory["severity"],
+                    "package_candidates": advisory.get("package_candidates", [])})
             for finding in data.get("findings", []):
                 add(repo, role, "review-workflow-signal", {k: finding[k] for k in ("file", "line", "rule") if k in finding})
         elif role == "workflow":

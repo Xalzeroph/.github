@@ -5,7 +5,7 @@ on:
       operation:
         description: Fleet operation
         type: choice
-        options: [inspect, audit, advisory, reconcile, maintain, dispatch, draft-release, repair-docs, propose-patch]
+        options: [inspect, audit, advisory, reconcile, maintain, dispatch, draft-release, repair-docs, propose-patch, discussion-response]
         default: inspect
       repository:
         description: Optional repository name
@@ -94,7 +94,8 @@ jobs:
           persist-credentials: false
       - name: Install pinned requirement parser
         if: steps.route.outputs.admitted == 'true' && (steps.route.outputs.operation == 'inspect' || steps.route.outputs.operation == 'advisory') && (steps.route.outputs.role == '' || steps.route.outputs.role == 'dependency' || steps.route.outputs.role == 'release')
-        run: python -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --target .fleet-libs/analysis -r governance/requirements-versions.txt
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --target .fleet-libs/analysis -r governance/requirements-versions.txt
       - name: Plan shared inventory
         if: steps.route.outputs.admitted == 'true'
         id: plan
@@ -220,10 +221,12 @@ jobs:
           path: fleet-worker-output
       - name: Install pinned syntax parsers
         if: steps.rate.outputs.blocked != 'true' && contains(format(' {0} ', matrix.roles), ' code ') && (needs.coordinator.outputs.operation == 'inspect' || needs.coordinator.outputs.operation == 'advisory')
-        run: python -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --target .fleet-libs/analysis -r governance/requirements-syntax.txt
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --target .fleet-libs/analysis -r governance/requirements-syntax.txt
       - name: Install pinned version parser
         if: steps.rate.outputs.blocked != 'true' && contains(format(' {0} ', matrix.roles), ' dependency ') && (needs.coordinator.outputs.operation == 'inspect' || needs.coordinator.outputs.operation == 'advisory')
-        run: python -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --target .fleet-libs/analysis -r governance/requirements-versions.txt
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --target .fleet-libs/analysis -r governance/requirements-versions.txt
       - name: Execute assigned capability
         id: execute
         if: steps.rate.outputs.blocked != 'true'

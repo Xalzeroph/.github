@@ -21,7 +21,7 @@ from document_model import documents
 from provenance import collect as collect_provenance
 from project_artifacts import artifact_evidence
 from maintenance_plan import plan as maintenance_proposals
-from native_maintenance import dispatch, draft_release, repair_docs, approved_patch
+from native_maintenance import dispatch, draft_release, repair_docs, approved_patch, discussion_response
 from workflow_model import workflow_evidence
 from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels, public_packages, issue_evidence, manifest_evidence
 
@@ -32,6 +32,7 @@ WORKERS = {role: spec for role, spec in ROLES.items() if role != "coordinator"}
 MAINTENANCE = {("maintain", "workflow"): ("retry_workflow_ids", retry_failed), ("maintain", "community"): ("issue_labels", apply_labels),
                ("dispatch", "workflow"): ("dispatch_workflow", dispatch), ("draft-release", "release"): ("release_draft_tag", draft_release),
                ("repair-docs", "docs"): ("repair_readme_case", repair_docs),
+               ("discussion-response", "community"): ("discussion_response", discussion_response),
                **{("propose-patch", role): ("approved_patch", approved_patch)
                   for role in ("code", "dependency", "release")}}
 TARGETED = {operation for operation, role in MAINTENANCE}
