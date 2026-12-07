@@ -7,7 +7,7 @@ import re
 import subprocess
 
 import inventory as g
-from evidence import immutable
+from evidence import immutable, file_observation
 
 
 ACTION_NAME = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?")
@@ -143,7 +143,9 @@ def workflow_evidence(record):
     models = []
     for path in record["workflows"]:
         try:
-            models.append(parse(path, g.blob(record["repository"], record["files"][path])))
+            sha = record["files"][path]
+            models.append(file_observation(record, "workflow", path, sha,
+                                           lambda: parse(path, g.blob(record["repository"], sha))))
         except (yaml.YAMLError, UnicodeError, ValueError, RecursionError, subprocess.CalledProcessError) as error:
             models.append({"file": path, "state": "unavailable", "error": type(error).__name__})
     references = [ref for model in models for ref in model.get("references", [])]

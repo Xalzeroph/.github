@@ -97,7 +97,11 @@ def transform(text, repairs):
     return "".join(parts)
 
 
-@immutable(lambda record: record["head"])
+@immutable(lambda record: {
+    "paths": sorted(record["paths"]),
+    "readmes": {path: sha for path, sha in record["files"].items()
+                if PurePosixPath(path).name.casefold() == "readme.md"},
+})
 def documents(record):
     exact, folded = project_paths(record["paths"])
     output = []

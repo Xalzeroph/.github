@@ -245,8 +245,13 @@ def work(args):
     rows = [results[key] for key in sorted(results)]
     for result in rows:
         result["snapshot_id"] = snapshot_id
-    cache.save()
+    cache_changed = cache.save()
     write(args.report, rows)
+    expected = sum(len(snapshot["assignments"].get(role, ())) for role in roles)
+    print(f"Worker report: {len(rows)}/{expected} assigned results")
+    if output := os.environ.get("GITHUB_OUTPUT"):
+        with open(output, "a", encoding="utf-8") as stream:
+            print(f"cache_changed={str(cache_changed).lower()}", file=stream)
     from transport import TRANSPORT
     summary([f"## {', '.join(ROLES[role]['name'] for role in roles)}",
              f"- Identity: {slug or 'read-only public analysis (no worker App)'}",
@@ -254,7 +259,7 @@ def work(args):
              f"- Resumed tasks: {resumed}",
              f"- Transport: {dict(TRANSPORT.stats)}",
              *[f"- {state}: {count}" for state, count in sorted(Counter(r["state"] for r in rows).items())]])
-    if TRANSPORT.blocked or any(r["state"] != "completed" for r in rows):
+    if TRANSPORT.blocked or len(rows) != expected or any(r["state"] != "completed" for r in rows):
         raise SystemExit(1)
 
 
@@ -263,7 +268,7 @@ def report(args):
     snapshot_id = fingerprint(snapshot)
     expected = {(role, repo) for role, repos in snapshot["assignments"].items() for repo in repos}
     rows = {}
-    for path in sorted(Path(args.directory).glob("**/*.json")):
+    for path in sorted(Path(args.directory).rglob("fleet-report.json")):
         for item in read(path):
             key = (item["role"], item["repository"])
             if key in expected and item.get("snapshot_id") == snapshot_id:

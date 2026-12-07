@@ -6,7 +6,7 @@ import hashlib
 import subprocess
 
 import inventory as g
-from evidence import immutable
+from evidence import immutable, file_observation
 
 
 @immutable(lambda record: record["head"])
@@ -125,7 +125,8 @@ def python_analysis(record):
         if not path.endswith(".py") or item["status"] == "removed":
             continue
         try:
-            result = analyze_python(g.blob(record["repository"], item["sha"]), path)
+            result = file_observation(record, "python", path, item["sha"],
+                                      lambda: analyze_python(g.blob(record["repository"], item["sha"]), path))
             rows.append(result)
             for symbol in result["symbols"]:
                 if digest := symbol.get("syntax_fingerprint"):

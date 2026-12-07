@@ -17,7 +17,7 @@ from review_model import pull_evidence
 from document_model import documents
 from workflow_timing import analyze as analyze_timing, optimization_proposals
 from organization import schedule
-from evidence import immutable, CURRENT, fingerprint
+from evidence import immutable, CURRENT, fingerprint, file_observation
 from lock_model import ECOSYSTEMS as LOCK_ECOSYSTEMS, parse as parse_lock
 
 
@@ -117,8 +117,10 @@ def lock_evidence(record):
             continue
         ecosystem = LOCK_ECOSYSTEMS[name]
         try:
-            graph = parse_lock(name, g.blob(record["repository"], sha))
-            packages = graph.pop("packages")
+            graph = file_observation(record, "lock", path, sha,
+                                     lambda: parse_lock(name, g.blob(record["repository"], sha)))
+            packages = graph["packages"]
+            graph = {key: value for key, value in graph.items() if key != "packages"}
         except (subprocess.CalledProcessError, ValueError, TypeError, AttributeError, KeyError) as error:
             locks.append({"file": path, "ecosystem": ecosystem, "state": "unavailable", "error": type(error).__name__})
             continue
@@ -147,13 +149,26 @@ def github_dependency_links(values):
     return links
 
 
-@immutable(lambda record: record["head"])
+MANIFEST_NAMES = {"package.json", "pyproject.toml", "Cargo.toml", "requirements.txt"}
+DEPENDABOT_PATHS = {".github/dependabot.yml", ".github/dependabot.yaml"}
+RENOVATE_PATHS = {"renovate.json", "renovate.json5", ".github/renovate.json", ".github/renovate.json5"}
+
+
+def manifest_revision(record):
+    return {
+        "files": {path: sha for path, sha in record["files"].items() if PurePosixPath(path).name in MANIFEST_NAMES},
+        "updaters": sorted(set(record["files"]) & (DEPENDABOT_PATHS | RENOVATE_PATHS)),
+        "tools": sorted({tool for module in record["modules"] for tool in module["tools"]}),
+    }
+
+
+@immutable(manifest_revision)
 def manifest_evidence(record):
     manifests, versions = [], []
     repository_links = set()
     for path, sha in record["files"].items():
         name = PurePosixPath(path).name
-        if name not in ("package.json", "pyproject.toml", "Cargo.toml", "requirements.txt"):
+        if name not in MANIFEST_NAMES:
             continue
         try:
             raw = g.blob(record["repository"], sha)
@@ -189,8 +204,8 @@ def manifest_evidence(record):
         except (ValueError, TypeError, AttributeError, KeyError, UnicodeError, subprocess.CalledProcessError) as error:
             manifests.append({"file": path, "state": "unavailable", "error": type(error).__name__})
     files = record["files"]
-    dependabot = any(path in files for path in (".github/dependabot.yml", ".github/dependabot.yaml"))
-    renovate = any(path in files for path in ("renovate.json", "renovate.json5", ".github/renovate.json", ".github/renovate.json5"))
+    dependabot = bool(DEPENDABOT_PATHS.intersection(files))
+    renovate = bool(RENOVATE_PATHS.intersection(files))
     return {"manifests": manifests, "repository_links": sorted(repository_links), "module_versions": versions,
             "tools": sorted({tool for module in record["modules"] for tool in module["tools"]}),
             "dependabot": dependabot, "renovate": renovate, "competing_updaters": dependabot and renovate}
@@ -670,7 +685,8 @@ def quality_evidence(record):
         if PurePosixPath(path).name.casefold() not in {"coverage.xml", "coverage.json", "coverage-summary.json", "lcov.info"}:
             continue
         try:
-            item = coverage_report(path, g.blob(record["repository"], sha))
+            item = file_observation(record, "coverage", path, sha,
+                                    lambda: coverage_report(path, g.blob(record["repository"], sha)))
             if item:
                 reports.append({"file": path, **item, "line_rate": item["covered"] / item["total"] if item["total"] else None})
         except (ValueError, KeyError, TypeError, ElementTree.ParseError, subprocess.CalledProcessError) as error:
@@ -692,7 +708,8 @@ def quality_evidence(record):
             except (ValueError, KeyError, TypeError, ElementTree.ParseError, subprocess.CalledProcessError) as error:
                 changes.append({"file": path, "state": "unavailable", "error": type(error).__name__})
     return {"test_path_count": len(evidence["test_paths"]), "coverage_paths": evidence["coverage_paths"],
-            "quality_workflows": workflows, "tracked_coverage_reports": reports, "coverage_delta": changes}
+            "quality_workflows": workflows, "tracked_coverage_reports": reports, "coverage_delta": changes,
+            "coverage_delta_evidence": {"state": "unavailable" if reports and diff.get("state") == "unavailable" else "observed"}}
 
 
 def quality(record):

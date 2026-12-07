@@ -333,13 +333,25 @@ def collect(owner, *, installation=False, public_only=False, target=None, worker
     cache = previous.get("repos", {}) if previous.get("signature") == revision and previous.get("owner") == owner and previous.get("public_only") == public_only else {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         records = list(pool.map(lambda repo: inspect(repo, cache), repos))
-    if use_cache and not target and not TRANSPORT.blocked:
-        # Cached is a per-run observation, not part of the immutable tree record.
-        # Stable ordering avoids uploading a new cache for identical evidence.
-        data = {"signature": revision, "owner": owner, "public_only": public_only, "repos": {
-            record["repository"]: {k: v for k, v in record.items() if k != "cached"}
-            for record in records if record["state"] == "active"
-        }}
+    if use_cache and not TRANSPORT.blocked:
+        # Targeted observations merge with, rather than replace, the inventory.
+        # Full discovery removes deleted/excluded/private repositories from the cache.
+        # A transient read failure retains a previous immutable record, usable
+        # only if a future live HEAD observation matches it.
+        entries = dict(cache) if target else {}
+        for record in records:
+            name = record["repository"]
+            if record["state"] == "active":
+                entries[name] = {k: v for k, v in record.items() if k != "cached"}
+            elif record["state"] == "unavailable" and name in cache:
+                entries[name] = cache[name]
+            else:
+                entries.pop(name, None)
+        if target and not records:
+            name = target.rsplit("/", 1)[-1].casefold()
+            entries = {key: value for key, value in entries.items()
+                       if key.rsplit("/", 1)[-1].casefold() != name}
+        data = {"signature": revision, "owner": owner, "public_only": public_only, "repos": entries}
         if data != previous:
             cache_path.parent.mkdir(parents=True, exist_ok=True)
             temporary = cache_path.with_suffix(".tmp")

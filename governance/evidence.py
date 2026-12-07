@@ -94,6 +94,8 @@ class EvidenceCache:
                                             sort_keys=True, separators=(",", ":")), encoding="utf-8")
             temporary.replace(self.path)
             self.dirty = False
+            return True
+        return False
 
     def invoke(self, function, *args):
         token = CURRENT.set(self)
@@ -115,6 +117,14 @@ def immutable(revision):
             return cache.observe(key, fingerprint(revision(record)), lambda: function(record))
         return observe
     return decorate
+
+
+def file_observation(record, provider, path, sha, compute):
+    """Reuse a parsed immutable file projection, never raw file contents."""
+    cache = CURRENT.get()
+    if cache is None:
+        return compute()
+    return cache.observe(f"{record['repository']}:file:{provider}:{path}", sha, compute)
 
 
 def prepare(records, requested, providers, dependencies, cache):
