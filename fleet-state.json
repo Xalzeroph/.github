@@ -1,17 +1,18 @@
 {
   "owner": "Xalzeroph",
   "last_run": {
-    "url": "https://github.com/Xalzeroph/.github/actions/runs/47823144770",
+    "url": "https://github.com/Xalzeroph/.github/actions/runs/47824455113",
     "operation": "inspect",
-    "at": "2026-12-07T12:47:05.997446+00:00",
-    "started_at": "2026-12-07T12:44:24.862593+00:00",
-    "source_sha": "8bad53ff9113b7d73a500fe76d0c441a1e00e042",
+    "at": "2026-12-07T12:54:52.536636+00:00",
+    "started_at": "2026-12-07T12:52:02.659300+00:00",
+    "source_sha": "dd22a1d2a29cbb21efbb9ffbc09486edae89ad10",
     "expected": 11,
     "completed": 0,
     "missing": 11,
     "unavailable": 0,
     "inventory_unavailable": 0,
-    "failure_signature": "8485f538218c11b1e0c2249bbc73c854acec50358f32ddd84e0ee0dfa82af721"
+    "failure_signature": "8485f538218c11b1e0c2249bbc73c854acec50358f32ddd84e0ee0dfa82af721",
+    "report_id": "9bc0563c2fe45f61ecf178be0419c375cd7a3deca77968ecade64acc75562633"
   },
   "proposals": {
     "13b458ca0ef964c085b07ee2": {
