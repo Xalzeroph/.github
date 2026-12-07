@@ -60,6 +60,11 @@ def plan(results, missing):
             for row in data.get("python_analysis", {}).get("files", []):
                 if row.get("state") == "syntax-error":
                     add(repo, role, "repair-python-syntax", {"file": row["file"], "line": row["line"], "head": successful[(repo, role)]["head"]})
+                for scope, flow in row.get("control_flow", {}).items():
+                    if flow.get("structurally_unreachable_lines"):
+                        add(repo, role, "review-python-unreachable-statements", {
+                            "file": row["file"], "scope": scope, "lines": flow["structurally_unreachable_lines"],
+                            "head": successful[(repo, role)]["head"]})
             for change in data.get("artifact_evidence", {}).get("api_changes", []):
                 if change["removed_routes"] or change["potential_breaking_changes"]:
                     add(repo, role, "review-api-contract-change", {"file": change["file"], "parent": change["parent"],

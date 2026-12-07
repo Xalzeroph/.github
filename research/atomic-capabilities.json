@@ -295,13 +295,15 @@
       "id": "code.control-flow",
       "role": "code",
       "name": "control flow",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Linear-size Python statement CFG for ordinary blocks, loops, loop-else, explicit returns/raises and break/continue; try/match scopes reported unsupported; implicit exception and suspension edges are not modeled."
     },
     {
       "id": "code.data-flow",
       "role": "code",
       "name": "data flow",
-      "state": "partial"
+      "state": "partial",
+      "implementation_scope": "Native compiler symbol tables capture lexical bindings, free variables, parameters and global/nonlocal relationships; reaching definitions and interprocedural dataflow remain unimplemented."
     },
     {
       "id": "code.call-graph",

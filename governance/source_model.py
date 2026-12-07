@@ -1,6 +1,7 @@
 """Static Python symbol and call-site projection; no import or execution of target source."""
 
 import ast
+import symtable
 from collections import Counter, defaultdict
 import hashlib
 import subprocess
@@ -39,6 +40,96 @@ def call_name(node):
     return "<dynamic>"
 
 
+class NormalFlow:
+    """Linear-size statement CFG, excluding implicit exception and suspension edges."""
+
+    def __init__(self):
+        self.nodes = {"entry": {"kind": "entry"}, "exit": {"kind": "exit"},
+                      "raise": {"kind": "explicit-raise"}}
+        self.edges = []
+        self.unsupported = set()
+
+    def edge(self, source, target, kind="next"):
+        self.edges.append({"source": source, "target": target, "kind": kind})
+
+    def block(self, statements, successor, loop=None):
+        for stmt in reversed(statements):
+            node = str(len(self.nodes))
+            self.nodes[node] = {"kind": type(stmt).__name__, "line": stmt.lineno,
+                                "end_line": stmt.end_lineno}
+            if isinstance(stmt, ast.If):
+                self.edge(node, self.block(stmt.body, successor, loop), "true")
+                self.edge(node, self.block(stmt.orelse, successor, loop), "false")
+            elif isinstance(stmt, (ast.For, ast.AsyncFor, ast.While)):
+                # Exhaustion/false enters the else suite; break bypasses it.
+                exhausted = self.block(stmt.orelse, successor, loop)
+                self.edge(node, self.block(stmt.body, node, (successor, node)), "iterate")
+                self.edge(node, exhausted, "exhausted")
+            elif isinstance(stmt, (ast.With, ast.AsyncWith)):
+                self.edge(node, self.block(stmt.body, successor, loop), "enter")
+            elif isinstance(stmt, ast.Break):
+                self.edge(node, loop[0], "break")
+            elif isinstance(stmt, ast.Continue):
+                self.edge(node, loop[1], "continue")
+            elif isinstance(stmt, ast.Return):
+                self.edge(node, "exit", "return")
+            elif isinstance(stmt, ast.Raise):
+                self.edge(node, "raise", "raise")
+            elif isinstance(stmt, (ast.Try, ast.TryStar, ast.Match)):
+                # Do not invent exception-handler/finally or guarded-pattern flow.
+                self.unsupported.add(type(stmt).__name__)
+                self.edge(node, successor, "opaque")
+            else:
+                # Nested declarations are atomic statements in their enclosing
+                # scope and receive their own graphs from the AST traversal.
+                self.edge(node, successor)
+            successor = node
+        return successor
+
+    def project(self, statements):
+        self.edge("entry", self.block(statements, "exit"))
+        if self.unsupported:
+            return {"state": "unsupported", "constructs": sorted(self.unsupported)}
+        outgoing = defaultdict(list)
+        for edge in self.edges:
+            outgoing[edge["source"]].append(edge["target"])
+        seen, pending = {"entry"}, ["entry"]
+        while pending:
+            for target in outgoing[pending.pop()]:
+                if target not in seen:
+                    seen.add(target)
+                    pending.append(target)
+        return {"state": "observed", "nodes": self.nodes, "edges": self.edges,
+                "structurally_unreachable_lines": sorted({item["line"] for key, item in self.nodes.items()
+                                                         if key not in seen and "line" in item}),
+                "normal_exit_reachable": "exit" in seen,
+                "scope": "statement-level syntactic paths; conditions not evaluated; implicit exceptions, context-manager cleanup and suspension not modeled"}
+
+
+def lexical_bindings(raw, path):
+    """Use the compiler's symbol-table rules rather than inferring scope from names."""
+    root = symtable.symtable(raw, path, "exec")
+    rows, pending = [], [(root, None)]
+    while pending:
+        table, parent = pending.pop()
+        identity = len(rows)
+        kind = table.get_type()
+        rows.append({"id": identity, "parent": parent, "name": table.get_name(),
+                     "kind": getattr(kind, "value", kind), "line": table.get_lineno(),
+                     "symbols": [{"name": symbol.get_name(),
+                                  "parameter": symbol.is_parameter(),
+                                  "local": symbol.is_local(),
+                                  "global": symbol.is_global(),
+                                  "nonlocal": symbol.is_nonlocal(),
+                                  "free": symbol.is_free(),
+                                  "imported": symbol.is_imported(),
+                                  "assigned": symbol.is_assigned(),
+                                  "referenced": symbol.is_referenced()}
+                                 for symbol in sorted(table.get_symbols(), key=lambda item: item.get_name())]})
+        pending.extend((child, identity) for child in reversed(table.get_children()))
+    return rows
+
+
 def analyze_python(raw, path):
     tree = ast.parse(raw, filename=path)
     # A single explicit stack associates occurrences with their lexical declaration.
@@ -46,6 +137,7 @@ def analyze_python(raw, path):
     symbols, imports, calls = [], set(), Counter()
     scopes = {"<module>": {"reads": Counter(), "writes": Counter(), "calls": Counter(), "branches": 0}}
     module_functions = defaultdict(list)
+    flow = {"<module>": NormalFlow().project(tree.body)}
     stack = [(tree, "<module>", False)]
     fingerprints, symbols_for_digest = {}, {}
     while stack:
@@ -77,6 +169,7 @@ def analyze_python(raw, path):
             symbols.append(info)
             symbols_for_digest[id(node)] = info
             scopes[label] = {"reads": Counter(), "writes": Counter(), "calls": Counter(), "branches": 0}
+            flow[label] = NormalFlow().project(node.body)
             if scope == "<module>" and isinstance(node, FUNCTIONS):
                 module_functions[node.name].append(label)
             child_scope = label
@@ -110,6 +203,7 @@ def analyze_python(raw, path):
             "classes": sum(s["kind"] == "class" for s in symbols), "import_count": len(imports),
             "branch_nodes": sum(s["branches"] for s in scopes.values()),
             "call_site_counts": dict(calls), "symbols": symbols, "local_call_candidates": edges,
+            "control_flow": flow, "compiler_bindings": lexical_bindings(raw, path),
             "lexical_scopes": [{"id": name, "distinct_reads": len(data["reads"]), "distinct_writes": len(data["writes"]),
                                "branch_nodes": data["branches"]} for name, data in scopes.items()]}
 
@@ -137,4 +231,4 @@ def python_analysis(record):
         except (ValueError, UnicodeError, RecursionError, subprocess.CalledProcessError) as error:
             rows.append({"file": path, "state": "unavailable", "error": type(error).__name__, "line": getattr(error, "lineno", None)})
     return {"files": rows, "syntax_duplicate_groups": [items for items in groups.values() if len(items) > 1],
-            "scope": "changed Python files in paginated HEAD diff; lexical symbols, syntax identity and local call candidates, not runtime binding or full dataflow"}
+            "scope": "changed Python files in paginated HEAD diff; compiler bindings, supported statement CFGs, syntax identity and local call candidates, not full runtime dataflow"}
