@@ -2092,7 +2092,12 @@
   },
   "notices": {
     "week": "2026-W50",
-    "failure": null
+    "failure": null,
+    "project_signals": [
+      "62204a63edc24a56e20c5276bfe36a342e1846160e314a629901d738794de37a",
+      "62f47cee2416b6dc1acedd69aeca62adb7d110e3468754531cbfd3d346253924",
+      "b38be295edcd299992611f8ed5405b94453dc9d400f89e75b18102780d02d11a"
+    ]
   },
   "project_signals": {
     "62204a63edc24a56e20c5276bfe36a342e1846160e314a629901d738794de37a": {
