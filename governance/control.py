@@ -434,7 +434,9 @@ def publish(args):
     run_url = f"https://github.com/{repository}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     now = utc()
     source = snapshot.get("source_sha") or os.environ["GITHUB_SHA"]
-    central = g.api(f"repos/{repository}")
+    # The coordinator only admits the current default branch. Reuse the
+    # workflow's branch identity and read its live reference exactly once.
+    central = {"full_name": repository, "default_branch": os.environ["GITHUB_REF_NAME"]}
     if g.ref(central) != source:
         print("Central default branch changed; obsolete report will not replace the control surface")
         return

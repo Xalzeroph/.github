@@ -13,6 +13,14 @@ TRANSIENT = re.compile(r"HTTP 5[0-9]{2}|connection reset|connection refused|unex
 LIMITED = re.compile(r"secondary rate limit|API rate limit exceeded|HTTP 429|abuse detection", re.I)
 
 
+class RequestError(subprocess.CalledProcessError):
+    """Retain the CLI diagnostic when an API request cannot complete."""
+
+    def __str__(self):
+        message = super().__str__()
+        return f"{message}: {self.stderr.strip()}" if self.stderr else message
+
+
 class Transport:
     def __init__(self):
         self.condition = Condition()
@@ -32,7 +40,7 @@ class Transport:
                 self.condition.wait()
             if self.blocked:
                 self.stats["deferred"] += 1
-                raise subprocess.CalledProcessError(1, args, "", self.blocked)
+                raise RequestError(1, args, "", self.blocked)
             self.active += 1
 
     def feedback(self, elapsed, headers, error):
@@ -96,10 +104,10 @@ class Transport:
                 if result.returncode == 0:
                     return body if raw else json.loads(body) if body.strip() else None
                 if not read_only or not TRANSIENT.search(error) or attempt + 1 == attempts:
-                    raise subprocess.CalledProcessError(result.returncode, args, body, error)
+                    raise RequestError(result.returncode, args, body, error)
             except OSError as exc:
                 error = str(exc)
-                raise subprocess.CalledProcessError(1, args, "", error) from exc
+                raise RequestError(1, args, "", error) from exc
             finally:
                 self.feedback(monotonic() - start, headers, error)
 
