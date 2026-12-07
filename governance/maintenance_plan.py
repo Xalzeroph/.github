@@ -7,6 +7,7 @@ from problem_lifecycle import problem_id, material_digest
 
 def plan(results, missing):
     tasks, materials, legacy, recovered = {}, defaultdict(set), defaultdict(set), set()
+    severity = {"low": 1, "moderate": 2, "medium": 2, "high": 3, "critical": 4}
     unavailable = {(row["repository"], row["role"]) for row in results if row["state"] != "completed"}
     unavailable.update((row["repository"], row["role"]) for row in missing)
     successful = {(row["repository"], row["role"]): row for row in results if row["state"] == "completed"}
@@ -17,8 +18,15 @@ def plan(results, missing):
         materials[identifier].add(material_digest(operation, evidence))
         legacy[identifier].add(fingerprint([repo, role, operation, evidence])[:24])
         task = tasks.setdefault(identifier, {"id": identifier, "repository": repo, "role": role,
-                             "operation": operation, "evidence": evidence, "requires": [], "state": "proposed"})
+                             "operation": operation, "evidence": [], "requires": [], "state": "proposed",
+                             "severity": 0, "impact": 0})
+        task["evidence"].append(evidence)
         task["requires"] = sorted(set(task["requires"]) | set(prerequisites))
+        task["severity"] = max(task["severity"], severity.get(str(evidence.get("severity", "")).casefold(), 0))
+        affected = {(p.get("ecosystem"), p.get("name"), version)
+                    for p in evidence.get("package_candidates", []) for version in p.get("observed_versions", [])}
+        task["impact"] = max(task["impact"], len(affected),
+                             len(evidence.get("check_names", [])), len(evidence.get("removed_routes", [])))
         return identifier
 
     for repo, role in sorted(unavailable):
@@ -169,6 +177,7 @@ def plan(results, missing):
     by_role = defaultdict(int)
     for key, task in tasks.items():
         task["material"] = fingerprint(sorted(materials[key]))
+        task["impact"] = max(task["impact"], len(materials[key]))
         task["legacy_ids"] = sorted(legacy[key])
         by_role[task["role"]] += 1
     return {"tasks": list(tasks.values()), "counts_by_role": dict(by_role), "recovered": sorted(recovered),

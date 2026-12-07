@@ -1,6 +1,6 @@
 """Durable owner decisions over stable, evidence-backed engineering problems."""
 
-from collections import defaultdict
+from collections import defaultdict, deque
 from datetime import date
 from evidence import fingerprint
 
@@ -91,10 +91,27 @@ def material_digest(operation, evidence):
     return fingerprint(value)
 
 
+def muted_problems(problems):
+    """Propagate silence only over explicit prerequisite edges, in O(V+E)."""
+    children = defaultdict(list)
+    quiet = {key for key, problem in problems.items() if problem.get("decision", "open") != "open"}
+    for key, problem in problems.items():
+        for parent in problem["requires"]:
+            children[parent].append(key)
+    pending = deque(quiet)
+    while pending:
+        for child in children[pending.popleft()]:
+            if child not in quiet:
+                quiet.add(child)
+                pending.append(child)
+    return quiet
+
+
 def problem_counts(problems):
+    quiet = muted_problems(problems)
     return {
-        "active": sum(p["state"] == "proposed" and p.get("decision", "open") == "open" for p in problems.values()),
-        "muted": sum(p["state"] == "proposed" and p.get("decision", "open") != "open" for p in problems.values()),
+        "active": sum(p["state"] == "proposed" and key not in quiet for key, p in problems.items()),
+        "muted": sum(p["state"] == "proposed" and key in quiet for key, p in problems.items()),
         "not_observed": sum(p["state"] != "proposed" for p in problems.values()),
         "recovered": sum(p["state"] == "recovered" for p in problems.values()),
     }
@@ -111,6 +128,7 @@ def reconcile(previous, report, full, now):
     assigned = {(repo, role) for role, repos in report["assignments"].items() for repo in repos}
     plan = report.get("maintenance_proposals", {})
     seen = {p["id"]: p for p in plan.get("tasks", []) if p["repository"] in visible}
+    migrated = {old for p in seen.values() for old in p.get("legacy_ids", []) if old != p["id"]}
     recovered = set(plan.get("recovered", ()))
     baseline = not previous.get("problem_lifecycle_initialized") and bool(previous.get("latest_inspection"))
     day = date.fromisoformat(now[:10])
@@ -120,7 +138,7 @@ def reconcile(previous, report, full, now):
             continue  # Do not retain current public metadata for removed/private projects.
         if "material" not in old and full:
             continue  # Old observations lacked a stable subject; baseline replaces them.
-        if key in seen:
+        if key in seen or ("material" not in old and key in migrated):
             continue
         scope = old["repository"], old["role"]
         state = old["state"]
@@ -150,11 +168,13 @@ def reconcile(previous, report, full, now):
                 reason = "new"
             elif old["state"] == "recovered":
                 reason = "recurred"
-            elif changed:
-                reason = "evidence-changed"
+            elif changed and (item["severity"] > old.get("severity", item["severity"])
+                              or item["impact"] > old.get("impact", item["impact"])):
+                reason = "escalated"
         problem = {**(old or {}), "id": key, "repository": item["repository"], "role": item["role"],
                    "operation": item["operation"], "requires": item["requires"], "state": "proposed",
-                   "decision": decision, "material": material, "last_seen": now,
+                   "decision": decision, "material": material, "severity": item["severity"],
+                   "impact": item["impact"], "last_seen": now,
                    "first_seen": (old or {}).get("first_seen", now)}
         if decision != "snoozed":
             problem.pop("until", None)
@@ -166,9 +186,10 @@ def reconcile(previous, report, full, now):
         problems[key] = problem
     # A dependent observation is still visible, but its notification is
     # consolidated with the actionable parent when that parent exists.
-    event_keys = {key for key, _ in events}
+    quiet = muted_problems(problems)
+    event_keys = {key for key, _ in events if key not in quiet}
     events = [(key, why) for key, why in events
-              if not any(parent in event_keys for parent in problems[key]["requires"])]
+              if key in event_keys and not any(parent in event_keys for parent in problems[key]["requires"])]
     initialized = bool(previous.get("problem_lifecycle_initialized")) or full
     return problems, events, initialized
 

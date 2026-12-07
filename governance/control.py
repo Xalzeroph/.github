@@ -11,7 +11,7 @@ import subprocess
 import inventory as g
 from evidence import fingerprint
 from history import accumulate, summarize
-from problem_lifecycle import reconcile, problem_counts, apply_decision
+from problem_lifecycle import reconcile, problem_counts, apply_decision, muted_problems
 
 STATE_BRANCH = "fleet-state"
 RECOVERY_BRANCH = STATE_BRANCH + "-recovery"
@@ -185,6 +185,7 @@ def dashboard(state):
     owner = state["owner"]
     base = f"https://github.com/{owner}/.github"
     latest = state.get("latest_inspection")
+    quiet = muted_problems(state.get("proposals", {}))
     lines = ["# Engineering fleet", "", "Live central operations console", "",
              f"[Engineering standards]({base}) · [Actions]({base}/actions) · [Task inbox]({base}/issues) · [Notifications](https://github.com/notifications)", "",
              "## Latest full inspection", ""]
@@ -196,8 +197,8 @@ def dashboard(state):
                   f"Missing: {latest['missing']} · Unavailable: {latest['unavailable']} · Inventory unavailable: {latest['inventory_unavailable']}", "",
                   f"Engineering graph: {latest['graph_nodes']} nodes, {latest['graph_edges']} edges", "",
                   "| Worker | Assigned | Completed | Proposed work |", "| --- | ---: | ---: | ---: |"]
-        proposed = Counter(item["role"] for item in state["proposals"].values()
-                           if item["state"] == "proposed" and item.get("decision", "open") == "open")
+        proposed = Counter(item["role"] for key, item in state["proposals"].items()
+                           if item["state"] == "proposed" and key not in quiet)
         for role, row in latest["workers"].items():
             lines.append(f"| {role} | {row['assigned']} | {row['completed']} | {proposed[role]} |")
         lines += ["", f"## Proposed work ({latest['proposal_count']})", "",
@@ -206,8 +207,8 @@ def dashboard(state):
                   "", "Proposed work is not completed maintenance. A missing signal is not proof of a fix.",
                   "", "[Machine-readable proposal index](fleet-state.json)", "",
                   "| Role | Operation | Proposals |", "| --- | --- | ---: |"]
-        for (role, operation), number in sorted(Counter((item["role"], item["operation"]) for item in state["proposals"].values()
-                                                          if item["state"] == "proposed" and item.get("decision", "open") == "open").items()):
+        for (role, operation), number in sorted(Counter((item["role"], item["operation"]) for key, item in state["proposals"].items()
+                                                          if item["state"] == "proposed" and key not in quiet).items()):
             lines.append(f"| {role} | {operation} | {number} |")
     problems = state.get("proposals", {})
     stats = problem_counts(problems)
@@ -222,6 +223,8 @@ def dashboard(state):
         decision = item.get("decision", "open")
         if decision == "snoozed":
             decision += " until " + item["until"]
+        elif decision == "open" and key in quiet:
+            decision = "muted by prerequisite"
         lines.append(f"| `{key}` | {item['repository']} | {item['role']} / {item['operation']} | {item['state']} | {decision} |")
     if latest and latest.get("repository_roadmap"):
         roadmap = latest["repository_roadmap"]
@@ -376,18 +379,21 @@ def plan_notices(repository, previous, state, run_url, now):
         identifier = fingerprint(key)[:24]
         outbox[identifier] = {"title": title, "body": body, "created_at": now.isoformat()}
 
+    problems = state.get("proposals", {})
+    quiet = muted_problems(problems)
     for key, why in state.pop("problem_events", []):
-        problem = state["proposals"][key]
-        if problem.get("decision", "open") != "open":
+        problem = problems[key]
+        if key in quiet:
             continue
         identifier = fingerprint(["problem", key, problem["notice_sequence"]])[:24]
         outbox[identifier] = {"title": why.replace("-", " ").capitalize() + " engineering concern",
                               "body": f"{problem['repository']} · {problem['role']} / {problem['operation']} · `{key}`\n\n{links}",
                               "problem": key, "created_at": now.isoformat()}
-    # A queued notification for a muted or no-longer-observed problem is obsolete.
+    # Cancel deliberately muted/recovered/removed notices. Missing evidence
+    # delays delivery; it must not erase an undelivered notification.
     outbox = {key: value for key, value in outbox.items()
-              if not value.get("problem") or (state.get("proposals", {}).get(value["problem"], {}).get("decision", "open") == "open"
-                                              and state.get("proposals", {}).get(value["problem"], {}).get("state") == "proposed")}
+              if not value.get("problem") or (value["problem"] in problems and value["problem"] not in quiet
+                                              and problems[value["problem"]]["state"] != "recovered")}
     if last["operation"] not in ("inspect", "audit"):
         enqueue("Maintenance operation result",
                 f"Operation: {last['operation']}. Assigned: {last['expected']}; worker responses: {last['completed']}. "
@@ -413,9 +419,17 @@ def plan_notices(repository, previous, state, run_url, now):
     state["outbox"] = outbox
 
 
+def deliverable(state):
+    problems = state.get("proposals", {})
+    quiet = muted_problems(problems)
+    return {key: item for key, item in state["outbox"].items()
+            if not item.get("problem") or (item["problem"] not in quiet
+                                          and problems.get(item["problem"], {}).get("state") == "proposed")}
+
+
 def prepare_delivery(repository, state):
     """Resolve native receipts once; no per-message polling or post-send state commit."""
-    if not state["outbox"]:
+    if not deliverable(state):
         return None
     issue = inbox(repository, state.get("inbox_issue"))
     if issue is None:
@@ -434,7 +448,7 @@ def prepare_delivery(repository, state):
 
 
 def deliver_notices(repository, state, issue):
-    pending = state["outbox"]
+    pending = deliverable(state)
     if not pending:
         return
     if issue is None:
@@ -533,8 +547,9 @@ def decide(args):
     updated = apply_decision(problem, command, until, number)
     if updated != problem:
         state["proposals"][key] = updated
+        quiet = muted_problems(state["proposals"])
         state["outbox"] = {identifier: item for identifier, item in state.get("outbox", {}).items()
-                           if item.get("problem") != key}
+                           if item.get("problem") not in quiet and item.get("problem") != key}
         head = g.commit_files(repository, STATE_BRANCH, head, "Record owner problem decision",
                               {"README.md": dashboard(state), STATE_FILE: json.dumps(state, ensure_ascii=True, indent=2) + "\n"})
     checkpoint(repository, head, recovered)
