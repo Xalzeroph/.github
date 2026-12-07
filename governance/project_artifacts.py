@@ -164,7 +164,9 @@ def artifact_evidence(record):
     changes = []
     if api:
         try:
-            head = g.api(f"repos/{record['repository']}/commits/{record['head']}?per_page=100")
+            head = record["head_evidence"]
+            if head.get("state") == "unavailable":
+                raise ValueError("HEAD changes unavailable")
             parents = head.get("parents", [])
             current = {row["file"]: row for row in api}
             for file in head.get("files", []):
@@ -173,11 +175,11 @@ def artifact_evidence(record):
                     continue
                 oldpath = file.get("previous_filename", path)
                 try:
-                    previous = g.api(f"repos/{record['repository']}/contents/{quote(oldpath, safe='/')}?ref={parents[0]['sha']}")
+                    previous = g.api(f"repos/{record['repository']}/contents/{quote(oldpath, safe='/')}?ref={parents[0]}")
                     before = api_projection(structured(g.blob(record["repository"], previous["sha"]), oldpath))
-                    changes.append({"file": path, "parent": parents[0]["sha"], **contract_delta(before, current[path])})
+                    changes.append({"file": path, "parent": parents[0], **contract_delta(before, current[path])})
                 except (ValueError, TypeError, KeyError, AttributeError, yaml.YAMLError, subprocess.CalledProcessError) as error:
                     errors.append({"file": path, "kind": "api-delta", "state": "unavailable", "error": type(error).__name__})
-        except (subprocess.CalledProcessError, KeyError) as error:
+        except (subprocess.CalledProcessError, KeyError, ValueError) as error:
             errors.append({"kind": "api-delta", "state": "unavailable", "error": type(error).__name__})
     return {"api": api, "api_changes": changes, "citations": citations, "tests": tests, "localization": localization(groups), "errors": errors}

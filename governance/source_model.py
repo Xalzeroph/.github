@@ -1,0 +1,133 @@
+"""Static Python symbol and call-site projection; no import or execution of target source."""
+
+import ast
+from collections import Counter, defaultdict
+import hashlib
+import subprocess
+
+import inventory as g
+from evidence import immutable
+
+
+@immutable(lambda record: record["head"])
+def head_evidence(record):
+    try:
+        value = g.api(f"repos/{record['repository']}/commits/{record['head']}?per_page=100")
+        return {"parents": [p["sha"] for p in value.get("parents", [])],
+                "files": [{key: file[key] for key in ("filename", "status", "sha", "previous_filename") if key in file}
+                          for file in value.get("files", [])],
+                "scope": "first page of immutable HEAD commit changes"}
+    except (subprocess.CalledProcessError, KeyError, TypeError):
+        return {"state": "unavailable", "parents": [], "files": []}
+
+
+FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
+BRANCHES = (ast.If, ast.For, ast.AsyncFor, ast.While, ast.IfExp, ast.ExceptHandler, ast.Match)
+
+
+def call_name(node):
+    names = []
+    while isinstance(node, ast.Attribute):
+        names.append(node.attr)
+        node = node.value
+    if isinstance(node, ast.Name):
+        names.append(node.id)
+        return ".".join(reversed(names))
+    return "<dynamic>"
+
+
+def analyze_python(raw, path):
+    tree = ast.parse(raw, filename=path)
+    # A single explicit stack associates occurrences with their lexical declaration.
+    # Binding and call relationships are syntactic, never a claim of runtime resolution.
+    symbols, imports, calls = [], set(), Counter()
+    scopes = {"<module>": {"reads": Counter(), "writes": Counter(), "calls": Counter(), "branches": 0}}
+    module_functions = defaultdict(list)
+    stack = [(tree, "<module>", False)]
+    fingerprints, symbols_for_digest = {}, {}
+    while stack:
+        node, scope, closing = stack.pop()
+        if closing:
+            digest = hashlib.sha256(type(node).__name__.encode())
+            for field, value in ast.iter_fields(node):
+                digest.update(field.encode())
+                if isinstance(value, ast.AST):
+                    digest.update(fingerprints[id(value)])
+                elif isinstance(value, list):
+                    for child in value:
+                        digest.update(fingerprints[id(child)] if isinstance(child, ast.AST) else repr(child).encode())
+                else:
+                    encoded = repr(value).encode()
+                    digest.update(len(encoded).to_bytes(8, 'big'))
+                    digest.update(encoded)
+            value = digest.digest()
+            fingerprints[id(node)] = value
+            if isinstance(node, FUNCTIONS):
+                # Exact AST structure including identifiers, excluding location metadata.
+                symbols_for_digest[id(node)]["syntax_fingerprint"] = value.hex()
+            continue
+        child_scope = scope
+        if isinstance(node, (*FUNCTIONS, ast.ClassDef)):
+            label = f"{scope}.{node.name}:{node.lineno}"
+            info = {"id": label, "name": node.name, "kind": "class" if isinstance(node, ast.ClassDef) else "function",
+                    "line": node.lineno, "end_line": node.end_lineno}
+            symbols.append(info)
+            symbols_for_digest[id(node)] = info
+            scopes[label] = {"reads": Counter(), "writes": Counter(), "calls": Counter(), "branches": 0}
+            if scope == "<module>" and isinstance(node, FUNCTIONS):
+                module_functions[node.name].append(label)
+            child_scope = label
+        current = scopes[scope]
+        if isinstance(node, ast.Name):
+            current["reads" if isinstance(node.ctx, ast.Load) else "writes"][node.id] += 1
+        if isinstance(node, ast.Call):
+            name = call_name(node.func)
+            calls[name] += 1
+            current["calls"][name] += 1
+        if isinstance(node, ast.Import):
+            imports.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            imports.add("." * node.level + node.module)
+        if isinstance(node, BRANCHES):
+            current["branches"] += 1
+        elif isinstance(node, ast.BoolOp):
+            current["branches"] += len(node.values) - 1
+        stack.append((node, scope, True))
+        # Defaults/decorators belong to the declaring scope; the body belongs to the declaration.
+        for field, value in reversed(list(ast.iter_fields(node))):
+            target = child_scope if field == "body" and child_scope != scope else scope
+            if isinstance(value, ast.AST):
+                stack.append((value, target, False))
+            elif isinstance(value, list):
+                stack.extend((child, target, False) for child in reversed(value) if isinstance(child, ast.AST))
+    edges = [{"caller": scope, "candidate": module_functions[name][0], "sites": count}
+             for scope, data in scopes.items() for name, count in data["calls"].items()
+             if len(module_functions.get(name, [])) == 1]
+    return {"file": path, "functions": sum(s["kind"] == "function" for s in symbols),
+            "classes": sum(s["kind"] == "class" for s in symbols), "import_count": len(imports),
+            "branch_nodes": sum(s["branches"] for s in scopes.values()),
+            "call_site_counts": dict(calls), "symbols": symbols, "local_call_candidates": edges,
+            "lexical_scopes": [{"id": name, "distinct_reads": len(data["reads"]), "distinct_writes": len(data["writes"]),
+                               "branch_nodes": data["branches"]} for name, data in scopes.items()]}
+
+
+@immutable(lambda record: record["head"])
+def python_analysis(record):
+    changed = record["head_evidence"]
+    if changed.get("state") == "unavailable":
+        return {"state": "unavailable", "files": []}
+    rows, groups = [], defaultdict(list)
+    for item in changed["files"]:
+        path = item["filename"]
+        if not path.endswith(".py") or item["status"] == "removed":
+            continue
+        try:
+            result = analyze_python(g.blob(record["repository"], item["sha"]), path)
+            rows.append(result)
+            for symbol in result["symbols"]:
+                if digest := symbol.get("syntax_fingerprint"):
+                    groups[digest].append({"file": path, "line": symbol["line"], "name": symbol["name"]})
+        except (SyntaxError, ValueError, UnicodeError, RecursionError, subprocess.CalledProcessError) as error:
+            rows.append({"file": path, "state": "unavailable", "error": type(error).__name__, "line": getattr(error, "lineno", None)})
+    return {"files": rows, "syntax_duplicate_groups": [items for items in groups.values() if len(items) > 1],
+            "scope": "changed Python files in HEAD first-page diff; lexical symbols, syntax identity and local call candidates, not runtime binding or full dataflow"}

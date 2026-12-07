@@ -19,7 +19,7 @@ The [Engineering fleet](../.github/workflows/audit.yml) workflow runs one shared
 | --- | --- |
 | audit | Coordinator inventory only |
 | inspect | Parallel read-only observations by all selected workers |
-| advisory | Worker observations plus neutral checks where the central authorization registry declares `"advisory_checks": true` |
+| advisory | Worker observations plus neutral checks where the central authorization registry declares an `advisory_checks` list containing the selected worker role IDs |
 | reconcile | Workflow worker atomically reconciles explicitly opted-in shared workflows |
 
 Without an App, public read-only analysis uses the workflow token; no independent identity is claimed. Write operations require the worker's own installed App. Workers intersect the shared public snapshot with their installation repository list. Tokens are revoked by the official action after the job. The public workflow never scans private repositories and never executes downstream code. Local inventory continues to support authorized private repositories.
@@ -35,3 +35,5 @@ Central authorization is kept in [authorizations.json](../governance/authorizati
 Native code scanning and Dependabot alert counts are disabled unless the central repository authorization explicitly declares `publish_security_counts: true`. Even then only aggregate open counts are reported, never paths, messages or secret values. The Security worker requests the corresponding read permissions only when this observation is enabled. Do not enable public reporting of security metadata without deliberate authorization.
 
 Two additional manual operations are available: `dispatch` with role `workflow` and one repository, authorized by central `maintenance.dispatch_workflow` (native numeric ID and declared inputs); `draft-release` with role `release`, authorized by `maintenance.release_draft_tag` (existing public tag). The former invokes the project's existing workflow_dispatch entrance; the latter creates an unpublished draft only, never a new tag or published release. Neither operation runs on schedule or automatically replays. Real App-token write acceptance remains pending registration. Do not store credentials in the authorization registry or dispatch inputs.
+
+Advisory authorization is role-specific, for example `{"advisory_checks": ["security", "quality"]}`. Write-mode worker tokens are restricted to assigned repository names through the official token action; inspection tokens retain read-only installation discovery. A write-mode token request fails rather than broadening to other repositories if an assigned target is not installed. The central authorization registry remains empty by default. Actual identity and token scoping await App registration.

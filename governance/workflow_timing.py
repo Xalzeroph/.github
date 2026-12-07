@@ -1,0 +1,56 @@
+"""Join observed native job durations to matching immutable workflow definitions."""
+
+
+def declared_duration_path(model, jobs):
+    definitions = model.get("jobs", {})
+    order = model.get("topology", {}).get("order", [])
+    if not definitions or len(order) != len(definitions):
+        return None
+    names = {}
+    for identifier, spec in definitions.items():
+        if spec["reusable"] or spec["matrix_dynamic"] or spec["matrix_axes"] or spec["matrix_include"] or spec["matrix_exclude"]:
+            return None
+        name = spec.get("display_name") or identifier
+        if name in names or "${{" in name:
+            return None
+        names[name] = identifier
+    if len(jobs) != len(names) or {job["name"] for job in jobs} != names.keys():
+        return None
+    durations = {names[job["name"]]: job["duration_seconds"] for job in jobs}
+    if any(value is None or value < 0 for value in durations.values()):
+        return None
+    totals, predecessor = {}, {}
+    for identifier in order:
+        parents = definitions[identifier]["needs"]
+        parent = max(parents, key=totals.__getitem__, default=None)
+        totals[identifier] = durations[identifier] + (totals[parent] if parent else 0)
+        predecessor[identifier] = parent
+    end = max(totals, key=totals.__getitem__)
+    path = []
+    while end is not None:
+        path.append(end)
+        end = predecessor[end]
+    path.reverse()
+    total = sum(durations.values())
+    chain = totals[path[-1]]
+    return {"jobs": path, "duration_sum_seconds": chain, "all_job_seconds": total,
+            "work_to_chain_ratio": total / chain if chain else None}
+
+
+def analyze(record, result):
+    models = {m["file"]: m for m in result["definitions"]["models"]}
+    registry = {r["id"]: r["path"] for r in result.get("registry", {}).get("data", [])}
+    paths, unmatched = [], 0
+    for attempt in result["completed_attempts"]:
+        if attempt["head"] != record["head"]:
+            unmatched += 1
+            continue
+        model = models.get(registry.get(attempt["workflow_id"]))
+        data = attempt.get("data", {})
+        value = declared_duration_path(model, data.get("jobs", [])) if model and data.get("state") == "observed" else None
+        if value is not None:
+            paths.append({"run_id": attempt["run_id"], "attempt": attempt["attempt"], **value})
+        else:
+            unmatched += 1
+    return {"paths": paths, "unmatched": unmatched,
+            "scope": "longest declared dependency path weighted by observed job durations at the same HEAD; not wall-clock critical path, matrix/reusable calls or queue delays"}

@@ -109,6 +109,7 @@ jobs:
           client-id: ${{ vars[format('{0}_CLIENT_ID', matrix.credential)] }}
           private-key: ${{ secrets[format('{0}_PRIVATE_KEY', matrix.credential)] }}
           owner: ${{ github.repository_owner }}
+          repositories: ${{ matrix.repositories }}
           permission-metadata: ${{ matrix.permissions.metadata }}
           permission-security-events: ${{ matrix.permissions.security_events }}
           permission-vulnerability-alerts: ${{ matrix.permissions.vulnerability_alerts }}

@@ -1,7 +1,6 @@
 """Independent domain observations over a shared immutable repository snapshot."""
 
 from collections import Counter, defaultdict
-import ast
 import json
 from pathlib import PurePosixPath
 import posixpath
@@ -13,6 +12,9 @@ from datetime import datetime, timezone
 from urllib.parse import quote, quote_plus, unquote, urlencode, urlsplit
 
 import inventory as g
+from source_model import python_analysis
+from workflow_timing import analyze as analyze_timing
+from organization import schedule
 from evidence import immutable, CURRENT, fingerprint
 from lock_model import ECOSYSTEMS as LOCK_ECOSYSTEMS, parse as parse_lock
 
@@ -28,59 +30,6 @@ def pull_evidence(record):
              "draft": p["draft"], "created_at": p["created_at"], "updated_at": p["updated_at"]}
             for p in pulls]
 
-
-
-@immutable(lambda record: record['head'])
-def python_analysis(record):
-    """Analyze changed Python source on the immutable default-branch commit, without importing it."""
-    endpoint = f"repos/{record['repository']}/commits/{record['head']}"
-    try:
-        changed = g.api(endpoint + "?per_page=100")
-    except subprocess.CalledProcessError:
-        return {"state": "unavailable", "files": [], "scope": "head commit diff unavailable"}
-    sources = [item for item in changed.get("files", []) if item["filename"].endswith(".py")
-               and item["status"] != "removed"]
-    results = []
-    for item in sources:
-        path = item["filename"]
-        try:
-            tree = ast.parse(g.blob(record["repository"], item["sha"]), filename=path)
-        except (SyntaxError, ValueError, UnicodeError, subprocess.CalledProcessError) as error:
-            results.append({"file": path, "state": "unavailable", "error": type(error).__name__,
-                            "line": getattr(error, "lineno", None)})
-            continue
-        functions, imports, classes, branches = 0, set(), 0, 0
-        for node in ast.walk(tree):
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                functions += 1
-            elif isinstance(node, ast.ClassDef):
-                classes += 1
-            elif isinstance(node, ast.Import):
-                imports.update(alias.name for alias in node.names)
-            elif isinstance(node, ast.ImportFrom):
-                if node.module:
-                    imports.add("." * node.level + node.module)
-            if isinstance(node, (ast.If, ast.For, ast.AsyncFor, ast.While, ast.IfExp, ast.ExceptHandler, ast.Match)):
-                branches += 1
-            elif isinstance(node, ast.BoolOp):
-                branches += len(node.values) - 1
-        call_sites = Counter()
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Call):
-                target = node.func
-                names = []
-                while isinstance(target, ast.Attribute):
-                    names.append(target.attr)
-                    target = target.value
-                if isinstance(target, ast.Name):
-                    names.append(target.id)
-                    call_sites[".".join(reversed(names))] += 1
-                else:
-                    call_sites["<dynamic>"] += 1
-        results.append({"file": path, "functions": functions, "classes": classes,
-                        "import_count": len(imports), "branch_nodes": branches,
-                        "call_site_counts": dict(call_sites)})
-    return {"files": results, "scope": "Python files in first page of default-branch head commit diff; syntax, structural branch counts and syntactic call sites; not resolved call graph"}
 
 
 def code(record):
@@ -116,7 +65,7 @@ def security(record):
     locked = record["lock_evidence"]["packages"]
     return {**{key: record['workflow_evidence'][key] for key in ('references', 'findings', 'unpinned')},
             "unavailable_definitions": [model["file"] for model in record["workflow_evidence"]["models"] if model.get("state") == "unavailable"],
-            "native_alert_counts": security_counts(record),
+            "native_alert_counts": security_counts(record), "pinned_provenance": record["workflow_provenance"],
             "advisories": advisory_matches(locked),
             "queried_versions": {ecosystem: len(packages) for ecosystem, packages in locked.items()},
             "lock_sources": record["lock_evidence"]["locks"],
@@ -141,13 +90,31 @@ def advisory_batches(ecosystem, packages):
 def advisory_matches(locked):
     matches = {}
     for ecosystem, packages in sorted(locked.items()):
+        names = defaultdict(set)
+        def normalized(name):
+            return re.sub(r"[-_.]+", "-", name).lower() if ecosystem == "pip" else name
+        for package, version in packages:
+            names[normalized(package)].add(version)
         for endpoint in advisory_batches(ecosystem, packages):
             for advisory in g.pages(endpoint):
                 if advisory.get("withdrawn_at"):
                     continue
                 identifier = advisory["ghsa_id"]
-                matches[identifier] = {"id": identifier, "severity": advisory["severity"], "url": advisory["html_url"]}
-    return sorted(matches.values(), key=lambda item: item["id"])
+                entry = matches.setdefault(identifier, {"id": identifier, "severity": advisory["severity"],
+                    "url": advisory["html_url"], "package_candidates": {}})
+                for vulnerability in advisory.get("vulnerabilities", []):
+                    package = vulnerability.get("package") or {}
+                    name = normalized(package.get("name") or "")
+                    if package.get("ecosystem") != ecosystem or name not in names:
+                        continue
+                    fixed = vulnerability.get("first_patched_version")
+                    if isinstance(fixed, dict):
+                        fixed = fixed.get("identifier")
+                    candidate = {"ecosystem": ecosystem, "name": name, "observed_versions": sorted(names[name]),
+                                 "vulnerable_range": vulnerability.get("vulnerable_version_range"), "first_patched_version": fixed}
+                    entry["package_candidates"][json.dumps(candidate, sort_keys=True)] = candidate
+    return [{**item, "package_candidates": list(item["package_candidates"].values())}
+            for _, item in sorted(matches.items())]
 
 
 @immutable(lambda record: {path: sha for path, sha in record['files'].items() if PurePosixPath(path).name in LOCK_ECOSYSTEMS})
@@ -343,6 +310,8 @@ def workflow(record):
     result["registry"] = optional_observation(
         lambda: g.pages(endpoint + "workflows?per_page=100", "workflows"),
         lambda rows: [{"id": row["id"], "path": row["path"], "state": row["state"]} for row in rows])
+    result["pinned_provenance"] = record["workflow_provenance"]
+    result["declared_duration_paths"] = analyze_timing(record, result)
     result["failed_jobs"] = failed
     result["maintenance_plan"] = retry_plan(record, result["runs"]["latest"])
     return result
@@ -662,8 +631,24 @@ def quality_evidence(record):
                 reports.append({"file": path, **item, "line_rate": item["covered"] / item["total"] if item["total"] else None})
         except (ValueError, KeyError, TypeError, ElementTree.ParseError, subprocess.CalledProcessError) as error:
             reports.append({"file": path, "state": "unavailable", "error": type(error).__name__})
+    changes = []
+    diff = record["head_evidence"]
+    if diff.get("state") != "unavailable" and diff["parents"]:
+        tracked = {row["file"]: row for row in reports if row.get("line_rate") is not None}
+        for item in diff["files"]:
+            path = item["filename"]
+            if path not in tracked or item["status"] not in ("modified", "renamed"):
+                continue
+            try:
+                previous = g.api(f"repos/{record['repository']}/contents/{quote(item.get('previous_filename', path), safe='/')}?ref={diff['parents'][0]}")
+                old = coverage_report(path, g.blob(record["repository"], previous["sha"]))
+                if old and old["total"]:
+                    before, after = old["covered"] / old["total"], tracked[path]["line_rate"]
+                    changes.append({"file": path, "parent": diff["parents"][0], "before": before, "after": after, "delta": after - before})
+            except (ValueError, KeyError, TypeError, ElementTree.ParseError, subprocess.CalledProcessError) as error:
+                changes.append({"file": path, "state": "unavailable", "error": type(error).__name__})
     return {"test_path_count": len(evidence["test_paths"]), "coverage_paths": evidence["coverage_paths"],
-            "quality_workflows": workflows, "tracked_coverage_reports": reports}
+            "quality_workflows": workflows, "tracked_coverage_reports": reports, "coverage_delta": changes}
 
 
 def quality(record):
@@ -671,12 +656,20 @@ def quality(record):
     checks = [{"id": item["id"], "name": item["name"], "status": item["status"], "conclusion": item["conclusion"],
                "annotations": (item.get("output") or {}).get("annotations_count")}
               for item in checks if not item["name"].startswith("Engineering / ")]
+    annotations = []
+    for check in checks:
+        if check["conclusion"] not in ("failure", "timed_out", "action_required") or not check["annotations"]:
+            continue
+        observation = optional_observation(
+            lambda: g.pages(f"repos/{record['repository']}/check-runs/{check['id']}/annotations?per_page=100"),
+            lambda rows: [{key: item[key] for key in ("path", "start_line", "end_line", "annotation_level")} for item in rows])
+        annotations.append({"check_id": check["id"], **observation})
     statuses = optional_observation(
         lambda: g.api(f"repos/{record['repository']}/commits/{record['head']}/status?per_page=100"),
         lambda data: {"state": data["state"] if data["total_count"] else "no-statuses",
                       "total_count": data["total_count"],
                       "contexts": [{"context": row["context"], "state": row["state"]} for row in data["statuses"]]})
-    return {**quality_evidence(record), "artifact_evidence": {key: record["artifact_evidence"][key] for key in ("tests", "errors")}, "head_checks": checks, "commit_statuses": statuses,
+    return {**quality_evidence(record), "artifact_evidence": {key: record["artifact_evidence"][key] for key in ("tests", "errors")}, "head_checks": checks, "annotation_locations": annotations, "commit_statuses": statuses,
             "scope": "tracked reports and existing head check results; does not execute tests or infer coverage from filenames"}
 
 
@@ -732,7 +725,9 @@ def project(record):
             lambda rows: [{"number": row["number"], "state": row["state"]} for row in rows
                           if row.get("repository_url") == f"https://api.github.com/repos/{record['repository']}"])
         dependencies.append({"issue": number, **observation})
-    return {"issue_dependencies": dependencies, "milestones": items, "open_work": sum(item["open"] for item in items),
+    issue_tasks = [{"id": str(item["issue"]), "requires": [str(dep["number"]) for dep in item.get("data", []) if dep["state"] == "open"]}
+                   for item in dependencies if item["state"] == "observed"]
+    return {"issue_schedule": schedule(issue_tasks), "issue_dependencies": dependencies, "milestones": items, "open_work": sum(item["open"] for item in items),
             "closed_work": sum(item["closed"] for item in items),
             "scope": "repository milestones and same-repository dependencies from sampled open issues; personal Projects v2 requires separate authorization"}
 

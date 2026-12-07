@@ -93,3 +93,54 @@ def immutable(revision):
             return cache.observe(key, fingerprint(revision(record)), lambda: function(record))
         return observe
     return decorate
+
+
+def prepare(records, requested, providers, dependencies, cache):
+    """Schedule each repository's evidence DAG when its prerequisites complete."""
+    from collections import defaultdict
+    from concurrent.futures import ThreadPoolExecutor, FIRST_COMPLETED, wait
+
+    closures = {}
+    remaining = {}
+    children = defaultdict(set)
+    for index, record in enumerate(records):
+        direct = frozenset(requested.get(record["repository"], ()))
+        if direct not in closures:
+            required = set(direct)
+            pending = list(direct)
+            while pending:
+                for parent in dependencies.get(pending.pop(), ()):
+                    if parent not in required:
+                        required.add(parent)
+                        pending.append(parent)
+            closures[direct] = required
+        for key in closures[direct]:
+            parents = dependencies.get(key, ())
+            remaining[index, key] = len(parents)
+            for parent in parents:
+                children[parent].add(key)
+    completed = 0
+    with ThreadPoolExecutor() as pool:
+        running = {}
+        def submit(index, key):
+            future = pool.submit(cache.invoke, providers[key], records[index])
+            running[future] = (index, key)
+        for (index, key), count in remaining.items():
+            if count == 0:
+                submit(index, key)
+        while running:
+            finished, _ = wait(running, return_when=FIRST_COMPLETED)
+            for future in finished:
+                index, key = running.pop(future)
+                records[index][key] = future.result()
+                completed += 1
+                for child in children[key]:
+                    task = (index, child)
+                    if task not in remaining:
+                        continue
+                    remaining[task] -= 1
+                    if remaining[task] == 0:
+                        submit(index, child)
+    if completed != len(remaining):
+        raise ValueError("Unresolved evidence provider dependencies")
+    return completed

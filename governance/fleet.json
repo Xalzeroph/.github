@@ -33,7 +33,7 @@
   },
   "repository": {
     "name": "Repository",
-    "description": "Repository lifecycle, configuration and engineering practice ownership",
+    "description": "Repository lifecycle, metadata, policy and configuration",
     "domain": "governance",
     "operations": {
       "inspect": {
@@ -47,7 +47,7 @@
   },
   "code": {
     "name": "Code",
-    "description": "Source structure and implementation analysis",
+    "description": "Source implementation, bounded semantic analysis and source change proposals",
     "domain": "engineering",
     "operations": {
       "inspect": {
@@ -63,12 +63,13 @@
     "immutable_evidence": true,
     "evidence_inputs": [
       "pull_evidence",
-      "artifact_evidence"
+      "artifact_evidence",
+      "head_evidence"
     ]
   },
   "quality": {
     "name": "Quality",
-    "description": "Independent test and coverage evidence",
+    "description": "Independent tests, coverage, performance evidence and quality evaluation",
     "domain": "engineering",
     "operations": {
       "inspect": {
@@ -84,7 +85,8 @@
     },
     "immutable_evidence": true,
     "evidence_inputs": [
-      "artifact_evidence"
+      "artifact_evidence",
+      "head_evidence"
     ]
   },
   "security": {
@@ -111,7 +113,7 @@
   },
   "dependency": {
     "name": "Dependency",
-    "description": "Manifest, lockfile and updater ownership",
+    "description": "Dependency state, compatibility and upgrade planning; Security owns risk assessment",
     "domain": "engineering",
     "operations": {
       "inspect": {
@@ -129,7 +131,7 @@
   },
   "workflow": {
     "name": "Workflow",
-    "description": "CI observations and opt-in shared workflow reconciliation",
+    "description": "CI execution, workflow semantics, resource observations and native dispatch",
     "domain": "delivery",
     "operations": {
       "inspect": {
@@ -159,7 +161,7 @@
   },
   "release": {
     "name": "Release",
-    "description": "Version history and release planning",
+    "description": "Version, published artifact and release lifecycle",
     "domain": "delivery",
     "operations": {
       "inspect": {
@@ -176,7 +178,7 @@
   },
   "deploy": {
     "name": "Deploy",
-    "description": "Deployment environment and status observations",
+    "description": "Deployment targets, environments and runtime delivery observations",
     "domain": "delivery",
     "operations": {
       "inspect": {
@@ -194,7 +196,7 @@
   },
   "docs": {
     "name": "Docs",
-    "description": "Documentation, citation and knowledge observations",
+    "description": "Documentation, localization and research knowledge",
     "domain": "knowledge",
     "operations": {
       "inspect": {
@@ -212,7 +214,7 @@
   },
   "project": {
     "name": "Project",
-    "description": "Milestones, deadlines and work progress",
+    "description": "Work dependencies, milestones and planning",
     "domain": "knowledge",
     "operations": {
       "inspect": {
@@ -229,7 +231,7 @@
   },
   "community": {
     "name": "Community",
-    "description": "Issue, pull request and interaction observations",
+    "description": "Contributor interaction, issue and pull request coordination",
     "domain": "knowledge",
     "operations": {
       "inspect": {

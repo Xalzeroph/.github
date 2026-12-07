@@ -107,7 +107,7 @@
       "id": "coordinator.task-dependency-scheduling",
       "role": "coordinator",
       "name": "task dependency scheduling",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "coordinator.incremental-live-observation-scheduling",
@@ -131,13 +131,13 @@
       "id": "coordinator.control-dashboard",
       "role": "coordinator",
       "name": "control dashboard",
-      "state": "planned"
+      "state": "implemented"
     },
     {
       "id": "coordinator.product-detail-research",
       "role": "coordinator",
       "name": "product detail research",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "coordinator.cross-role-maintenance-planning",
@@ -281,7 +281,7 @@
       "id": "code.source-search",
       "role": "code",
       "name": "source search",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "code.multi-language-syntax-trees",
@@ -299,7 +299,7 @@
       "id": "code.data-flow",
       "role": "code",
       "name": "data flow",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "code.call-graph",
@@ -311,7 +311,7 @@
       "id": "code.semantic-duplicate-analysis",
       "role": "code",
       "name": "semantic duplicate analysis",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "code.api-contract-comparison",
@@ -341,7 +341,7 @@
       "id": "code.line-level-review",
       "role": "code",
       "name": "line-level review",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "quality.test-path-inventory",
@@ -389,7 +389,7 @@
       "id": "quality.coverage-delta",
       "role": "quality",
       "name": "coverage delta",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "quality.performance-regression",
@@ -413,7 +413,7 @@
       "id": "quality.check-annotations",
       "role": "quality",
       "name": "check annotations",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "quality.accessibility-diagnostics",
@@ -479,7 +479,7 @@
       "id": "security.transitive-action-provenance",
       "role": "security",
       "name": "transitive action provenance",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "security.sarif-diagnostics",
@@ -587,7 +587,7 @@
       "id": "dependency.upgrade-planning",
       "role": "dependency",
       "name": "upgrade planning",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "dependency.native-lock-regeneration",
@@ -695,13 +695,13 @@
       "id": "workflow.recursive-reusable-workflow-analysis",
       "role": "workflow",
       "name": "recursive reusable workflow analysis",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "workflow.runtime-critical-path",
       "role": "workflow",
       "name": "runtime critical path",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "workflow.job-log-failure-attribution",
@@ -731,7 +731,7 @@
       "id": "workflow.resource-sustainability-analysis",
       "role": "workflow",
       "name": "resource sustainability analysis",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "release.release-and-tag-inventory",
@@ -977,7 +977,7 @@
       "id": "project.task-planning",
       "role": "project",
       "name": "task planning",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "project.cross-repository-roadmap",
@@ -1115,6 +1115,24 @@
       "id": "coordinator.rolling-inspection-statistics",
       "role": "coordinator",
       "name": "bounded rolling inspection statistics",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.organization-analysis",
+      "role": "coordinator",
+      "name": "derived role permissions and evidence coupling analysis",
+      "state": "implemented"
+    },
+    {
+      "id": "code.lexical-symbol-inventory",
+      "role": "code",
+      "name": "changed Python lexical symbol inventory",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.evidence-dag-execution",
+      "role": "coordinator",
+      "name": "event-driven shared evidence DAG execution",
       "state": "implemented"
     }
   ]

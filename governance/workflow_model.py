@@ -114,7 +114,7 @@ def parse(path, text):
         strategy = mapping(spec.get("strategy"))
         matrix = strategy.get("matrix")
         axes = mapping(matrix)
-        job = {"needs": values(spec.get("needs")), "runs_on": values(spec.get("runs-on")),
+        job = {"display_name": scalar(spec.get("name")) or name, "needs": values(spec.get("needs")), "runs_on": values(spec.get("runs-on")),
                "conditional": "if" in spec, "environment": scalar(spec.get("environment")) or bool(mapping(spec.get("environment"))),
                "permissions": permissions(spec.get("permissions")) if "permissions" in spec else None,
                "matrix_axes": {key: len(sequence(value)) if sequence(value) else None for key, value in axes.items() if key not in ("include", "exclude")},

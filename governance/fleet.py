@@ -11,9 +11,12 @@ from urllib.parse import quote
 from uuid import uuid4
 
 import inventory as g
-from evidence import EvidenceCache, fingerprint
+from evidence import EvidenceCache, fingerprint, prepare
 from journal import Journal
 from history import update as update_history
+from organization import organization, schedule
+from source_model import head_evidence
+from provenance import collect as collect_provenance
 from project_artifacts import artifact_evidence
 from maintenance_plan import plan as maintenance_proposals
 from native_maintenance import dispatch, draft_release
@@ -76,39 +79,46 @@ def plan(args):
     for record in active:
         record["authorization"] = authorizations.get(record["repository"], {})
     eligible = active
-    if args.operation == "advisory":
-        eligible = [r for r in active if r["authorization"].get("advisory_checks") is True]
-    elif args.operation == "reconcile":
+    if args.operation == "reconcile":
         eligible = [r for r in active if r["decision"] == "update"]
     elif args.operation in TARGETED:
         setting, _ = MAINTENANCE[args.operation, args.role]
         eligible = [r for r in active if r["authorization"].get("maintenance", {}).get(setting)]
-    if not eligible:
-        roles = []
+    assignments = {role: [r["repository"] for r in eligible
+                          if args.operation != "advisory" or role in r["authorization"].get("advisory_checks", [])]
+                   for role in roles}
+    assignments = {role: names for role, names in assignments.items() if names}
+    roles = list(assignments)
+    assigned_names = {name for names in assignments.values() for name in names}
+    eligible = [r for r in eligible if r["repository"] in assigned_names]
     cache = EvidenceCache(args.evidence_cache, args.owner)
-    provider_registry = {fn.__name__: fn for fn in (lock_evidence, pull_evidence, workflow_evidence, issue_evidence, artifact_evidence)}
-    required = {key for role in roles for key in ROLES[role].get("evidence_inputs", [])} if args.operation in ("inspect", "advisory") else set()
-    if args.operation == "dispatch" and roles:
-        required.add("workflow_evidence")
-    providers = [(key, provider_registry[key]) for key in sorted(required)]
-    with ThreadPoolExecutor() as pool:
-        pending = [(record, key, pool.submit(cache.invoke, function, record))
-                   for record in eligible for key, function in providers]
-        for record, key, future in pending:
-            record[key] = future.result()
+    provider_registry = {fn.__name__: fn for fn in (lock_evidence, pull_evidence, workflow_evidence, issue_evidence, artifact_evidence, head_evidence)}
+    required = defaultdict(set)
+    if args.operation in ("inspect", "advisory"):
+        for role, names in assignments.items():
+            for name in names:
+                required[name].update(ROLES[role].get("evidence_inputs", []))
+    if args.operation == "dispatch":
+        for name in assignments.get("workflow", []):
+            required[name].add("workflow_evidence")
+    prepared = prepare(eligible, required, provider_registry, {"artifact_evidence": ("head_evidence",)}, cache)
+    summary([f"- Prepared evidence tasks: {prepared}"])
+    if args.operation in ("inspect", "advisory") and any("workflow_evidence" in keys for keys in required.values()):
+        summary([f"- Public pinned declarations: {collect_provenance(eligible, cache)}"])
     account = {}
     if "release" in roles and args.operation in ("inspect", "advisory"):
         account["public_packages"] = public_packages(args.owner)
     cache.save()
     summary([f"- Coordinator evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses"])
-    assignments = {role: [r["repository"] for r in eligible] for role in roles}
     write(args.snapshot, {"inspection_id": uuid4().hex, "owner": args.owner, "operation": args.operation, "full_inspection": not args.repository and not args.role, "records": eligible if roles else [],
                           "assignments": assignments, "account": account,
                           "inventory": [{"repository": r["repository"], "state": r["state"]} for r in records]})
     matrix = {"include": [{"role": role, "credential": f"FLEET_{role.upper()}",
                            "permissions": permissions(role, args.operation),
-                           "cache": ROLES[role].get("immutable_evidence", False)} for role in roles]}
-    if not any(r["authorization"].get("publish_security_counts") for r in eligible):
+                           "cache": ROLES[role].get("immutable_evidence", False),
+                           "repositories": ",".join(name.split("/",1)[1] for name in assignments[role])
+                           if args.operation != "inspect" else ""} for role in roles]}
+    if not any(r["authorization"].get("publish_security_counts") for r in eligible if r["repository"] in assignments.get("security", [])):
         for entry in matrix["include"]:
             if entry["role"] == "security":
                 for permission in ("security_events", "vulnerability_alerts"):
@@ -153,7 +163,7 @@ def execute(record, role, operation, slug):
             result["result"] = MAINTENANCE[operation, role][1](record)
         else:
             result["result"] = HANDLERS[role](record)
-            if operation == "advisory" and record["authorization"].get("advisory_checks") is True:
+            if operation == "advisory" and role in record["authorization"].get("advisory_checks", []):
                 publish(record, role, result["result"], slug)
                 result["published"] = True
     except (subprocess.CalledProcessError, ValueError, KeyError, UnicodeError, TypeError) as error:
@@ -263,6 +273,18 @@ def report(args):
         report_data["history"] = update_history(args.history, report_data)
     if snapshot["operation"] == "inspect":
         report_data["maintenance_proposals"] = maintenance_proposals(results, missing)
+        report_data["maintenance_proposals"]["schedule"] = schedule(report_data["maintenance_proposals"]["tasks"])
+        registry = read(Path(__file__).resolve().parents[1] / "research/atomic-capabilities.json")
+        report_data["organization"] = organization(ROLES, registry["capabilities"], registration_permissions)
+        layers = report_data["maintenance_proposals"]["schedule"]
+        summary(["## Fleet organization", f"- Logical roles: {len(ROLES)}",
+                 f"- Distinct registration permission signatures: {report_data['organization']['permission_signature_count']}",
+                 f"- Proposal readiness waves: {', '.join(str(len(wave)) for wave in layers['waves']) or 'none'}",
+                 f"- Unresolved proposals: {len(layers['unresolved'])}",
+                 "| Role | Implemented | Partial | Planned | Restricted |",
+                 "| --- | ---: | ---: | ---: | ---: |",
+                 *[f"| {role['role']} | {role['capabilities'].get('implemented', 0)} | {role['capabilities'].get('partial', 0)} | {role['capabilities'].get('planned', 0)} | {role['capabilities'].get('conditional', 0) + role['capabilities'].get('limited', 0)} |"
+                   for role in report_data["organization"]["roles"]]])
     write(args.output, report_data)
     summary(["## Execution coverage",
              f"- Inventory unavailable: {sum(r['state'] == 'unavailable' for r in inventory)}",
@@ -418,6 +440,22 @@ def compare_reports(args):
         print(json.dumps(result, indent=2))
 
 
+def organization_report(args):
+    registry = read(Path(__file__).resolve().parents[1] / "research/atomic-capabilities.json")
+    result = organization(ROLES, registry["capabilities"], registration_permissions)
+    print(json.dumps(result, indent=2))
+
+
+def symbols(args):
+    report = read(args.report)
+    needle = args.query.casefold()
+    matches = [{"repository": row["repository"], "file": file["file"], **symbol}
+               for row in report["results"] if row["role"] == "code" and row["state"] == "completed"
+               for file in row["result"].get("python_analysis", {}).get("files", [])
+               for symbol in file.get("symbols", []) if needle in symbol["name"].casefold()]
+    print(json.dumps({"matches": matches, "scope": "symbols in observed changed Python files only"}, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -452,6 +490,12 @@ def main():
     p.add_argument("--after", required=True)
     p.add_argument("--output")
     p.set_defaults(run=compare_reports)
+    p = sub.add_parser("organization")
+    p.set_defaults(run=organization_report)
+    p = sub.add_parser("symbols")
+    p.add_argument("--query", required=True)
+    p.add_argument("--report", default="fleet-summary.json")
+    p.set_defaults(run=symbols)
     p = sub.add_parser("coverage")
     p.set_defaults(run=coverage)
     p = sub.add_parser("impact")
