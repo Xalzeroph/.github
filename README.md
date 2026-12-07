@@ -1,5 +1,11 @@
 # Engineering governance
 
+[![Engineering fleet](https://github.com/Xalzeroph/.github/actions/workflows/audit.yml/badge.svg)](https://github.com/Xalzeroph/.github/actions/workflows/audit.yml)
+
+[Live operations console](https://github.com/Xalzeroph/.github/tree/fleet-state) · [Task requests](https://github.com/Xalzeroph/.github/issues/new?template=fleet_task.yml) · [Notifications](https://github.com/notifications)
+
+The central console is updated automatically on the `fleet-state` branch. It preserves aggregate operational state and proposal identities without committing generated data into the engineering main branch. Owner-authored `/fleet inspect` Issues are durable read-only requests; completed requests are closed with a run link. Authorized write operations remain explicit Actions dispatches.
+
 Shared community defaults, engineering standards and adaptive repository governance.
 
 ## How it works

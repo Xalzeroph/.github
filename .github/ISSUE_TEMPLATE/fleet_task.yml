@@ -1,0 +1,18 @@
+name: Fleet inspection
+description: Request a read-only central engineering inspection (repository owner only).
+title: "/fleet inspect"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Edit the title to target a repository or worker:
+        - `/fleet inspect` — all public active repositories
+        - `/fleet inspect Noetrium` — one repository
+        - `/fleet inspect * security` — Security across repositories
+        - `/fleet inspect Noetrium code` — one worker and repository
+
+        Use the exact title syntax. The body is not executed. For authorized maintenance use the Engineering fleet Actions dispatch form.
+  - type: textarea
+    attributes:
+      label: Context (optional)
+      description: Human-readable context only. Do not include credentials or private security findings.

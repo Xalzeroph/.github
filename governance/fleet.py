@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 from urllib.parse import quote
 from uuid import uuid4
+from datetime import datetime, timezone
 
 import inventory as g
 from evidence import EvidenceCache, fingerprint, prepare
@@ -72,6 +73,7 @@ def summary(lines):
 
 
 def plan(args):
+    started_at = datetime.now(timezone.utc).isoformat()
     if args.operation in TARGETED and (not args.repository or (args.operation, args.role) not in MAINTENANCE):
         raise SystemExit("Maintenance requires one explicit repository and an implemented worker role")
     records = g.collect(args.owner, installation=args.installed, public_only=True, target=args.repository, public_cache=args.cache)
@@ -112,7 +114,7 @@ def plan(args):
         account["public_packages"] = public_packages(args.owner)
     cache.save()
     summary([f"- Coordinator evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses"])
-    write(args.snapshot, {"inspection_id": uuid4().hex, "owner": args.owner, "operation": args.operation, "full_inspection": not args.repository and not args.role, "records": eligible if roles else [],
+    write(args.snapshot, {"inspection_id": uuid4().hex, "started_at": started_at, "owner": args.owner, "operation": args.operation, "full_inspection": not args.repository and not args.role, "records": eligible if roles else [],
                           "assignments": assignments, "account": account,
                           "inventory": [{"repository": r["repository"], "state": r["state"]} for r in records]})
     matrix = {"include": [{"role": role, "credential": f"FLEET_{role.upper()}",

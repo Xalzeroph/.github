@@ -1,0 +1,302 @@
+"""Central GitHub-native control surface. Public metadata only; no downstream writes."""
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+import inventory as g
+from evidence import fingerprint
+
+STATE_BRANCH = "fleet-state"
+STATE_FILE = "fleet-state.json"
+INBOX_MARKER = "<!-- fleet-inbox:v1 -->"
+COMMAND = re.compile(r"/fleet inspect(?: ([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?|\*))?(?: ([a-z]+))?")
+
+
+def utc():
+    return datetime.now(timezone.utc)
+
+
+def request(issue, owner, roles):
+    if issue.get("state") != "open" or issue.get("user", {}).get("login", "").casefold() != owner.casefold():
+        return None
+    match = COMMAND.fullmatch(issue.get("title", ""))
+    if not match:
+        return None
+    repo, role = match.groups()
+    if role and role not in roles:
+        return None
+    if repo and repo != "*":
+        if "/" in repo:
+            prefix, repo = repo.split("/", 1)
+            if prefix.casefold() != owner.casefold():
+                return None
+    else:
+        repo = ""
+    return {"number": issue["number"], "repository": repo, "role": role or ""}
+
+
+def role_ids():
+    return set(json.loads(Path(__file__).with_name("fleet.json").read_text(encoding="utf-8"))) - {"coordinator"}
+
+
+def event():
+    path = os.environ.get("GITHUB_EVENT_PATH")
+    return json.loads(Path(path).read_text(encoding="utf-8")) if path else {}
+
+
+def route(args):
+    data = event()
+    operation, target, role = args.operation, args.repository, args.role
+    if os.environ.get("GITHUB_EVENT_NAME") == "issues":
+        owner = data["repository"]["owner"]["login"]
+        item = request(data["issue"], owner, role_ids())
+        if not item or data["sender"]["login"].casefold() != owner.casefold():
+            raise SystemExit("Only the repository owner may submit a valid /fleet inspect command")
+        operation, target, role = "inspect", item["repository"], item["role"]
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+        for name, value in (("operation", operation), ("repository", target), ("role", role)):
+            # Input values are passed as data, not interpolated into shell source.
+            if "\n" in value or "\r" in value:
+                raise ValueError("Multiline command argument")
+            print(f"{name}={value}", file=stream)
+
+
+def counts(report):
+    rows = report["results"]
+    expected = sum(len(repos) for repos in report["assignments"].values())
+    completed = sum(row["state"] == "completed" for row in rows)
+    unavailable = [row for row in rows if row["state"] != "completed"]
+    missing = report["missing_results"]
+    inventory = [row for row in report["inventory"] if row["state"] == "unavailable"]
+    return {"expected": expected, "completed": completed, "missing": len(missing),
+            "unavailable": len(unavailable), "inventory_unavailable": len(inventory),
+            "failure_signature": fingerprint(sorted(
+                [f"{r['repository']}:{r['role']}" for r in unavailable + missing] +
+                [f"{r['repository']}:inventory" for r in inventory])) if unavailable or missing or inventory else None}
+
+
+def update_state(previous, report, snapshot, run_url, now):
+    state = dict(previous)
+    state["owner"] = report["owner"]
+    state["last_run"] = {"url": run_url, "operation": report["operation"], "at": now, **counts(report)}
+    if report["operation"] != "inspect" or not snapshot["full_inspection"]:
+        return state
+    latest = state["last_run"]
+    # No raw findings, log text, source, credentials, alert locations or payloads.
+    workers = {}
+    for role, repositories in report["assignments"].items():
+        rows = [row for row in report["results"] if row["role"] == role]
+        workers[role] = {"assigned": len(repositories), "completed": sum(row["state"] == "completed" for row in rows)}
+    previous_tasks = previous.get("proposals", {})
+    visible = {row["repository"] for row in report["inventory"] if row["state"] == "active"}
+    tasks = {}
+    plan = report.get("maintenance_proposals", {})
+    for item in plan.get("tasks", []):
+        if item["repository"] not in visible:
+            continue
+        key = item["id"]
+        tasks[key] = {"id": key, "repository": item["repository"], "role": item["role"],
+                      "operation": item["operation"], "requires": item["requires"], "state": "proposed",
+                      "first_seen": previous_tasks.get(key, {}).get("first_seen", now), "last_seen": now}
+    # Missing observations cannot prove a previously seen task was resolved.
+    if latest["failure_signature"]:
+        for key, item in previous_tasks.items():
+            if key not in tasks and item["repository"] in visible:
+                tasks[key] = {**item, "state": "observation-incomplete"}
+    state["proposals"] = tasks
+    state["latest_inspection"] = {**latest, "snapshot": report["snapshot_id"], "workers": workers,
+        "active_repositories": len(visible), "graph_nodes": len(report["object_graph"]["nodes"]),
+        "graph_edges": len(report["object_graph"]["edges"]),
+        "proposal_count": len(tasks), "new_proposals": len(tasks.keys() - previous_tasks.keys()),
+        "no_longer_observed": len(previous_tasks.keys() - tasks.keys()),
+        "waves": [len(wave) for wave in plan.get("schedule", {}).get("waves", [])]}
+    return state
+
+
+def dashboard(state):
+    owner = state["owner"]
+    base = f"https://github.com/{owner}/.github"
+    latest = state.get("latest_inspection")
+    lines = ["# Engineering fleet", "", "Live central operations console", "",
+             f"[Engineering standards]({base}) · [Actions]({base}/actions) · [Task inbox]({base}/issues) · [Notifications](https://github.com/notifications)", "",
+             "## Latest full inspection", ""]
+    if not latest:
+        lines.append("No complete fleet observation has been published yet.")
+    else:
+        lines += [f"Updated: {latest['at']} · [Run]({latest['url']})", "",
+                  f"**{latest['completed']}/{latest['expected']}** worker tasks completed · **{latest['active_repositories']}** public repositories",
+                  f"Missing: {latest['missing']} · Unavailable: {latest['unavailable']} · Inventory unavailable: {latest['inventory_unavailable']}", "",
+                  f"Engineering graph: {latest['graph_nodes']} nodes, {latest['graph_edges']} edges", "",
+                  "| Worker | Assigned | Completed | Proposed work |", "| --- | ---: | ---: | ---: |"]
+        proposed = Counter(item["role"] for item in state["proposals"].values())
+        for role, row in latest["workers"].items():
+            lines.append(f"| {role} | {row['assigned']} | {row['completed']} | {proposed[role]} |")
+        lines += ["", f"## Proposed work ({latest['proposal_count']})", "",
+                  f"New: {latest['new_proposals']} · No longer observed: {latest['no_longer_observed']}",
+                  "", "Proposed work is not completed maintenance. A missing signal is not proof of a fix.",
+                  "", "[Machine-readable proposal index](fleet-state.json)", "",
+                  "| Role | Operation | Proposals |", "| --- | --- | ---: |"]
+        for (role, operation), number in sorted(Counter((item["role"], item["operation"]) for item in state["proposals"].values()).items()):
+            lines.append(f"| {role} | {operation} | {number} |")
+    last = state["last_run"]
+    lines += ["", "## Last run", "", f"[{last['operation']}]({last['url']}) · {last['at']} · {last['completed']}/{last['expected']} worker tasks completed",
+              "", "## Submit a task", "", "Create a central Issue with the exact title `/fleet inspect`, `/fleet inspect Noetrium` or `/fleet inspect * security`.",
+              "Only owner-authored read-only commands are accepted. Authorized maintenance operations use the Actions dispatch form; an App identity is required.",
+              "", "Sensitive findings and raw reports are not copied into this public dashboard.", ""]
+    return "\n".join(lines)
+
+
+def matches_report(command, report):
+    owner = report["owner"]
+    requested = command["repository"].casefold()
+    roles = report["assignments"]
+    if command["role"]:
+        roles = {key: value for key, value in roles.items() if key == command["role"]}
+    selected = {(role, repo) for role, repos in roles.items() for repo in repos
+                if not requested or repo.casefold() == (owner + "/" + requested).casefold()}
+    completed = {(row["role"], row["repository"]) for row in report["results"] if row["state"] == "completed"}
+    # Targeted scans cannot satisfy broader requests. All requested roles and
+    # repositories must be in the snapshot; inventory errors remain incomplete.
+    return selected, completed
+
+
+def finish_requests(repository, report, snapshot, run_url):
+    if report["operation"] != "inspect":
+        return
+    owner = report["owner"]
+    roles = role_ids()
+    event_issue = event().get("issue", {}).get("number") if os.environ.get("GITHUB_EVENT_NAME") == "issues" else None
+    if not snapshot["full_inspection"] and not event_issue:
+        return
+    issues = g.pages(f"repos/{repository}/issues?state=open&per_page=100")
+    inventory = {row["repository"].casefold(): row for row in report["inventory"]}
+    for issue in issues:
+        if "pull_request" in issue or (not snapshot["full_inspection"] and issue["number"] != event_issue):
+            continue
+        command = request(issue, owner, roles)
+        if not command or datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00")) > datetime.fromisoformat(snapshot["started_at"]):
+            continue
+        selected, completed = matches_report(command, report)
+        if command["repository"]:
+            targets = [owner + "/" + command["repository"]]
+        else:
+            targets = [row["repository"] for row in report["inventory"] if row["state"] == "active"]
+        expected_roles = {command["role"]} if command["role"] else roles
+        expected = {(role, target.casefold()) for role in expected_roles for target in targets}
+        successful = bool(expected) and expected <= {(role, repo.casefold()) for role, repo in completed}
+        if not command["repository"] and (any(row["state"] == "unavailable" for row in inventory.values()) or not snapshot["full_inspection"] and not command["role"]):
+            successful = False
+        if not successful and issue["number"] != event_issue:
+            continue
+        endpoint = f"repos/{repository}/issues/{issue['number']}"
+        marker = f"<!-- fleet-request:{snapshot['inspection_id']} -->"
+        comments = g.pages(endpoint + "/comments?per_page=100")
+        if not any(marker in (comment.get("body") or "") and comment["user"]["login"] == "github-actions[bot]" for comment in comments):
+            status = "Inspection completed" if successful else "Inspection incomplete; this request remains open"
+            g.api(endpoint + "/comments", "--method", "POST",
+                  payload={"body": f"@{owner} {status}. {len(selected & completed)}/{len(selected)} assigned worker tasks completed.\n\n[Run and detailed report]({run_url})\n\n{marker}"})
+        if successful:
+            g.api(endpoint, "--method", "PATCH", payload={"state": "closed", "state_reason": "completed"})
+
+
+def read_state(repository, source_sha):
+    endpoint = f"repos/{repository}"
+    try:
+        head = g.api(endpoint + "/git/ref/heads/" + STATE_BRANCH)["object"]["sha"]
+    except subprocess.CalledProcessError as error:
+        if "HTTP 404" not in error.stderr:
+            raise
+        head = g.api(endpoint + "/git/refs", "--method", "POST",
+                     payload={"ref": "refs/heads/" + STATE_BRANCH, "sha": source_sha})["object"]["sha"]
+    try:
+        data = g.api(endpoint + f"/contents/{STATE_FILE}?ref={head}")
+        previous = json.loads(g.blob(repository, data["sha"]))
+    except subprocess.CalledProcessError as error:
+        if "HTTP 404" not in error.stderr:
+            raise
+        previous = {}
+    return head, previous
+
+
+def inbox(repository):
+    for issue in g.pages(f"repos/{repository}/issues?state=all&per_page=100"):
+        if "pull_request" not in issue and INBOX_MARKER in (issue.get("body") or "") and issue["user"]["login"] == "github-actions[bot]":
+            if issue["state"] == "closed":
+                g.api(f"repos/{repository}/issues/{issue['number']}", "--method", "PATCH", payload={"state": "open"})
+            return issue["number"]
+    return g.api(f"repos/{repository}/issues", "--method", "POST", payload={
+        "title": "Engineering fleet — inbox", "body": "Central operational digests and exceptions. No private security details.\n\n" + INBOX_MARKER
+    })["number"]
+
+
+def notify(repository, previous, state, run_url, now):
+    latest = state.get("latest_inspection")
+    if not latest or latest["url"] != run_url:
+        return
+    week = now.strftime("%G-W%V")
+    notices = dict(previous.get("notices", {}))
+    failed = latest["failure_signature"]
+    prior = notices.get("failure")
+    kind = "inspection-incomplete" if failed and failed != prior else "inspection-recovered" if prior and not failed else None
+    if kind is None and notices.get("week") == week:
+        return
+    kind = kind or "weekly-digest"
+    marker = f"<!-- fleet-notice:{fingerprint([kind, week, failed, prior])[:24]} -->"
+    number = inbox(repository)
+    endpoint = f"repos/{repository}/issues/{number}/comments"
+    if not any(marker in (comment.get("body") or "") and comment["user"]["login"] == "github-actions[bot]"
+               for comment in g.pages(endpoint + "?per_page=100")):
+        owner = state["owner"]
+        title = kind.replace("-", " ").capitalize()
+        g.api(endpoint, "--method", "POST", payload={"body":
+            f"@{owner} **{title}**\n\n"
+            f"Worker tasks: {latest['completed']}/{latest['expected']}; missing: {latest['missing']}; unavailable: {latest['unavailable']}; "
+            f"inventory unavailable: {latest['inventory_unavailable']}.\n\n"
+            f"[Latest run]({run_url}) · [Operations console](https://github.com/{repository}/tree/{STATE_BRANCH})\n\n{marker}"})
+    state["notices"] = {"week": week, "failure": failed}
+
+
+def publish(args):
+    report = json.loads(Path(args.report).read_text(encoding="utf-8"))
+    snapshot = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
+    repository = os.environ["GITHUB_REPOSITORY"]
+    if repository.casefold() != (report["owner"] + "/.github").casefold():
+        raise ValueError("Control surface must be the owner's central repository")
+    run_url = f"https://github.com/{repository}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+    now = utc()
+    head, previous = read_state(repository, os.environ["GITHUB_SHA"])
+    state = update_state(previous, report, snapshot, run_url, now.isoformat())
+    # Persist first, so a notification failure never loses the inspection result.
+    head = g.commit_files(repository, STATE_BRANCH, head, "Update fleet operations state",
+                          {"README.md": dashboard(state), STATE_FILE: json.dumps(state, ensure_ascii=True, indent=2) + "\n"})
+    notify(repository, previous, state, run_url, now)
+    if state.get("notices") != previous.get("notices"):
+        g.commit_files(repository, STATE_BRANCH, head, "Record fleet notification receipt",
+                       {STATE_FILE: json.dumps(state, ensure_ascii=True, indent=2) + "\n"})
+    finish_requests(repository, report, snapshot, run_url)
+    print("Operations console:", f"https://github.com/{repository}/tree/{STATE_BRANCH}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("route")
+    p.add_argument("--operation", default="inspect")
+    p.add_argument("--repository", default="")
+    p.add_argument("--role", default="")
+    p.set_defaults(run=route)
+    p = sub.add_parser("publish")
+    p.add_argument("--report", default="fleet-summary.json")
+    p.add_argument("--snapshot", default="fleet-snapshot.json")
+    p.set_defaults(run=publish)
+    args = parser.parse_args()
+    args.run(args)
+
+
+if __name__ == "__main__":
+    main()

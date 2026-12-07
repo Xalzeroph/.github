@@ -1134,6 +1134,24 @@
       "role": "coordinator",
       "name": "event-driven shared evidence DAG execution",
       "state": "implemented"
+    },
+    {
+      "id": "coordinator.native-owner-request-queue",
+      "role": "coordinator",
+      "name": "owner-authored durable inspection request queue",
+      "state": "partial"
+    },
+    {
+      "id": "coordinator.durable-operations-console",
+      "role": "coordinator",
+      "name": "Git-backed aggregate operations console",
+      "state": "partial"
+    },
+    {
+      "id": "coordinator.native-inbox-digest",
+      "role": "coordinator",
+      "name": "deduplicated native Issue inbox digests",
+      "state": "partial"
     }
   ]
 }
