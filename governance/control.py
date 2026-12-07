@@ -170,7 +170,8 @@ def update_state(previous, report, snapshot, run_url, now):
         "proposal_count": len(tasks), "new_proposals": len(tasks.keys() - previous_tasks.keys()),
         "project_failure_signals": len(signals),
         "no_longer_observed": len(previous_tasks.keys() - tasks.keys()),
-        "waves": [len(wave) for wave in plan.get("schedule", {}).get("waves", [])]}
+        "waves": [len(wave) for wave in plan.get("schedule", {}).get("waves", [])],
+        "repository_roadmap": report.get("repository_roadmap", {})}
     return state
 
 
@@ -200,6 +201,10 @@ def dashboard(state):
                   "| Role | Operation | Proposals |", "| --- | --- | ---: |"]
         for (role, operation), number in sorted(Counter((item["role"], item["operation"]) for item in state["proposals"].values()).items()):
             lines.append(f"| {role} | {operation} | {number} |")
+    if latest and latest.get("repository_roadmap"):
+        roadmap = latest["repository_roadmap"]
+        lines += ["", "## Observed repository dependency roadmap", "",
+                  f"Readiness waves: {', '.join(str(len(wave)) for wave in roadmap['waves']) or 'none'} · Unresolved repositories: {len(roadmap['unresolved'])}"]
     if "history" in state:
         history = summarize(state["history"])
         lines += ["", "## Durable observation history", "",

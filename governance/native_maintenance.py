@@ -1,5 +1,7 @@
 """Explicitly authorized native maintenance, separate from observation and replay."""
 
+import hashlib
+import subprocess
 from urllib.parse import quote
 
 import inventory as g
@@ -57,13 +59,29 @@ def repair_docs(record):
         return {"state": "no-changes", "submitted": False}
     branch = "engineering/docs-case/" + record["head"]
     owner = repo.split("/", 1)[0]
-    existing = g.api(endpoint + "/pulls?state=open&head=" + quote(owner + ":" + branch, safe=""))
+    existing = g.api(endpoint + "/pulls?state=all&head=" + quote(owner + ":" + branch, safe=""))
     if existing:
         return {"state": "already-proposed", "submitted": False, "pull": existing[0]["number"]}
-    # Do not overwrite a pre-existing branch or replay ambiguous writes.
-    g.api(endpoint + "/git/refs", "--method", "POST",
-          payload={"ref": "refs/heads/" + branch, "sha": record["head"]})
-    g.commit_files(repo, branch, record["head"], "docs: correct tracked link path casing", patches)
+    ref = endpoint + "/git/ref/heads/" + quote(branch, safe="/")
+    try:
+        head = g.api(ref)["object"]["sha"]
+    except subprocess.CalledProcessError as error:
+        if "HTTP 404" not in error.stderr:
+            raise
+        head = g.api(endpoint + "/git/refs", "--method", "POST",
+                     payload={"ref": "refs/heads/" + branch, "sha": record["head"]})["object"]["sha"]
+    if head == record["head"]:
+        g.commit_files(repo, branch, head, "docs: correct tracked link path casing", patches)
+    else:
+        # Resume only a single, exact prior repair commit. Never overwrite an
+        # independently changed branch or reapply an ambiguous mutation.
+        comparison = g.api(endpoint + "/compare/" + record["head"] + "..." + head)
+        observed = {row["filename"]: row.get("sha") for row in comparison.get("files", []) if row["status"] == "modified"}
+        def blob_oid(content):
+            data = content.encode("utf-8")
+            return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\x00" + data).hexdigest()
+        if comparison["status"] != "ahead" or comparison["ahead_by"] != 1 or len(comparison.get("files", [])) != len(patches) or observed != {path: blob_oid(content) for path, content in patches.items()}:
+            return {"state": "branch-diverged", "submitted": False}
     pull = g.api(endpoint + "/pulls", "--method", "POST", payload={
         "title": "docs: correct tracked link path casing", "head": branch, "base": record["default_branch"],
         "body": "Correct case-only relative README links to uniquely matching tracked paths. Review the diff before merging.",

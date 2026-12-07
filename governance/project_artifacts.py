@@ -1,6 +1,7 @@
 """Read project-owned standard artifacts without invoking project code."""
 
 from collections import defaultdict
+import hashlib
 import json
 from pathlib import PurePosixPath
 import re
@@ -111,7 +112,10 @@ def junit(text):
         seconds += float(case.get("time", 0))
     if not cases and root.tag.rsplit("}", 1)[-1] not in ("testsuite", "testsuites"):
         raise ValueError("Not a JUnit test report")
-    return {"tests": len(cases), "outcomes": counts, "sum_case_seconds": seconds}
+    identities = sorted((case.get("classname", ""), case.get("name", "")) for case in cases)
+    signature = hashlib.sha256(json.dumps(identities, ensure_ascii=True, separators=(",", ":")).encode()).hexdigest()
+    return {"tests": len(cases), "outcomes": counts, "sum_case_seconds": seconds,
+            "test_identity_digest": signature}
 
 
 def locale_keys(data):
@@ -178,25 +182,36 @@ def artifact_evidence(record):
                 groups[group][language] = locale_keys(json.loads(raw))
         except (ValueError, TypeError, KeyError, AttributeError, ElementTree.ParseError, yaml.YAMLError, subprocess.CalledProcessError) as error:
             errors.append({"file": path, "kind": category, "state": "unavailable", "error": type(error).__name__})
-    changes = []
-    if api:
+    changes, test_changes = [], []
+    if api or tests:
         try:
             head = record["head_evidence"]
             if head.get("state") == "unavailable":
                 raise ValueError("HEAD changes unavailable")
             parents = head.get("parents", [])
             current = {row["file"]: row for row in api}
+            current_tests = {row["file"]: row for row in tests}
             for file in head.get("files", []):
                 path = file["filename"]
-                if path not in current or file["status"] not in ("modified", "renamed") or not parents:
+                if file["status"] not in ("modified", "renamed") or not parents or path not in current and path not in current_tests:
                     continue
                 oldpath = file.get("previous_filename", path)
+                category = "api-delta" if path in current else "test-delta"
                 try:
                     previous = g.api(f"repos/{record['repository']}/contents/{quote(oldpath, safe='/')}?ref={parents[0]}")
-                    before = api_projection(structured(g.blob(record["repository"], previous["sha"]), oldpath))
-                    changes.append({"file": path, "parent": parents[0], **contract_delta(before, current[path])})
-                except (ValueError, TypeError, KeyError, AttributeError, yaml.YAMLError, subprocess.CalledProcessError) as error:
-                    errors.append({"file": path, "kind": "api-delta", "state": "unavailable", "error": type(error).__name__})
+                    raw = g.blob(record["repository"], previous["sha"])
+                    if path in current:
+                        before = api_projection(structured(raw, oldpath))
+                        changes.append({"file": path, "parent": parents[0], **contract_delta(before, current[path])})
+                    else:
+                        before, after = junit(raw), current_tests[path]
+                        comparable = before["test_identity_digest"] == after["test_identity_digest"] and before["outcomes"] == after["outcomes"]
+                        test_changes.append({"file": path, "parent": parents[0], "comparable": comparable,
+                                             "before_seconds": before["sum_case_seconds"], "after_seconds": after["sum_case_seconds"],
+                                             "scope": "tracked JUnit case-time comparison; execution environments may differ"})
+                except (ValueError, TypeError, KeyError, AttributeError, ElementTree.ParseError, yaml.YAMLError, subprocess.CalledProcessError) as error:
+                    errors.append({"file": path, "kind": category, "state": "unavailable", "error": type(error).__name__})
         except (subprocess.CalledProcessError, KeyError, ValueError) as error:
             errors.append({"kind": "api-delta", "state": "unavailable", "error": type(error).__name__})
-    return {"sarif": sarif, "api": api, "api_changes": changes, "citations": citations, "tests": tests, "localization": localization(groups), "errors": errors}
+    return {"sarif": sarif, "api": api, "api_changes": changes, "citations": citations, "tests": tests,
+            "test_changes": test_changes, "localization": localization(groups), "errors": errors}

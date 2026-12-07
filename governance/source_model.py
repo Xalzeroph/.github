@@ -130,7 +130,10 @@ def python_analysis(record):
             for symbol in result["symbols"]:
                 if digest := symbol.get("syntax_fingerprint"):
                     groups[digest].append({"file": path, "line": symbol["line"], "name": symbol["name"]})
-        except (SyntaxError, ValueError, UnicodeError, RecursionError, subprocess.CalledProcessError) as error:
+        except SyntaxError as error:
+            # A syntax failure is a complete immutable diagnostic, not a failed read.
+            rows.append({"file": path, "state": "syntax-error", "error": type(error).__name__, "line": error.lineno})
+        except (ValueError, UnicodeError, RecursionError, subprocess.CalledProcessError) as error:
             rows.append({"file": path, "state": "unavailable", "error": type(error).__name__, "line": getattr(error, "lineno", None)})
     return {"files": rows, "syntax_duplicate_groups": [items for items in groups.values() if len(items) > 1],
             "scope": "changed Python files in paginated HEAD diff; lexical symbols, syntax identity and local call candidates, not runtime binding or full dataflow"}

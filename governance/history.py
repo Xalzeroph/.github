@@ -19,8 +19,11 @@ def metrics(role, data):
         return {"open_issues": data.get("sampled_open_issues"), "open_pulls": data.get("open_pull_requests")}
     if role == "quality":
         checks = data.get("head_checks", [])
+        tests = data.get("artifact_evidence", {}).get("tests", [])
         return {"head_check_failures": sum(row["conclusion"] == "failure" for row in checks),
-                "test_paths": data.get("test_path_count")}
+                "test_paths": data.get("test_path_count"),
+                **{f"tracked_test_seconds:{row['file']}:{row['test_identity_digest']}": row["sum_case_seconds"]
+                   for row in tests if row.get("test_identity_digest")}}
     if role == "docs":
         return {"missing_local_links": len(data.get("missing_local_links", []))}
     if role == "security":

@@ -20,7 +20,10 @@ def plan(results, missing):
     for repo, role in sorted(unavailable):
         add(repo, role, "refresh-observation", {"role": role})
     for (repo, role), data in sorted(observed.items()):
-        if role == "security":
+        if role == "repository":
+            for candidate in data.get("ref_recovery_candidates", []):
+                add(repo, role, "review-deleted-branch-recovery", candidate)
+        elif role == "security":
             for advisory in data.get("advisories", []):
                 risk = add(repo, role, "review-advisory", {"advisory": advisory["id"], "severity": advisory["severity"]})
                 if (repo, "dependency") in observed:
@@ -29,6 +32,8 @@ def plan(results, missing):
             for finding in data.get("findings", []):
                 add(repo, role, "review-workflow-signal", {k: finding[k] for k in ("file", "line", "rule") if k in finding})
         elif role == "workflow":
+            for proposal in data.get("optimization_proposals", {}).get("proposals", []):
+                add(repo, role, "review-workflow-optimization", proposal)
             for run in data.get("failed_jobs", []):
                 evidence = {"run_id": run["run_id"], "head": run.get("head"), "attempt": run.get("attempt")}
                 diagnostic = add(repo, role, "investigate-failed-run", evidence)
@@ -37,6 +42,8 @@ def plan(results, missing):
                 if failures and successful[(repo, "quality")]["head"] == run.get("head"):
                     add(repo, "quality", "review-failed-checks", {"checks": sorted(failures), "run_id": run["run_id"]}, [diagnostic])
         elif role == "docs":
+            for path in data.get("unlinked_citation_files", []):
+                add(repo, role, "review-research-artifact-linkage", {"file": path})
             for document in data.get("document_structure", []):
                 if document["repairs"]:
                     add(repo, role, "propose-case-link-repair", {"file": document["file"],
@@ -48,11 +55,20 @@ def plan(results, missing):
                 if missing_keys:
                     add(repo, role, "review-locale-coverage", {"namespace": group["namespace"], "missing_keys": missing_keys})
         elif role == "code":
+            for row in data.get("python_analysis", {}).get("files", []):
+                if row.get("state") == "syntax-error":
+                    add(repo, role, "repair-python-syntax", {"file": row["file"], "line": row["line"], "head": successful[(repo, role)]["head"]})
             for change in data.get("artifact_evidence", {}).get("api_changes", []):
                 if change["removed_routes"] or change["potential_breaking_changes"]:
                     add(repo, role, "review-api-contract-change", {"file": change["file"], "parent": change["parent"],
                         "removed_routes": change["removed_routes"], "changes": change["potential_breaking_changes"]})
         elif role == "quality":
+            for delta in data.get("coverage_delta", []):
+                if delta.get("delta", 0) < 0:
+                    add(repo, role, "review-coverage-decrease", delta)
+            for delta in data.get("artifact_evidence", {}).get("test_changes", []):
+                if delta["comparable"] and delta["after_seconds"] > delta["before_seconds"]:
+                    add(repo, role, "review-tracked-test-duration-increase", delta)
             for report in data.get("artifact_evidence", {}).get("tests", []):
                 if report["outcomes"]["failed"] or report["outcomes"]["error"]:
                     add(repo, role, "review-tracked-test-failures", {"file": report["file"], "outcomes": report["outcomes"]})
@@ -61,8 +77,35 @@ def plan(results, missing):
                 if not pull["draft"] and (pull["review_decision"] in ("REVIEW_REQUIRED", "CHANGES_REQUESTED") or pull["merge_state"] in ("BLOCKED", "DIRTY")):
                     add(repo, role, "review-pull-readiness", {"number": pull["number"], "head": pull["head"],
                         "review_decision": pull["review_decision"], "merge_state": pull["merge_state"]})
-        elif role == "dependency" and data.get("competing_updaters"):
-            add(repo, role, "review-update-ownership", {"competing_updaters": True})
+        elif role == "dependency":
+            if data.get("competing_updaters"):
+                add(repo, role, "review-update-ownership", {"competing_updaters": True})
+            for diagnostic in data.get("resolution_diagnostics", []):
+                if diagnostic["unresolved"] or diagnostic["cycle_count"]:
+                    add(repo, role, "review-lock-graph-resolution", {key: diagnostic[key] for key in ("file", "ecosystem", "unresolved", "cycle_count")})
+            sbom = data.get("native_sbom", {}).get("data", {})
+            unknown = sum(sbom.get("declared_licenses", {}).get(key, 0) for key in ("NOASSERTION", "NONE"))
+            if unknown and (repo, "security") in observed:
+                inventory = add(repo, role, "review-missing-dependency-license-evidence", {"packages": unknown})
+                add(repo, "security", "review-dependency-license-evidence", {"packages": unknown}, [inventory])
+        elif role == "release":
+            candidate = data.get("since_release", {}).get("conventional_version_candidate")
+            if candidate:
+                add(repo, role, "review-release-version", {"tag": data["since_release"]["tag"], "candidate": candidate,
+                    "head": data["since_release"]["head"], "module_versions": data.get("module_version_groups", [])})
+        elif role == "deploy":
+            failures = defaultdict(list)
+            for run in observed.get((repo, "workflow"), {}).get("runs", {}).get("latest", []):
+                if run["conclusion"] in ("failure", "timed_out"):
+                    failures[run["head"]].append(run["id"])
+            for environment in data.get("environments", []):
+                if environment["state"] in ("failure", "error"):
+                    add(repo, role, "review-deployment-failure", {"deployment": environment["deployment_id"],
+                        "head": environment["sha"], "same_revision_failed_runs": sorted(failures[environment["sha"]])})
+        elif role == "project":
+            for milestone in data.get("milestones", []):
+                if milestone["overdue"]:
+                    add(repo, role, "review-overdue-milestone", {"number": milestone["number"], "due_on": milestone["due_on"]})
     by_role = defaultdict(int)
     for task in tasks.values():
         by_role[task["role"]] += 1

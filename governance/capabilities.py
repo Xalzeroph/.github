@@ -210,7 +210,19 @@ def sbom_summary(data):
 def dependency(record):
     sbom = optional_observation(
         lambda: g.api(f"repos/{record['repository']}/dependency-graph/sbom"), sbom_summary)
-    return {**record["manifest_evidence"], "locks": record["lock_evidence"]["locks"], "native_sbom": sbom, "resolved_lock_graphs": record["lock_evidence"]["graphs"]}
+    graphs = record["lock_evidence"]["graphs"]
+    diagnostics = []
+    for graph in graphs:
+        versions = defaultdict(set)
+        for node in graph["nodes"]:
+            versions[node["name"]].add(node["version"])
+        diagnostics.append({"file": graph["file"], "ecosystem": graph["ecosystem"],
+                            "multiple_versions": [{"package": name, "versions": sorted(values)}
+                                                  for name, values in sorted(versions.items()) if len(values) > 1],
+                            "unresolved": graph["unresolved"], "cycle_count": len(graph["cycles"])})
+    return {**record["manifest_evidence"], "locks": record["lock_evidence"]["locks"], "native_sbom": sbom,
+            "resolved_lock_graphs": graphs, "resolution_diagnostics": diagnostics,
+            "resolution_scope": "observed locked versions and unresolved edges; multiple versions are not necessarily conflicts"}
 
 
 def retry_plan(record, runs):
@@ -421,6 +433,10 @@ def release(record):
             lambda: g.pages(endpoint + "/attestations/" + quote(digest, safe="") + "?per_page=100", "attestations"),
             lambda rows: {"attestation_count": len(rows)})
     result["artifact_attestations"] = attestations
+    module_versions = defaultdict(list)
+    for module in result["module_versions"]:
+        module_versions[module["version"]].append(module["file"])
+    result["module_version_groups"] = [{"version": version, "files": sorted(paths)} for version, paths in sorted(module_versions.items())]
     stable = next((r for r in releases if not r["prerelease"]), None)
     if stable:
         result["since_release"] = release_delta(record, stable["tag_name"])
@@ -434,7 +450,11 @@ def docs(record):
     localization = [path for path in record["paths"] if
                     re.search(r"(?:^|/)(?:locales|i18n|l10n|translations)/", path, re.I)
                     or re.fullmatch(r"readme[._-][a-z]{2}(?:[-_][a-z]{2,4})?\.md", PurePosixPath(path).name, re.I)]
-    return {"artifact_evidence": {key: record["artifact_evidence"][key] for key in ("citations", "localization", "errors")}, "localization_paths": localization, "readmes": names["readme.md"], "citations": names["citation.cff"], "changelogs": names["changelog.md"],
+    citation_files = {row["file"] for row in record["artifact_evidence"]["citations"]}
+    research_links = [{"document": model["file"], "target": link["target"]}
+                      for model in models for link in model["links"] if link["target"] in citation_files]
+    return {"research_artifact_links": research_links, "unlinked_citation_files": sorted(citation_files - {row["target"] for row in research_links}),
+            "artifact_evidence": {key: record["artifact_evidence"][key] for key in ("citations", "localization", "errors")}, "localization_paths": localization, "readmes": names["readme.md"], "citations": names["citation.cff"], "changelogs": names["changelog.md"],
             "licenses": names["license"] + names["license.md"], "missing_local_links": missing,
             "research_signals": [signal for signal in record["signals"] if signal.startswith("research")],
             "document_structure": models,
@@ -516,6 +536,8 @@ def issue_evidence(record):
     except subprocess.CalledProcessError:
         return None
     return [{"number": item["number"], "title": item["title"], "labels": [{"name": label["name"]} for label in item.get("labels", [])],
+             "created_at": item.get("created_at"), "updated_at": item.get("updated_at"),
+             "assignee_count": len(item.get("assignees", [])),
              "milestone": {"number": item["milestone"]["number"]} if item.get("milestone") else None}
             for item in rows if "pull_request" not in item]
 
@@ -548,7 +570,14 @@ def community(record):
                       "sampled_contributions": sum(row["contributions"] for row in rows or []),
                       "scope": "first page of public contributor records"})
     discussions = discussion_evidence(record)
-    return {"discussions": discussions, "contributors": contributors, "sampled_open_issues": sum("pull_request" not in item for item in items),
+    linked = defaultdict(list)
+    for pull in record["pull_evidence"]:
+        for number in pull["closing_issues"]:
+            linked[number].append(pull["number"])
+    issue_lifecycle = [{"number": item["number"], "created_at": item["created_at"], "updated_at": item["updated_at"],
+                        "assignees": item["assignee_count"], "linked_open_pulls": sorted(linked[item["number"]])}
+                       for item in items]
+    return {"issue_lifecycle": issue_lifecycle, "discussions": discussions, "contributors": contributors, "sampled_open_issues": sum("pull_request" not in item for item in items),
             "issues": [{"number": item["number"], "milestone": (item.get("milestone") or {}).get("number")} for item in items if "pull_request" not in item],
             "label_plan": label_plan(record, items),
             "open_pull_requests": len(record["pull_evidence"]),
@@ -582,9 +611,20 @@ def repository(record):
     license_info = optional_observation(
         lambda: g.api(f"repos/{record['repository']}/license"),
         lambda data: {"path": data["path"], "spdx_id": (data.get("license") or {}).get("spdx_id")})
-    return {"activity": activity, "license": license_info, "branch_rules": rules, "metadata": record["metadata"], "engineering_practices": record["practices"],
+    existing_refs = {item["ref"] for item in refs}
+    latest_activity = {}
+    for item in activity.get("data", []):
+        reference = item["ref"]
+        old = latest_activity.get(reference)
+        if old is None or item["timestamp"] > old["timestamp"]:
+            latest_activity[reference] = item
+    recovery_candidates = [{"ref": reference, "previous_oid": item["before"], "activity_id": item["id"]}
+                           for reference, item in sorted(latest_activity.items())
+                           if reference not in existing_refs and item["activity_type"] == "branch_deletion"
+                           and item.get("before") and set(item["before"]) != {"0"}]
+    return {"ref_recovery_candidates": recovery_candidates, "activity": activity, "license": license_info, "branch_rules": rules, "metadata": record["metadata"], "engineering_practices": record["practices"],
             "project_policy_present": bool(record["config"]), "default_branch": record["default_branch"],
-            "refs": refs, "ref_scope": "Git reference inventory only; not a backup or recovery guarantee"}
+            "refs": refs, "ref_scope": "reference inventory and recent deleted-branch candidates; object reachability is not verified"}
 
 
 QUALITY = g.POLICY["quality_evidence"]
@@ -673,7 +713,7 @@ def quality(record):
         lambda data: {"state": data["state"] if data["total_count"] else "no-statuses",
                       "total_count": data["total_count"],
                       "contexts": [{"context": row["context"], "state": row["state"]} for row in data["statuses"]]})
-    return {**quality_evidence(record), "artifact_evidence": {key: record["artifact_evidence"][key] for key in ("tests", "errors")}, "head_checks": checks, "annotation_locations": annotations,
+    return {**quality_evidence(record), "artifact_evidence": {key: record["artifact_evidence"][key] for key in ("tests", "test_changes", "errors")}, "head_checks": checks, "annotation_locations": annotations,
             "document_accessibility": [{"file": d["file"], "state": d.get("state", "observed"), "images": d["images"], "empty_alt_images": d["empty_alt_images"]} for d in record["documents"]], "commit_statuses": statuses,
             "scope": "tracked reports and existing head check results; does not execute tests or infer coverage from filenames"}
 
@@ -707,7 +747,12 @@ def deploy(record):
     page_builds = (optional_observation(lambda: g.api(endpoint + "/pages/builds?per_page=100"),
         lambda rows: [{"status": item["status"], "commit": item["commit"], "duration_ms": item.get("duration"), "created_at": item["created_at"]} for item in rows])
         if record["metadata"].get("has_pages") and pages.get("data", {}).get("build_type") == "legacy" else {"state": "not-applicable"})
-    return {"page_builds": page_builds, "environment_definitions": definitions, "pages": pages, "environments": environments, "deployment_history": dict(history), "sampled_deployments": len(deployments),
+    protected = {item["name"]: item for item in definitions.get("data", [])}
+    protection = [{"environment": item["environment"], "definition_observed": item["environment"] in protected,
+                   "rule_types": protected.get(item["environment"], {}).get("protection_rule_types", []),
+                   "branch_policy": protected.get(item["environment"], {}).get("deployment_branch_policy")}
+                  for item in environments] if definitions["state"] == "observed" else []
+    return {"environment_protection_observations": protection, "page_builds": page_builds, "environment_definitions": definitions, "pages": pages, "environments": environments, "deployment_history": dict(history), "sampled_deployments": len(deployments),
             "scope": "latest deployment per environment in the most recent 100 GitHub deployments; no external monitoring"}
 
 

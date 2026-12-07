@@ -209,7 +209,7 @@
       "id": "repository.git-object-recovery-planning",
       "role": "repository",
       "name": "Git object recovery planning",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "repository.settings-change-proposal",
@@ -395,13 +395,13 @@
       "id": "quality.performance-regression",
       "role": "quality",
       "name": "performance regression",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "quality.runtime-quality-trend",
       "role": "quality",
       "name": "runtime quality trend",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "quality.native-test-coordination",
@@ -503,7 +503,7 @@
       "id": "security.license-risk-analysis",
       "role": "security",
       "name": "license risk analysis",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "security.malicious-dependency-detection",
@@ -845,7 +845,7 @@
       "id": "deploy.deployment-failure-attribution",
       "role": "deploy",
       "name": "deployment failure attribution",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "deploy.authorized-native-deployment-coordination",
@@ -863,7 +863,7 @@
       "id": "deploy.environment-protection-review",
       "role": "deploy",
       "name": "environment protection review",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "deploy.external-runtime-monitoring",
@@ -935,7 +935,7 @@
       "id": "docs.research-artifact-linkage",
       "role": "docs",
       "name": "research artifact linkage",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "docs.media-asset-analysis",
@@ -1049,7 +1049,7 @@
       "id": "community.issue-lifecycle",
       "role": "community",
       "name": "issue lifecycle",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "community.discussion-interaction",
