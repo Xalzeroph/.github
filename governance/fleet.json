@@ -9,11 +9,13 @@
       },
       "inspect": {
         "contents": "read",
-        "pull_requests": "read"
+        "pull_requests": "read",
+        "issues": "read"
       },
       "advisory": {
         "contents": "read",
-        "pull_requests": "read"
+        "pull_requests": "read",
+        "issues": "read"
       },
       "reconcile": {
         "contents": "read"
@@ -138,7 +140,8 @@
     },
     "evidence_inputs": [
       "workflow_evidence"
-    ]
+    ],
+    "immutable_evidence": true
   },
   "release": {
     "name": "Release",
@@ -199,7 +202,10 @@
         "issues": "read",
         "checks": "write"
       }
-    }
+    },
+    "evidence_inputs": [
+      "issue_evidence"
+    ]
   },
   "community": {
     "name": "Community",
@@ -220,7 +226,8 @@
       }
     },
     "evidence_inputs": [
-      "pull_evidence"
+      "pull_evidence",
+      "issue_evidence"
     ]
   }
 }

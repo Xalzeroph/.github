@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from urllib.parse import quote, quote_plus, unquote, urlencode, urlsplit
 
 import inventory as g
-from evidence import immutable
+from evidence import immutable, CURRENT, fingerprint
 from lock_model import ECOSYSTEMS as LOCK_ECOSYSTEMS, parse as parse_lock
 
 
@@ -286,6 +286,28 @@ def retry_failed(record):
     return {"submitted": submitted, "candidates": plan}
 
 
+def completed_attempt(record, run):
+    endpoint = f"repos/{record['repository']}/actions/runs/{run['id']}/attempts/{run['attempt']}/jobs?per_page=100"
+    def observe():
+        jobs = g.pages(endpoint, "jobs")
+        def duration(item):
+            start, end = item.get("started_at"), item.get("completed_at")
+            return (datetime.fromisoformat(end.replace("Z", "+00:00")) - datetime.fromisoformat(start.replace("Z", "+00:00"))).total_seconds() if start and end else None
+        rows = [{"id": job["id"], "name": job["name"], "status": job["status"], "conclusion": job["conclusion"],
+                 "duration_seconds": duration(job),
+                 "steps": [{"number": step["number"], "name": step["name"], "conclusion": step["conclusion"],
+                            "duration_seconds": duration(step)} for step in job.get("steps", [])]} for job in jobs]
+        durations = [job["duration_seconds"] for job in rows if job["duration_seconds"] is not None]
+        return {"state": "observed" if all(job["status"] == "completed" for job in rows) else "unavailable",
+                "jobs": rows, "sum_job_seconds": sum(durations), "longest_job_seconds": max(durations, default=None),
+                "outcomes": dict(Counter(job["conclusion"] for job in rows))}
+    cache = CURRENT.get()
+    if cache is None:
+        return observe()
+    key = f"{record['repository']}:completed_attempt:{run['workflow_id']}"
+    return cache.observe(key, fingerprint([run["id"], run["attempt"]]), observe)
+
+
 def workflow(record):
     repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
     result = {"runs": g.ci_status(repo), "decision": record["decision"],
@@ -304,20 +326,20 @@ def workflow(record):
                 result[name]["sample_count"] = len(data["artifacts"])
         except (subprocess.CalledProcessError, KeyError, TypeError) as error:
             result[name] = {"state": "unavailable", "error": type(error).__name__}
-    failed = []
+    failed, attempts = [], []
     for run in result["runs"]["latest"]:
-        if run["conclusion"] not in ("failure", "timed_out"):
+        if run["status"] != "completed":
             continue
-        try:
-            jobs = g.pages(endpoint + f"runs/{run['id']}/attempts/{run['attempt']}/jobs?per_page=100", "jobs")
-            failed.append({"run_id": run["id"], "workflow_id": run["workflow_id"], "head": run["head"],
-                           "attempt": run["attempt"], "jobs": [
-                               {"name": j["name"], "conclusion": j["conclusion"], "steps": [
-                                   {"name": step["name"], "number": step["number"], "conclusion": step["conclusion"]}
-                                   for step in j.get("steps", []) if step["conclusion"] in ("failure", "timed_out")]}
-                               for j in jobs if j["conclusion"] in ("failure", "timed_out")]})
-        except (subprocess.CalledProcessError, KeyError) as error:
-            failed.append({"run_id": run["id"], "state": "unavailable", "error": type(error).__name__})
+        observation = optional_observation(lambda: completed_attempt(record, run), lambda value: value)
+        attempt = {"run_id": run["id"], "workflow_id": run["workflow_id"], "head": run["head"], "attempt": run["attempt"], **observation}
+        attempts.append(attempt)
+        if run["conclusion"] in ("failure", "timed_out"):
+            data = observation.get("data", {})
+            failed.append({key: attempt[key] for key in ("run_id", "workflow_id", "head", "attempt")} |
+                          {"state": data.get("state", observation["state"]), "jobs": [
+                           {**job, "steps": [step for step in job["steps"] if step["conclusion"] in ("failure", "timed_out")]}
+                           for job in data.get("jobs", []) if job["conclusion"] in ("failure", "timed_out")]})
+    result["completed_attempts"] = attempts
     result["registry"] = optional_observation(
         lambda: g.pages(endpoint + "workflows?per_page=100", "workflows"),
         lambda rows: [{"id": row["id"], "path": row["path"], "state": row["state"]} for row in rows])
@@ -523,10 +545,23 @@ def discussion_evidence(record):
     return optional_observation(collect, lambda value: value)
 
 
+def issue_evidence(record):
+    """One shared public open-issue page, excluding PRs and bodies."""
+    try:
+        rows = g.api(f"repos/{record['repository']}/issues?state=open&per_page=100")
+    except subprocess.CalledProcessError:
+        return None
+    return [{"number": item["number"], "title": item["title"], "labels": [{"name": label["name"]} for label in item.get("labels", [])],
+             "milestone": {"number": item["milestone"]["number"]} if item.get("milestone") else None}
+            for item in rows if "pull_request" not in item]
+
+
 def community(record):
     if record["pull_evidence"] is None:
         raise ValueError("Open pull request evidence unavailable")
-    items = g.api(f"repos/{record['repository']}/issues?state=open&per_page=100")
+    items = record["issue_evidence"]
+    if items is None:
+        raise ValueError("Open issue evidence unavailable")
     inverted, titles, pairs = defaultdict(set), {}, []
     for item in items:
         if "pull_request" in item:
@@ -687,9 +722,19 @@ def project(record):
         opened, closed = item["open_issues"], item["closed_issues"]
         items.append({"number": item["number"], "open": opened, "closed": closed,
                       "due_on": due, "overdue": bool(due and opened and datetime.fromisoformat(due.replace("Z", "+00:00")) < now)})
-    return {"milestones": items, "open_work": sum(item["open"] for item in items),
+    dependencies = []
+    if record["issue_evidence"] is None:
+        raise ValueError("Open issue evidence unavailable")
+    for issue in record["issue_evidence"]:
+        number = issue["number"]
+        observation = optional_observation(
+            lambda: g.pages(f"repos/{record['repository']}/issues/{number}/dependencies/blocked_by?per_page=100"),
+            lambda rows: [{"number": row["number"], "state": row["state"]} for row in rows
+                          if row.get("repository_url") == f"https://api.github.com/repos/{record['repository']}"])
+        dependencies.append({"issue": number, **observation})
+    return {"issue_dependencies": dependencies, "milestones": items, "open_work": sum(item["open"] for item in items),
             "closed_work": sum(item["closed"] for item in items),
-            "scope": "repository milestones only; personal Projects v2 requires separate authorization"}
+            "scope": "repository milestones and same-repository dependencies from sampled open issues; personal Projects v2 requires separate authorization"}
 
 
 HANDLERS = {fn.__name__: fn for fn in (

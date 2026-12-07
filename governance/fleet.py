@@ -13,8 +13,9 @@ from uuid import uuid4
 import inventory as g
 from evidence import EvidenceCache, fingerprint
 from journal import Journal
+from history import update as update_history
 from workflow_model import workflow_evidence
-from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels, public_packages
+from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels, public_packages, issue_evidence
 
 
 ROLES = json.loads(Path(__file__).with_name("fleet.json").read_text(encoding="utf-8"))
@@ -80,7 +81,7 @@ def plan(args):
     if not eligible:
         roles = []
     cache = EvidenceCache(args.evidence_cache, args.owner)
-    provider_registry = {fn.__name__: fn for fn in (lock_evidence, pull_evidence, workflow_evidence)}
+    provider_registry = {fn.__name__: fn for fn in (lock_evidence, pull_evidence, workflow_evidence, issue_evidence)}
     required = {key for role in roles for key in ROLES[role].get("evidence_inputs", [])} if args.operation in ("inspect", "advisory") else set()
     providers = [(key, provider_registry[key]) for key in sorted(required)]
     with ThreadPoolExecutor() as pool:
@@ -94,7 +95,7 @@ def plan(args):
     cache.save()
     summary([f"- Coordinator evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses"])
     assignments = {role: [r["repository"] for r in eligible] for role in roles}
-    write(args.snapshot, {"inspection_id": uuid4().hex, "owner": args.owner, "operation": args.operation, "records": eligible if roles else [],
+    write(args.snapshot, {"inspection_id": uuid4().hex, "owner": args.owner, "operation": args.operation, "full_inspection": not args.repository and not args.role, "records": eligible if roles else [],
                           "assignments": assignments, "account": account,
                           "inventory": [{"repository": r["repository"], "state": r["state"]} for r in records]})
     matrix = {"include": [{"role": role, "credential": f"FLEET_{role.upper()}",
@@ -248,9 +249,12 @@ def report(args):
         edges.update((source, owned[target], kind) for target, kind in targets if target in owned and target != source.casefold())
     edges = sorted(edges)
     graph = object_graph(results, snapshot)
-    write(args.output, {"snapshot_id": snapshot_id, "owner": snapshot["owner"], "operation": snapshot["operation"], "account": snapshot.get("account", {}), "object_graph": graph, "inventory": inventory, "assignments": snapshot["assignments"],
+    report_data = {"snapshot_id": snapshot_id, "owner": snapshot["owner"], "operation": snapshot["operation"], "account": snapshot.get("account", {}), "object_graph": graph, "inventory": inventory, "assignments": snapshot["assignments"],
                         "results": results, "findings": findings, "missing_results": missing,
-                        "dependency_edges": [{"dependent": a, "dependency": b, "kind": kind} for a, b, kind in edges]})
+                        "dependency_edges": [{"dependent": a, "dependency": b, "kind": kind} for a, b, kind in edges]}
+    if args.history and snapshot["operation"] == "inspect" and snapshot["full_inspection"] and not missing and all(r["state"] == "completed" for r in results) and not any(r["state"] == "unavailable" for r in inventory):
+        report_data["history"] = update_history(args.history, report_data)
+    write(args.output, report_data)
     summary(["## Execution coverage",
              f"- Inventory unavailable: {sum(r['state'] == 'unavailable' for r in inventory)}",
              f"- Assigned tasks: {len(expected)}",
@@ -309,6 +313,10 @@ def object_graph(results, snapshot):
                 edge(parent, workflow, "contains")
                 edge(workflow, key, "run")
                 edge(key, node(repo, "commit", run["head"]), "executes")
+            for attempt in data.get("completed_attempts", []):
+                key = node(repo, "run", attempt["run_id"])
+                for job in attempt.get("data", {}).get("jobs", []):
+                    edge(key, node(repo, "job", job["id"]), "executes")
         elif row["role"] == "deploy":
             for environment in data.get("environment_definitions", {}).get("data", []):
                 edge(parent, node(repo, "environment", environment["name"]), "defines")
@@ -332,6 +340,10 @@ def object_graph(results, snapshot):
                 for asset in release.get("assets", []):
                     edge(key, node(repo, "release-asset", asset["id"]), "contains")
         elif row["role"] == "project":
+            for observation in data.get("issue_dependencies", []):
+                issue = node(repo, "issue", observation["issue"])
+                for dependency in observation.get("data", []):
+                    edge(issue, node(repo, "issue", dependency["number"]), "blocked-by")
             for milestone in data.get("milestones", []):
                 edge(parent, node(repo, "milestone", milestone["number"]), "contains")
     return {"nodes": list(nodes.values()),
@@ -424,6 +436,7 @@ def main():
     p.add_argument("--directory", required=True)
     p.add_argument("--snapshot", default="fleet-snapshot.json")
     p.add_argument("--output", default="fleet-summary.json")
+    p.add_argument("--history", help="Optional rolling public inspection summary")
     p.set_defaults(run=report)
     p = sub.add_parser("compare")
     p.add_argument("--before", required=True)

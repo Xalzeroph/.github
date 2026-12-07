@@ -965,7 +965,7 @@
       "id": "project.issue-dependency-graph",
       "role": "project",
       "name": "issue dependency graph",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "project.work-progress-trends",
@@ -1097,6 +1097,24 @@
       "id": "dependency.lock-graph-cycle-analysis",
       "role": "dependency",
       "name": "resolved lock graph cycle analysis",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.completed-attempt-reuse",
+      "role": "workflow",
+      "name": "completed run attempt observation reuse",
+      "state": "implemented"
+    },
+    {
+      "id": "workflow.job-step-duration-observation",
+      "role": "workflow",
+      "name": "native job and step duration observation",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.rolling-inspection-statistics",
+      "role": "coordinator",
+      "name": "bounded rolling inspection statistics",
       "state": "implemented"
     }
   ]
