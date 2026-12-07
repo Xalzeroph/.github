@@ -28,6 +28,9 @@
       },
       "draft-release": {
         "contents": "read"
+      },
+      "repair-docs": {
+        "contents": "read"
       }
     }
   },
@@ -86,7 +89,8 @@
     "immutable_evidence": true,
     "evidence_inputs": [
       "artifact_evidence",
-      "head_evidence"
+      "head_evidence",
+      "documents"
     ]
   },
   "security": {
@@ -108,7 +112,8 @@
     },
     "evidence_inputs": [
       "lock_evidence",
-      "workflow_evidence"
+      "workflow_evidence",
+      "artifact_evidence"
     ]
   },
   "dependency": {
@@ -126,7 +131,8 @@
     },
     "immutable_evidence": true,
     "evidence_inputs": [
-      "lock_evidence"
+      "lock_evidence",
+      "manifest_evidence"
     ]
   },
   "workflow": {
@@ -165,16 +171,21 @@
     "domain": "delivery",
     "operations": {
       "inspect": {
-        "contents": "read"
+        "contents": "read",
+        "attestations": "read"
       },
       "advisory": {
         "contents": "read",
-        "checks": "write"
+        "checks": "write",
+        "attestations": "read"
       },
       "draft-release": {
         "contents": "write"
       }
-    }
+    },
+    "evidence_inputs": [
+      "manifest_evidence"
+    ]
   },
   "deploy": {
     "name": "Deploy",
@@ -205,11 +216,16 @@
       "advisory": {
         "contents": "read",
         "checks": "write"
+      },
+      "repair-docs": {
+        "contents": "write",
+        "pull_requests": "write"
       }
     },
     "immutable_evidence": true,
     "evidence_inputs": [
-      "artifact_evidence"
+      "artifact_evidence",
+      "documents"
     ]
   },
   "project": {
@@ -244,7 +260,8 @@
         "discussions": "read"
       },
       "maintain": {
-        "issues": "write"
+        "issues": "write",
+        "contents": "read"
       }
     },
     "evidence_inputs": [

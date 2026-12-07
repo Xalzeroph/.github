@@ -16,19 +16,21 @@ from journal import Journal
 from history import update as update_history
 from organization import organization, schedule
 from source_model import head_evidence
+from document_model import documents
 from provenance import collect as collect_provenance
 from project_artifacts import artifact_evidence
 from maintenance_plan import plan as maintenance_proposals
-from native_maintenance import dispatch, draft_release
+from native_maintenance import dispatch, draft_release, repair_docs
 from workflow_model import workflow_evidence
-from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels, public_packages, issue_evidence
+from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels, public_packages, issue_evidence, manifest_evidence
 
 
 ROLES = json.loads(Path(__file__).with_name("fleet.json").read_text(encoding="utf-8"))
 OPERATIONS = tuple(ROLES["coordinator"]["operations"])
 WORKERS = {role: spec for role, spec in ROLES.items() if role != "coordinator"}
 MAINTENANCE = {("maintain", "workflow"): ("retry_workflow_ids", retry_failed), ("maintain", "community"): ("issue_labels", apply_labels),
-               ("dispatch", "workflow"): ("dispatch_workflow", dispatch), ("draft-release", "release"): ("release_draft_tag", draft_release)}
+               ("dispatch", "workflow"): ("dispatch_workflow", dispatch), ("draft-release", "release"): ("release_draft_tag", draft_release),
+               ("repair-docs", "docs"): ("repair_readme_case", repair_docs)}
 TARGETED = {operation for operation, role in MAINTENANCE}
 
 
@@ -92,7 +94,7 @@ def plan(args):
     assigned_names = {name for names in assignments.values() for name in names}
     eligible = [r for r in eligible if r["repository"] in assigned_names]
     cache = EvidenceCache(args.evidence_cache, args.owner)
-    provider_registry = {fn.__name__: fn for fn in (lock_evidence, pull_evidence, workflow_evidence, issue_evidence, artifact_evidence, head_evidence)}
+    provider_registry = {fn.__name__: fn for fn in (lock_evidence, pull_evidence, workflow_evidence, issue_evidence, artifact_evidence, head_evidence, documents, manifest_evidence)}
     required = defaultdict(set)
     if args.operation in ("inspect", "advisory"):
         for role, names in assignments.items():
@@ -362,8 +364,19 @@ def object_graph(results, snapshot):
                 edge(parent, key, "contains")
                 if issue["milestone"] is not None:
                     edge(key, node(repo, "milestone", issue["milestone"]), "scheduled-in")
+            for pull in data.get("pull_reviews", []):
+                key = node(repo, "pull", pull["number"])
+                edge(parent, key, "contains")
+                for number in pull["closing_issues"]:
+                    edge(key, node(repo, "issue", number), "closes")
             for discussion in data.get("discussions", {}).get("data", {}).get("items", []):
                 edge(parent, node(repo, "discussion", discussion["number"]), "contains")
+        elif row["role"] == "docs":
+            for document in data.get("document_structure", []):
+                key = node(repo, "document", document["file"])
+                edge(parent, key, "contains")
+                for link in document["links"]:
+                    edge(key, node(repo, "tracked-path", link["target"]), "links-to")
         elif row["role"] == "release":
             for release in data.get("releases", []):
                 key = node(repo, "release-tag", release["tag"])

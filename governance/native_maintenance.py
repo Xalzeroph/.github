@@ -39,3 +39,34 @@ def draft_release(record):
     })
     # Never export unpublished release IDs, links or bodies into public artifacts.
     return {"state": "draft-created", "submitted": True}
+
+
+def repair_docs(record):
+    from document_model import documents, transform
+    repo = record["repository"]
+    endpoint = f"repos/{repo}"
+    current = {"full_name": repo, "default_branch": record["default_branch"]}
+    if g.ref(current) != record["head"]:
+        return {"state": "changed", "submitted": False}
+    patches = {}
+    for document in documents(record):
+        if document["repairs"]:
+            path = document["file"]
+            patches[path] = transform(g.blob(repo, record["files"][path]), document["repairs"])
+    if not patches:
+        return {"state": "no-changes", "submitted": False}
+    branch = "engineering/docs-case/" + record["head"]
+    owner = repo.split("/", 1)[0]
+    existing = g.api(endpoint + "/pulls?state=open&head=" + quote(owner + ":" + branch, safe=""))
+    if existing:
+        return {"state": "already-proposed", "submitted": False, "pull": existing[0]["number"]}
+    # Do not overwrite a pre-existing branch or replay ambiguous writes.
+    g.api(endpoint + "/git/refs", "--method", "POST",
+          payload={"ref": "refs/heads/" + branch, "sha": record["head"]})
+    g.commit_files(repo, branch, record["head"], "docs: correct tracked link path casing", patches)
+    pull = g.api(endpoint + "/pulls", "--method", "POST", payload={
+        "title": "docs: correct tracked link path casing", "head": branch, "base": record["default_branch"],
+        "body": "Correct case-only relative README links to uniquely matching tracked paths. Review the diff before merging.",
+        "draft": True,
+    })
+    return {"state": "proposed", "submitted": True, "pull": pull["number"], "files": sorted(patches)}

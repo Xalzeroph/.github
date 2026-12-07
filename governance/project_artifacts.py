@@ -32,6 +32,8 @@ def locale_group(path):
 
 def kind(path):
     name = PurePosixPath(path).name.casefold()
+    if name.endswith(".sarif"):
+        return "sarif"
     if name in SPEC_NAMES:
         return "api"
     if name == "citation.cff":
@@ -136,11 +138,24 @@ def localization(groups):
     return output
 
 
+def sarif_summary(raw):
+    data = json.loads(raw)
+    if data.get("version") != "2.1.0":
+        raise ValueError("Unsupported SARIF version")
+    from collections import Counter
+    levels, rules = Counter(), Counter()
+    for run in data.get("runs", []):
+        for result in run.get("results", []):
+            levels[result.get("level", "unspecified")] += 1
+            rules[result.get("ruleId", "unspecified")] += 1
+    return {"results": sum(levels.values()), "levels": dict(levels), "rules": dict(rules)}
+
+
 @immutable(lambda record: record["head"])
 def artifact_evidence(record):
     import inventory as g
     import yaml
-    api, citations, tests, errors = [], [], [], []
+    api, citations, tests, errors, sarif = [], [], [], [], []
     groups = defaultdict(dict)
     for path, sha in record["files"].items():
         category = kind(path)
@@ -148,7 +163,9 @@ def artifact_evidence(record):
             continue
         try:
             raw = g.blob(record["repository"], sha)
-            if category == "api":
+            if category == "sarif":
+                sarif.append({"file": path, **sarif_summary(raw)})
+            elif category == "api":
                 api.append({"file": path, **api_projection(structured(raw, path))})
             elif category == "citation":
                 data = structured(raw, path)
@@ -182,4 +199,4 @@ def artifact_evidence(record):
                     errors.append({"file": path, "kind": "api-delta", "state": "unavailable", "error": type(error).__name__})
         except (subprocess.CalledProcessError, KeyError, ValueError) as error:
             errors.append({"kind": "api-delta", "state": "unavailable", "error": type(error).__name__})
-    return {"api": api, "api_changes": changes, "citations": citations, "tests": tests, "localization": localization(groups), "errors": errors}
+    return {"sarif": sarif, "api": api, "api_changes": changes, "citations": citations, "tests": tests, "localization": localization(groups), "errors": errors}

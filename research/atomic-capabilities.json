@@ -233,13 +233,13 @@
       "id": "repository.repository-activity-history",
       "role": "repository",
       "name": "repository activity history",
-      "state": "planned"
+      "state": "implemented"
     },
     {
       "id": "repository.license-policy-coordination",
       "role": "repository",
       "name": "license policy coordination",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "code.language-and-module-detection",
@@ -419,7 +419,7 @@
       "id": "quality.accessibility-diagnostics",
       "role": "quality",
       "name": "accessibility diagnostics",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "security.workflow-pin-analysis",
@@ -485,7 +485,7 @@
       "id": "security.sarif-diagnostics",
       "role": "security",
       "name": "SARIF diagnostics",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "security.credential-safe-secret-detection",
@@ -497,7 +497,7 @@
       "id": "security.artifact-attestation-inspection",
       "role": "security",
       "name": "artifact attestation inspection",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "security.license-risk-analysis",
@@ -707,7 +707,7 @@
       "id": "workflow.job-log-failure-attribution",
       "role": "workflow",
       "name": "job log failure attribution",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "workflow.native-dispatch-coordination",
@@ -779,7 +779,7 @@
       "id": "release.multi-module-version-coordination",
       "role": "release",
       "name": "multi-module version coordination",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "release.changelog-generation",
@@ -809,7 +809,7 @@
       "id": "release.artifact-provenance",
       "role": "release",
       "name": "artifact provenance",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "deploy.deployment-status-observation",
@@ -911,7 +911,7 @@
       "id": "docs.api-documentation-generation",
       "role": "docs",
       "name": "API documentation generation",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "docs.citation-metadata-parsing",
@@ -923,13 +923,13 @@
       "id": "docs.knowledge-graph",
       "role": "docs",
       "name": "knowledge graph",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "docs.documentation-change-proposal",
       "role": "docs",
       "name": "documentation change proposal",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "docs.research-artifact-linkage",
@@ -941,7 +941,7 @@
       "id": "docs.media-asset-analysis",
       "role": "docs",
       "name": "media asset analysis",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "project.milestone-progress",
@@ -1043,7 +1043,7 @@
       "id": "community.pr-review-coordination",
       "role": "community",
       "name": "PR review coordination",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "community.issue-lifecycle",
@@ -1067,7 +1067,7 @@
       "id": "community.issue-pr-linkage",
       "role": "community",
       "name": "issue PR linkage",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "community.native-support-workflows",

@@ -5,7 +5,7 @@ on:
       operation:
         description: Fleet operation
         type: choice
-        options: [inspect, audit, advisory, reconcile, maintain, dispatch, draft-release]
+        options: [inspect, audit, advisory, reconcile, maintain, dispatch, draft-release, repair-docs]
         default: inspect
       repository:
         description: Optional repository name
@@ -114,6 +114,7 @@ jobs:
           permission-security-events: ${{ matrix.permissions.security_events }}
           permission-vulnerability-alerts: ${{ matrix.permissions.vulnerability_alerts }}
           permission-discussions: ${{ matrix.permissions.discussions }}
+          permission-attestations: ${{ matrix.permissions.attestations }}
           permission-statuses: ${{ matrix.permissions.statuses }}
           permission-pages: ${{ matrix.permissions.pages }}
           permission-deployments: ${{ matrix.permissions.deployments }}

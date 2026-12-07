@@ -37,6 +37,10 @@ def plan(results, missing):
                 if failures and successful[(repo, "quality")]["head"] == run.get("head"):
                     add(repo, "quality", "review-failed-checks", {"checks": sorted(failures), "run_id": run["run_id"]}, [diagnostic])
         elif role == "docs":
+            for document in data.get("document_structure", []):
+                if document["repairs"]:
+                    add(repo, role, "propose-case-link-repair", {"file": document["file"],
+                        "head": successful[(repo, role)]["head"], "lines": [fix["line"] for fix in document["repairs"]]})
             for finding in data.get("missing_local_links", []):
                 add(repo, role, "repair-relative-link", finding)
             for group in data.get("artifact_evidence", {}).get("localization", []):
@@ -52,6 +56,11 @@ def plan(results, missing):
             for report in data.get("artifact_evidence", {}).get("tests", []):
                 if report["outcomes"]["failed"] or report["outcomes"]["error"]:
                     add(repo, role, "review-tracked-test-failures", {"file": report["file"], "outcomes": report["outcomes"]})
+        elif role == "community":
+            for pull in data.get("pull_reviews", []):
+                if not pull["draft"] and (pull["review_decision"] in ("REVIEW_REQUIRED", "CHANGES_REQUESTED") or pull["merge_state"] in ("BLOCKED", "DIRTY")):
+                    add(repo, role, "review-pull-readiness", {"number": pull["number"], "head": pull["head"],
+                        "review_decision": pull["review_decision"], "merge_state": pull["merge_state"]})
         elif role == "dependency" and data.get("competing_updaters"):
             add(repo, role, "review-update-ownership", {"competing_updaters": True})
     by_role = defaultdict(int)

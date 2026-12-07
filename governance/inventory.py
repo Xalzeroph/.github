@@ -42,7 +42,7 @@ WORKFLOW_DIRECTORY = PATHS["workflow_directory"] + "/"
 WORKFLOW_EXTENSIONS = tuple(PATHS["workflow_extensions"])
 
 
-def api(endpoint, *flags, payload=None):
+def api(endpoint, *flags, payload=None, raw=False):
     args = ["gh", "api", endpoint, *flags]
     if payload is not None:
         args += ["--input", "-"]
@@ -57,7 +57,7 @@ def api(endpoint, *flags, payload=None):
             capture_output=True, encoding="utf-8", check=False,
         )
         if result.returncode == 0:
-            return json.loads(result.stdout) if result.stdout else None
+            return result.stdout if raw else json.loads(result.stdout) if result.stdout else None
         transient = re.search(r"HTTP 5[0-9]{2}|connection reset|connection refused|unexpected EOF|TLS handshake timeout|i/o timeout|temporary failure|operation timed out|context deadline exceeded", result.stderr, re.I)
         if not transient or attempt + 1 == attempts:
             raise subprocess.CalledProcessError(result.returncode, args, result.stdout, result.stderr)
@@ -225,32 +225,28 @@ def resolve(record, owner, versions):
     return {"action": "unchanged" if content == record["managed"] else "update", "content": content}
 
 
-def apply(repo, record, plan):
-    if plan["action"] != "update":
-        return plan["action"]
-    # GitHub commits the file only if the branch still has the observed head.
-    payload = {
-        "query": """
-            mutation($input: CreateCommitOnBranchInput!) {
-                createCommitOnBranch(input: $input) { commit { oid } }
-            }
-        """,
-        "variables": {"input": {
-            "branch": {
-                "repositoryNameWithOwner": repo["full_name"],
-                "branchName": repo["default_branch"],
-            },
-            "expectedHeadOid": record["head"],
-            "message": {"headline": "Reconcile shared engineering workflow"},
-            "fileChanges": {"additions": [{
-                "path": MANAGED,
-                "contents": base64.b64encode(plan["content"].encode()).decode(),
-            }]},
-        }},
-    }
+def commit_files(repository, branch, expected_head, headline, additions):
+    payload = {"query": """
+        mutation($input: CreateCommitOnBranchInput!) {
+            createCommitOnBranch(input: $input) { commit { oid } }
+        }
+    """, "variables": {"input": {
+        "branch": {"repositoryNameWithOwner": repository, "branchName": branch},
+        "expectedHeadOid": expected_head, "message": {"headline": headline},
+        "fileChanges": {"additions": [{"path": path, "contents": base64.b64encode(content.encode()).decode()}
+                                     for path, content in additions.items()]},
+    }}}
     result = api("graphql", payload=payload)
     if result.get("errors") or not result.get("data", {}).get("createCommitOnBranch"):
         raise ValueError("GitHub did not commit the planned change")
+    return result["data"]["createCommitOnBranch"]["commit"]["oid"]
+
+
+def apply(repo, record, plan):
+    if plan["action"] != "update":
+        return plan["action"]
+    commit_files(repo["full_name"], repo["default_branch"], record["head"],
+                 "Reconcile shared engineering workflow", {MANAGED: plan["content"]})
     return "applied"
 
 

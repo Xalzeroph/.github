@@ -13,23 +13,12 @@ from urllib.parse import quote, quote_plus, unquote, urlencode, urlsplit
 
 import inventory as g
 from source_model import python_analysis
+from review_model import pull_evidence
+from document_model import documents
 from workflow_timing import analyze as analyze_timing
 from organization import schedule
 from evidence import immutable, CURRENT, fingerprint
 from lock_model import ECOSYSTEMS as LOCK_ECOSYSTEMS, parse as parse_lock
-
-
-def pull_evidence(record):
-    """Read open PR metadata once; paths and statistics are public observations."""
-    endpoint = f"repos/{record['repository']}/pulls"
-    try:
-        pulls = g.pages(endpoint + "?state=open&per_page=100")
-    except subprocess.CalledProcessError:
-        return None
-    return [{"number": p["number"], "head": p["head"]["sha"], "base": p["base"]["ref"],
-             "draft": p["draft"], "created_at": p["created_at"], "updated_at": p["updated_at"]}
-            for p in pulls]
-
 
 
 def code(record):
@@ -43,7 +32,8 @@ def code(record):
         changes.append({"number": pull["number"], "observed_head": pull["head"], "files": len(files),
                         "status_counts": dict(Counter(item["status"] for item in files)),
                         "additions": sum(item["additions"] for item in files), "deletions": sum(item["deletions"] for item in files),
-                        "extensions": dict(extensions), "api_file_limit_reached": len(files) == 3000})
+                        "extensions": dict(extensions), "api_file_limit_reached": len(files) == 3000,
+                        "review_decision": pull["review_decision"], "merge_state": pull["merge_state"]})
     api_specs = [p for p in record["paths"] if PurePosixPath(p).name.casefold() in
                  {"openapi.yaml", "openapi.yml", "openapi.json", "swagger.yaml", "swagger.yml", "swagger.json"} or p.endswith(".proto")]
     return {"modules": record["modules"], **record["structure"], "open_pr_diffs": changes,
@@ -65,7 +55,7 @@ def security(record):
     locked = record["lock_evidence"]["packages"]
     return {**{key: record['workflow_evidence'][key] for key in ('references', 'findings', 'unpinned')},
             "unavailable_definitions": [model["file"] for model in record["workflow_evidence"]["models"] if model.get("state") == "unavailable"],
-            "native_alert_counts": security_counts(record), "pinned_provenance": record["workflow_provenance"],
+            "native_alert_counts": security_counts(record), "tracked_sarif": record["artifact_evidence"]["sarif"], "pinned_provenance": record["workflow_provenance"],
             "advisories": advisory_matches(locked),
             "queried_versions": {ecosystem: len(packages) for ecosystem, packages in locked.items()},
             "lock_sources": record["lock_evidence"]["locks"],
@@ -141,72 +131,67 @@ def lock_evidence(record):
 GITHUB_REPOSITORY = re.compile(r"(?:https?://github\.com/|ssh://git@github\.com/|git@github\.com:|github:)([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)", re.I)
 
 
-def github_dependency_links(name, raw):
-    """Extract GitHub repository URLs only from dependency declarations, not project metadata."""
-    try:
-        if name == "package.json":
-            data = json.loads(raw)
-            values = [data.get(key, {}) for key in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies", "overrides")]
-        elif name == "pyproject.toml":
-            data = tomllib.loads(raw)
-            project = data.get("project", {})
-            tool = data.get("tool", {})
-            values = [project.get("dependencies", []), project.get("optional-dependencies", {}),
-                      data.get("dependency-groups", {}), tool.get("uv", {}).get("sources", {}),
-                      tool.get("poetry", {}).get("dependencies", {})]
-        elif name == "Cargo.toml":
-            data = tomllib.loads(raw)
-            values = [data.get(key, {}) for key in ("dependencies", "dev-dependencies", "build-dependencies")]
-            values.append(data.get("workspace", {}).get("dependencies", {}))
-        else:
-            values = [line for line in raw.splitlines() if line.strip() and not line.lstrip().startswith("#")]
-    except (ValueError, TypeError, AttributeError):
-        return set()
+def github_dependency_links(values):
+    """Extract repository links from already parsed dependency declarations."""
     links = set()
-    while values:
-        value = values.pop()
+    pending = list(values)
+    while pending:
+        value = pending.pop()
         if isinstance(value, dict):
-            values.extend(value.values())
+            pending.extend(value.values())
         elif isinstance(value, list):
-            values.extend(value)
+            pending.extend(value)
         elif isinstance(value, str):
             for owner, repo in GITHUB_REPOSITORY.findall(value):
                 links.add(f"{owner}/{repo.removesuffix('.git')}".casefold())
     return links
 
 
-@immutable(lambda record: record['head'])
+@immutable(lambda record: record["head"])
 def manifest_evidence(record):
-    manifests = []
+    manifests, versions = [], []
     repository_links = set()
     for path, sha in record["files"].items():
         name = PurePosixPath(path).name
         if name not in ("package.json", "pyproject.toml", "Cargo.toml", "requirements.txt"):
             continue
-        raw = g.blob(record["repository"], sha)
-        repository_links.update(github_dependency_links(name, raw))
         try:
+            raw = g.blob(record["repository"], sha)
+            package = {}
+            extra = []
             if name == "package.json":
                 data = json.loads(raw)
+                package = data
                 deps = {group: data.get(group, {}) for group in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies")}
+                extra = [data.get("overrides", {})]
             elif name == "pyproject.toml":
                 data = tomllib.loads(raw)
                 project = data.get("project", {})
+                tool = data.get("tool", {})
+                package = project or tool.get("poetry", {})
                 deps = {"dependencies": project.get("dependencies", []), "optional": project.get("optional-dependencies", {}),
-                        "groups": data.get("dependency-groups", {}), "poetry": data.get("tool", {}).get("poetry", {}).get("dependencies", {})}
+                        "groups": data.get("dependency-groups", {}), "poetry": tool.get("poetry", {}).get("dependencies", {})}
+                extra = [tool.get("uv", {}).get("sources", {})]
             elif name == "Cargo.toml":
                 data = tomllib.loads(raw)
+                package = data.get("package", {})
                 deps = {group: data.get(group, {}) for group in ("dependencies", "dev-dependencies", "build-dependencies")}
                 deps["workspace"] = data.get("workspace", {}).get("dependencies", {})
             else:
-                deps = {"requirement_lines": sum(bool(line.strip()) and not line.lstrip().startswith(("#", "-")) for line in raw.splitlines())}
+                lines = [line for line in raw.splitlines() if line.strip() and not line.lstrip().startswith(("#", "-"))]
+                deps = {"requirement_lines": len(lines)}
+                extra = lines
+            repository_links.update(github_dependency_links([*deps.values(), *extra]))
+            version = package.get("version")
+            if isinstance(version, str):
+                versions.append({"file": path, "package": package.get("name"), "version": version, "manifest": name})
             manifests.append({"file": path, "groups": {key: len(value) if isinstance(value, (list, dict)) else value for key, value in deps.items()}})
-        except (ValueError, TypeError, AttributeError):
-            manifests.append({"file": path, "state": "unparsed"})
+        except (ValueError, TypeError, AttributeError, KeyError, UnicodeError, subprocess.CalledProcessError) as error:
+            manifests.append({"file": path, "state": "unavailable", "error": type(error).__name__})
     files = record["files"]
     dependabot = any(path in files for path in (".github/dependabot.yml", ".github/dependabot.yaml"))
     renovate = any(path in files for path in ("renovate.json", "renovate.json5", ".github/renovate.json", ".github/renovate.json5"))
-    return {"manifests": manifests, "repository_links": sorted(repository_links),
+    return {"manifests": manifests, "repository_links": sorted(repository_links), "module_versions": versions,
             "tools": sorted({tool for module in record["modules"] for tool in module["tools"]}),
             "dependabot": dependabot, "renovate": renovate, "competing_updaters": dependabot and renovate}
 
@@ -225,7 +210,7 @@ def sbom_summary(data):
 def dependency(record):
     sbom = optional_observation(
         lambda: g.api(f"repos/{record['repository']}/dependency-graph/sbom"), sbom_summary)
-    return {**manifest_evidence(record), "locks": record["lock_evidence"]["locks"], "native_sbom": sbom, "resolved_lock_graphs": record["lock_evidence"]["graphs"]}
+    return {**record["manifest_evidence"], "locks": record["lock_evidence"]["locks"], "native_sbom": sbom, "resolved_lock_graphs": record["lock_evidence"]["graphs"]}
 
 
 def retry_plan(record, runs):
@@ -275,6 +260,27 @@ def completed_attempt(record, run):
     return cache.observe(key, fingerprint([run["id"], run["attempt"]]), observe)
 
 
+LOG_SIGNALS = {
+    "dependency_resolution": re.compile(r"resolutionimpossible|unable to resolve dependency|no matching distribution|err_pnpm|failed to select a version", re.I),
+    "test_failure": re.compile(r"assertionerror|tests? failed|failed tests?|test result: failed", re.I),
+    "compilation": re.compile(r"syntaxerror|compilation failed|cannot compile|error\[E\d+\]", re.I),
+    "resource_exhaustion": re.compile(r"out of memory|no space left on device|disk quota exceeded", re.I),
+    "network": re.compile(r"connection reset|connection refused|temporary failure in name resolution|TLS handshake timeout", re.I),
+    "timeout": re.compile(r"timed out|deadline exceeded|timeout exceeded", re.I),
+    "permission": re.compile(r"permission denied|resource not accessible by integration|HTTP 403", re.I),
+}
+
+
+def failed_log_summary(record, job):
+    if not record["authorization"].get("publish_log_diagnostics"):
+        return {"state": "not-authorized"}
+    endpoint = f"repos/{record['repository']}/actions/jobs/{job['id']}/logs"
+    return optional_observation(lambda: g.api(endpoint, raw=True),
+        lambda raw: {"categories": {name: count for name, pattern in LOG_SIGNALS.items()
+                                    if (count := sum(1 for _ in pattern.finditer(raw)))},
+                     "scope": "aggregate pattern occurrences, not causal diagnosis; no raw logs retained"})
+
+
 def workflow(record):
     repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
     result = {"runs": g.ci_status(repo), "decision": record["decision"],
@@ -304,7 +310,7 @@ def workflow(record):
             data = observation.get("data", {})
             failed.append({key: attempt[key] for key in ("run_id", "workflow_id", "head", "attempt")} |
                           {"state": data.get("state", observation["state"]), "jobs": [
-                           {**job, "steps": [step for step in job["steps"] if step["conclusion"] in ("failure", "timed_out")]}
+                           {**job, "log_diagnostics": failed_log_summary(record, job), "steps": [step for step in job["steps"] if step["conclusion"] in ("failure", "timed_out")]}
                            for job in data.get("jobs", []) if job["conclusion"] in ("failure", "timed_out")]})
     result["completed_attempts"] = attempts
     result["registry"] = optional_observation(
@@ -403,48 +409,36 @@ def release(record):
     endpoint = f"repos/{record['repository']}"
     releases = [r for r in g.api(endpoint + "/releases?per_page=10") if not r["draft"]]
     tags = g.api(endpoint + "/tags?per_page=10")
-    result = {"releases": [{"tag": r["tag_name"], "id": r["id"], "prerelease": r["prerelease"],
+    result = {"module_versions": record["manifest_evidence"]["module_versions"], "releases": [{"tag": r["tag_name"], "id": r["id"], "prerelease": r["prerelease"],
                             "assets": [{"id": asset["id"], "size": asset["size"], "downloads": asset["download_count"],
                                         "digest": asset.get("digest")} for asset in r.get("assets", [])]} for r in releases],
               "tags": [tag["name"] for tag in tags], "window": "latest ten releases and tags"}
+    attestations = {}
+    for digest in sorted({asset["digest"] for release in result["releases"] for asset in release["assets"]
+                          if isinstance(asset.get("digest"), str) and re.fullmatch(r"sha256:[a-fA-F0-9]{64}", asset["digest"])}):
+        attestations[digest] = optional_observation(
+            lambda: g.pages(endpoint + "/attestations/" + quote(digest, safe="") + "?per_page=100", "attestations"),
+            lambda rows: {"attestation_count": len(rows)})
+    result["artifact_attestations"] = attestations
     stable = next((r for r in releases if not r["prerelease"]), None)
     if stable:
         result["since_release"] = release_delta(record, stable["tag_name"])
     return result
 
 
-MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(\s*(?:<([^>\n]+)>|([^\s)]+))")
-
-
-@immutable(lambda record: record['head'])
 def docs(record):
-    files, paths = record["files"], set(record["paths"])
-    names = Counter(PurePosixPath(path).name.casefold() for path in files)
-    directories = {str(parent) for path in paths for parent in PurePosixPath(path).parents}
-    missing = []
-    for path, sha in files.items():
-        if PurePosixPath(path).name.casefold() != "readme.md":
-            continue
-        content = g.blob(record["repository"], sha)
-        for line, text in enumerate(content.splitlines(), 1):
-            for match in MARKDOWN_LINK.finditer(text):
-                target = match.group(1) or match.group(2)
-                try:
-                    parsed = urlsplit(target)
-                except ValueError:
-                    continue
-                if parsed.scheme or parsed.netloc or not parsed.path or parsed.path.startswith("/"):
-                    continue
-                resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), unquote(parsed.path)))
-                if resolved not in paths and resolved not in directories:
-                    missing.append({"file": path, "line": line})
+    names = Counter(PurePosixPath(path).name.casefold() for path in record["files"])
+    models = record["documents"]
+    missing = [item for model in models for item in model["missing"]]
     localization = [path for path in record["paths"] if
                     re.search(r"(?:^|/)(?:locales|i18n|l10n|translations)/", path, re.I)
                     or re.fullmatch(r"readme[._-][a-z]{2}(?:[-_][a-z]{2,4})?\.md", PurePosixPath(path).name, re.I)]
     return {"artifact_evidence": {key: record["artifact_evidence"][key] for key in ("citations", "localization", "errors")}, "localization_paths": localization, "readmes": names["readme.md"], "citations": names["citation.cff"], "changelogs": names["changelog.md"],
             "licenses": names["license"] + names["license.md"], "missing_local_links": missing,
             "research_signals": [signal for signal in record["signals"] if signal.startswith("research")],
-            "link_scope": "inline relative README links; generated paths and code examples may need review"}
+            "document_structure": models,
+            "api_reference": [{"file": api["file"], "operations": sorted(api["routes"])} for api in record["artifact_evidence"]["api"]],
+            "link_scope": "bounded literal inline Markdown projection; unique case repair candidates only"}
 
 
 def label_plan(record, items):
@@ -558,6 +552,7 @@ def community(record):
             "label_plan": label_plan(record, items),
             "open_pull_requests": len(record["pull_evidence"]),
             "draft_pull_requests": sum(p["draft"] for p in record["pull_evidence"]),
+            "pull_reviews": record["pull_evidence"],
             "labels": dict(Counter(label["name"] for item in items for label in item.get("labels", []))),
             "similar_issue_pairs": pairs, "window": "up to 100 open items; title similarity is advisory"}
 
@@ -578,7 +573,15 @@ def repository(record):
     rules = optional_observation(
         lambda: g.api(f"repos/{record['repository']}/rules/branches/{quote(record['default_branch'], safe='')}"),
         lambda rows: [{"type": item["type"]} for item in rows])
-    return {"branch_rules": rules, "metadata": record["metadata"], "engineering_practices": record["practices"],
+    activity = optional_observation(
+        lambda: g.api(f"repos/{record['repository']}/activity?per_page=100"),
+        lambda rows: [{"id": row["id"], "ref": row["ref"], "activity_type": row["activity_type"],
+                       "before": row.get("before"), "after": row.get("after"), "timestamp": row["timestamp"]}
+                      for row in rows])
+    license_info = optional_observation(
+        lambda: g.api(f"repos/{record['repository']}/license"),
+        lambda data: {"path": data["path"], "spdx_id": (data.get("license") or {}).get("spdx_id")})
+    return {"activity": activity, "license": license_info, "branch_rules": rules, "metadata": record["metadata"], "engineering_practices": record["practices"],
             "project_policy_present": bool(record["config"]), "default_branch": record["default_branch"],
             "refs": refs, "ref_scope": "Git reference inventory only; not a backup or recovery guarantee"}
 
@@ -669,7 +672,8 @@ def quality(record):
         lambda data: {"state": data["state"] if data["total_count"] else "no-statuses",
                       "total_count": data["total_count"],
                       "contexts": [{"context": row["context"], "state": row["state"]} for row in data["statuses"]]})
-    return {**quality_evidence(record), "artifact_evidence": {key: record["artifact_evidence"][key] for key in ("tests", "errors")}, "head_checks": checks, "annotation_locations": annotations, "commit_statuses": statuses,
+    return {**quality_evidence(record), "artifact_evidence": {key: record["artifact_evidence"][key] for key in ("tests", "errors")}, "head_checks": checks, "annotation_locations": annotations,
+            "document_accessibility": [{"file": d["file"], "state": d.get("state", "observed"), "images": d["images"], "empty_alt_images": d["empty_alt_images"]} for d in record["documents"]], "commit_statuses": statuses,
             "scope": "tracked reports and existing head check results; does not execute tests or infer coverage from filenames"}
 
 
