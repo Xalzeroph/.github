@@ -12,6 +12,7 @@ import inventory as g
 from evidence import fingerprint
 
 STATE_BRANCH = "fleet-state"
+RECOVERY_BRANCH = STATE_BRANCH + "-recovery"
 STATE_FILE = "fleet-state.json"
 INBOX_MARKER = "<!-- fleet-inbox:v1 -->"
 COMMAND = re.compile(r"/fleet inspect(?: ([A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?|\*))?(?: ([a-z]+))?")
@@ -125,12 +126,16 @@ def operation_outcomes(report):
 def update_state(previous, report, snapshot, run_url, now):
     state = dict(previous)
     state["owner"] = report["owner"]
-    state["last_run"] = {"url": run_url, "operation": report["operation"], "at": now, **counts(report)}
+    state["last_run"] = {"url": run_url, "operation": report["operation"], "at": now,
+                         "started_at": snapshot["started_at"], "source_sha": snapshot.get("source_sha"), **counts(report)}
     if report["operation"] != "inspect":
         state["last_run"]["outcomes"] = operation_outcomes(report)
     if report["operation"] != "inspect" or not snapshot["full_inspection"]:
         return state
     latest = state["last_run"]
+    prior = previous.get("latest_inspection", {})
+    if prior.get("started_at") and prior["started_at"] > snapshot["started_at"]:
+        return state
     # No raw findings, log text, source, credentials, alert locations or payloads.
     workers = {}
     for role, repositories in report["assignments"].items():
@@ -224,7 +229,7 @@ def finish_requests(repository, report, snapshot, run_url):
     event_issue = event().get("issue", {}).get("number") if os.environ.get("GITHUB_EVENT_NAME") == "issues" else None
     if not snapshot["full_inspection"] and not event_issue:
         return
-    issues = g.pages(f"repos/{repository}/issues?state=open&per_page=100")
+    issues = g.pages(f"repos/{repository}/issues?state=open&creator={owner}&per_page=100")
     inventory = {row["repository"].casefold(): row for row in report["inventory"]}
     for issue in issues:
         if "pull_request" in issue or (not snapshot["full_inspection"] and issue["number"] != event_issue):
@@ -255,77 +260,143 @@ def finish_requests(repository, report, snapshot, run_url):
             g.api(endpoint, "--method", "PATCH", payload={"state": "closed", "state_reason": "completed"})
 
 
-def read_state(repository, source_sha):
-    endpoint = f"repos/{repository}"
+def branch_head(repository, branch):
     try:
-        head = g.api(endpoint + "/git/ref/heads/" + STATE_BRANCH)["object"]["sha"]
+        return g.api(f"repos/{repository}/git/ref/heads/{branch}")["object"]["sha"]
     except subprocess.CalledProcessError as error:
         if "HTTP 404" not in error.stderr:
             raise
-        head = g.api(endpoint + "/git/refs", "--method", "POST",
-                     payload={"ref": "refs/heads/" + STATE_BRANCH, "sha": source_sha})["object"]["sha"]
+        return None
+
+
+def create_pointer(repository, branch, sha):
+    return g.api(f"repos/{repository}/git/refs", "--method", "POST",
+                 payload={"ref": "refs/heads/" + branch, "sha": sha})["object"]["sha"]
+
+
+def checkpoint(repository, head):
+    previous = branch_head(repository, RECOVERY_BRANCH)
+    if previous is None:
+        create_pointer(repository, RECOVERY_BRANCH, head)
+    elif previous != head:
+        # Never force-push or overwrite an unrelated recovery lineage.
+        g.api(f"repos/{repository}/git/refs/heads/{RECOVERY_BRANCH}", "--method", "PATCH",
+              payload={"sha": head, "force": False})
+
+
+def read_state(repository, source_sha):
+    head = branch_head(repository, STATE_BRANCH)
+    if head is None:
+        recovered = branch_head(repository, RECOVERY_BRANCH)
+        head = create_pointer(repository, STATE_BRANCH, recovered or source_sha)
     try:
-        data = g.api(endpoint + f"/contents/{STATE_FILE}?ref={head}")
+        data = g.api(f"repos/{repository}/contents/{STATE_FILE}?ref={head}")
         previous = json.loads(g.blob(repository, data["sha"]))
     except subprocess.CalledProcessError as error:
         if "HTTP 404" not in error.stderr:
             raise
         previous = {}
+    # Do not replace malformed or independently edited state with empty data.
+    if previous and previous.get("owner", "").casefold() != repository.split("/", 1)[0].casefold():
+        raise ValueError("State belongs to a different owner")
     return head, previous
 
 
-def inbox(repository):
-    for issue in g.pages(f"repos/{repository}/issues?state=all&per_page=100"):
+def inbox(repository, known=None):
+    if known:
+        try:
+            issue = g.api(f"repos/{repository}/issues/{known}")
+            if INBOX_MARKER in (issue.get("body") or "") and issue["user"]["login"] == "github-actions[bot]":
+                return issue
+        except subprocess.CalledProcessError as error:
+            if "HTTP 404" not in error.stderr:
+                raise
+    for issue in g.pages(f"repos/{repository}/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100"):
         if "pull_request" not in issue and INBOX_MARKER in (issue.get("body") or "") and issue["user"]["login"] == "github-actions[bot]":
-            if issue["state"] == "closed":
-                g.api(f"repos/{repository}/issues/{issue['number']}", "--method", "PATCH", payload={"state": "open"})
-            return issue["number"]
-    return g.api(f"repos/{repository}/issues", "--method", "POST", payload={
-        "title": "Engineering fleet — inbox", "body": "Central operational digests and exceptions. No private security details.\n\n" + INBOX_MARKER
-    })["number"]
+            return issue
+    return None
 
 
-def post_notice(repository, owner, title, body, key):
-    marker = f"<!-- fleet-notice:{fingerprint(key)[:24]} -->"
-    number = inbox(repository)
-    endpoint = f"repos/{repository}/issues/{number}/comments"
-    if not any(marker in (comment.get("body") or "") and comment["user"]["login"] == "github-actions[bot]"
-               for comment in g.pages(endpoint + "?per_page=100")):
-        g.api(endpoint, "--method", "POST", payload={"body": f"@{owner} **{title}**\n\n{body}\n\n{marker}"})
-
-
-def notify(repository, previous, state, run_url, now):
+def plan_notices(repository, previous, state, run_url, now):
+    """Persist the intended notice and its stable receipt ID with the observation."""
+    outbox = dict(previous.get("outbox", {}))
     owner = state["owner"]
     last = state["last_run"]
     links = f"[Latest run]({run_url}) · [Operations console](https://github.com/{repository}/tree/{STATE_BRANCH})"
+
+    def enqueue(title, body, key):
+        identifier = fingerprint(key)[:24]
+        outbox[identifier] = {"title": title, "body": body, "created_at": now.isoformat()}
+
     if last["operation"] not in ("inspect", "audit"):
-        post_notice(repository, owner, "Maintenance operation result",
-                    f"Operation: {last['operation']}. Assigned: {last['expected']}; worker responses: {last['completed']}. "
-                    f"Outcomes: {last.get('outcomes', {})}. A submitted operation is not proof of successful downstream execution.\n\n{links}",
-                    ["operation", run_url, os.environ.get("GITHUB_RUN_ATTEMPT", "1")])
+        enqueue("Maintenance operation result",
+                f"Operation: {last['operation']}. Assigned: {last['expected']}; worker responses: {last['completed']}. "
+                f"Outcomes: {last.get('outcomes', {})}. Submission does not establish successful downstream execution.\n\n{links}",
+                ["operation", run_url, os.environ.get("GITHUB_RUN_ATTEMPT", "1")])
+    else:
+        latest = state.get("latest_inspection")
+        if latest and latest["url"] == run_url:
+            week = now.strftime("%G-W%V")
+            notices = previous.get("notices", {})
+            failed, prior = latest["failure_signature"], notices.get("failure")
+            signals = set(state.get("project_signals", {}))
+            new_signals = signals - set(notices.get("project_signals", []))
+            kind = "inspection-incomplete" if failed and failed != prior else "inspection-recovered" if prior and not failed else None
+            if new_signals and kind is None:
+                kind = "new-project-failure"
+            if kind is None and notices.get("week") != week:
+                kind = "weekly-digest"
+            if kind:
+                enqueue(kind.replace("-", " ").capitalize(),
+                        f"Worker tasks: {latest['completed']}/{latest['expected']}; missing: {latest['missing']}; unavailable: {latest['unavailable']}; "
+                        f"inventory unavailable: {latest['inventory_unavailable']}. New public CI/deployment failure signals: {len(new_signals)}. "
+                        f"These are observations, not confirmed root causes.\n\n{links}",
+                        [kind, week, failed, prior, sorted(new_signals)])
+                state["notices"] = {"week": week, "failure": failed, "project_signals": sorted(signals)}
+    state["outbox"] = outbox
+
+
+def prepare_delivery(repository, state):
+    """Resolve native receipts once; no per-message polling or post-send state commit."""
+    if not state["outbox"]:
+        return None
+    issue = inbox(repository, state.get("inbox_issue"))
+    if issue is None:
+        # The durable outbox will be committed before a new inbox is created.
+        state.pop("inbox_issue", None)
+        return None
+    number = issue["number"]
+    state["inbox_issue"] = number
+    receipts = set()
+    for comment in g.pages(f"repos/{repository}/issues/{number}/comments?per_page=100"):
+        if comment["user"]["login"] == "github-actions[bot]":
+            receipts.update(re.findall(r"<!-- fleet-notice:([0-9a-f]{24}) -->", comment.get("body") or ""))
+    for identifier in receipts:
+        state["outbox"].pop(identifier, None)
+    return issue
+
+
+def deliver_notices(repository, state, issue):
+    pending = state["outbox"]
+    if not pending:
         return
-    latest = state.get("latest_inspection")
-    if not latest or latest["url"] != run_url:
-        return
-    week = now.strftime("%G-W%V")
-    notices = dict(previous.get("notices", {}))
-    failed, prior = latest["failure_signature"], notices.get("failure")
-    signals = set(state.get("project_signals", {}))
-    # Compare against acknowledged observations, not merely the last stored report.
-    acknowledged = set(notices.get("project_signals", []))
-    new_signals = signals - acknowledged
-    kind = "inspection-incomplete" if failed and failed != prior else "inspection-recovered" if prior and not failed else None
-    if new_signals and kind is None:
-        kind = "new-project-failure"
-    if kind is None and notices.get("week") == week:
-        return
-    kind = kind or "weekly-digest"
-    post_notice(repository, owner, kind.replace("-", " ").capitalize(),
-                f"Worker tasks: {latest['completed']}/{latest['expected']}; missing: {latest['missing']}; unavailable: {latest['unavailable']}; "
-                f"inventory unavailable: {latest['inventory_unavailable']}. New public CI/deployment failure signals: {len(new_signals)}. "
-                f"These are observations, not confirmed root causes.\n\n{links}",
-                [kind, week, failed, prior, sorted(new_signals)])
-    state["notices"] = {"week": week, "failure": failed, "project_signals": sorted(signals)}
+    if issue is None:
+        issue = g.api(f"repos/{repository}/issues", "--method", "POST", payload={
+            "title": "Engineering fleet — inbox",
+            "body": "Central operational digests and exceptions. No private security details.\n\n" + INBOX_MARKER
+        })
+    elif issue["state"] == "closed":
+        g.api(f"repos/{repository}/issues/{issue['number']}", "--method", "PATCH", payload={"state": "open"})
+    # Native comment body limit, rather than a fixed number of messages.
+    body = f"@{state['owner']} Engineering fleet update\n"
+    endpoint = f"repos/{repository}/issues/{issue['number']}/comments"
+    for identifier, item in sorted(pending.items()):
+        section = f"\n**{item['title']}**\n\n{item['body']}\n\n<!-- fleet-notice:{identifier} -->\n"
+        if len((body + section).encode("utf-8")) > 65536:
+            g.api(endpoint, "--method", "POST", payload={"body": body})
+            body = f"@{state['owner']} Engineering fleet update\n"
+        body += section
+    g.api(endpoint, "--method", "POST", payload={"body": body})
 
 
 def publish(args):
@@ -336,15 +407,30 @@ def publish(args):
         raise ValueError("Control surface must be the owner's central repository")
     run_url = f"https://github.com/{repository}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     now = utc()
-    head, previous = read_state(repository, os.environ["GITHUB_SHA"])
+    source = snapshot.get("source_sha") or os.environ["GITHUB_SHA"]
+    central = g.api(f"repos/{repository}")
+    if g.ref(central) != source:
+        print("Central default branch changed; obsolete report will not replace the control surface")
+        return
+    head, previous = read_state(repository, source)
+    if previous.get("latest_inspection", {}).get("started_at", "") > snapshot["started_at"]:
+        print("Obsolete inspection; newer state retained")
+        return
     state = update_state(previous, report, snapshot, run_url, now.isoformat())
-    # Persist first, so a notification failure never loses the inspection result.
+    plan_notices(repository, previous, state, run_url, now)
+    # Receipt lookup is a read; if temporarily unavailable, keep the durable
+    # pending messages and do not attempt an unverified duplicate delivery.
+    delivery_available = True
+    try:
+        issue = prepare_delivery(repository, state)
+    except subprocess.CalledProcessError:
+        issue = None
+        delivery_available = False
     head = g.commit_files(repository, STATE_BRANCH, head, "Update fleet operations state",
                           {"README.md": dashboard(state), STATE_FILE: json.dumps(state, ensure_ascii=True, indent=2) + "\n"})
-    notify(repository, previous, state, run_url, now)
-    if state.get("notices") != previous.get("notices"):
-        g.commit_files(repository, STATE_BRANCH, head, "Record fleet notification receipt",
-                       {STATE_FILE: json.dumps(state, ensure_ascii=True, indent=2) + "\n"})
+    checkpoint(repository, head)
+    if delivery_available:
+        deliver_notices(repository, state, issue)
     finish_requests(repository, report, snapshot, run_url)
     print("Operations console:", f"https://github.com/{repository}/tree/{STATE_BRANCH}")
 

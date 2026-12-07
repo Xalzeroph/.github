@@ -1,0 +1,132 @@
+"""Single-process GitHub CLI request authority with rate feedback and read coalescing."""
+
+from concurrent.futures import Future
+from collections import Counter
+from threading import Condition, Lock
+from time import monotonic, time, sleep
+import json
+import os
+import re
+import subprocess
+
+TRANSIENT = re.compile(r"HTTP 5[0-9]{2}|connection reset|connection refused|unexpected EOF|TLS handshake timeout|i/o timeout|temporary failure|operation timed out|context deadline exceeded|server closed abruptly", re.I)
+LIMITED = re.compile(r"secondary rate limit|API rate limit exceeded|HTTP 429|abuse detection", re.I)
+
+
+class Transport:
+    def __init__(self):
+        self.condition = Condition()
+        self.flights = {}
+        self.active = 0
+        self.limit = 1
+        self.latency = None
+        self.budget = {}
+        self.blocked = None
+        self.writes = Lock()
+        self.next_write = 0.0
+        self.stats = Counter()
+
+    def admit(self, args):
+        with self.condition:
+            while self.active >= self.limit and not self.blocked:
+                self.condition.wait()
+            if self.blocked:
+                self.stats["deferred"] += 1
+                raise subprocess.CalledProcessError(1, args, "", self.blocked)
+            self.active += 1
+
+    def feedback(self, elapsed, headers, error):
+        with self.condition:
+            self.active -= 1
+            self.stats["requests"] += 1
+            self.latency = elapsed if self.latency is None else (self.latency + elapsed) / 2
+            remaining, reset = headers.get("x-ratelimit-remaining"), headers.get("x-ratelimit-reset")
+            if remaining is not None and reset is not None:
+                self.budget[headers.get("x-ratelimit-resource", "core")] = (int(remaining), int(reset))
+            if LIMITED.search(error) or headers.get("retry-after") or remaining == "0":
+                # Do not consume more API budget in this invocation. A future
+                # scheduled run may resume after the server's stated reset.
+                self.blocked = "GitHub rate limit: deferred; retry-after=" + headers.get("retry-after", "unspecified") + "; reset=" + str(reset)
+                self.stats["rate_stops"] += 1
+            elif error and TRANSIENT.search(error):
+                self.limit = max(1, self.limit // 2)
+                self.stats["transient"] += 1
+            elif not error and self.budget:
+                rates = [n / max(1, t - time()) for n, t in self.budget.values() if t > time()]
+                if rates:
+                    # The observed sustainable rate and service time determine
+                    # the window; the runtime CPU capacity is an upper bound.
+                    target = max(1, int(min(rates) * self.latency))
+                    self.limit = min(target, os.cpu_count() or 1)
+            self.condition.notify_all()
+
+    def run(self, endpoint, flags, payload, raw, read_only):
+        args = ["gh", "api", endpoint, *flags]
+        if payload is not None:
+            args += ["--input", "-"]
+        # --include is intentionally not combined with slurp/jq or log streams.
+        headers_enabled = not raw and not any(flag in flags for flag in ("--paginate", "--slurp", "--jq"))
+        if headers_enabled:
+            args.append("--include")
+        attempts = 2 if read_only else 1
+        for attempt in range(attempts):
+            self.admit(args)
+            start = monotonic()
+            headers = {}
+            error = ""
+            try:
+                result = subprocess.run(args, input=json.dumps(payload) if payload is not None else None,
+                                        capture_output=True, encoding="utf-8", check=False)
+                body = result.stdout
+                if headers_enabled and body.startswith("HTTP/"):
+                    head, separator, rest = body.partition("\n\n")
+                    if separator:
+                        headers = {k.strip().lower(): v.strip() for line in head.splitlines()[1:]
+                                   if ":" in line for k, v in [line.split(":", 1)]}
+                        body = rest
+                error = result.stderr if result.returncode else ""
+                if result.returncode == 0:
+                    return body if raw else json.loads(body) if body.strip() else None
+                if not read_only or not TRANSIENT.search(error) or attempt + 1 == attempts:
+                    raise subprocess.CalledProcessError(result.returncode, args, body, error)
+            except OSError as exc:
+                error = str(exc)
+                raise subprocess.CalledProcessError(1, args, "", error) from exc
+            finally:
+                self.feedback(monotonic() - start, headers, error)
+
+    def call(self, endpoint, *flags, payload=None, raw=False):
+        read_only = (payload is None and "--method" not in flags) or (
+            endpoint == "graphql" and payload is not None and payload.get("query", "").lstrip().startswith("query"))
+        if not read_only:
+            with self.writes:
+                # GitHub recommends at least one second between mutative requests.
+                sleep(max(0.0, self.next_write - monotonic()))
+                try:
+                    return self.run(endpoint, flags, payload, raw, False)
+                finally:
+                    self.next_write = monotonic() + 1.0
+        key = (endpoint, flags, json.dumps(payload, sort_keys=True), raw)
+        with self.condition:
+            future = self.flights.get(key)
+            leader = future is None
+            if leader:
+                future = self.flights[key] = Future()
+            else:
+                self.stats["coalesced"] += 1
+        if not leader:
+            return future.result()
+        try:
+            result = self.run(endpoint, flags, payload, raw, True)
+            future.set_result(result)
+            return result
+        except BaseException as error:
+            future.set_exception(error)
+            raise
+        finally:
+            with self.condition:
+                self.flights.pop(key, None)
+
+
+TRANSPORT = Transport()
+api = TRANSPORT.call

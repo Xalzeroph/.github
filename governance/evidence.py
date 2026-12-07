@@ -2,7 +2,7 @@
 
 from collections import Counter
 from contextvars import ContextVar
-from functools import wraps
+from functools import wraps, cache
 import hashlib
 import json
 from pathlib import Path
@@ -11,6 +11,7 @@ from threading import Lock
 CURRENT = ContextVar("evidence_cache", default=None)
 
 
+@cache
 def signature():
     digest = hashlib.sha256()
     for path in sorted(Path(__file__).parent.iterdir()):

@@ -113,15 +113,28 @@ def plan(args):
     if "release" in roles and args.operation in ("inspect", "advisory"):
         account["public_packages"] = public_packages(args.owner)
     cache.save()
+    from transport import TRANSPORT
+    summary([f"- Coordinator transport: {dict(TRANSPORT.stats)}"])
     summary([f"- Coordinator evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses"])
-    write(args.snapshot, {"inspection_id": uuid4().hex, "started_at": started_at, "owner": args.owner, "operation": args.operation, "full_inspection": not args.repository and not args.role, "records": eligible if roles else [],
+    write(args.snapshot, {"inspection_id": uuid4().hex, "started_at": started_at, "source_sha": os.environ.get("GITHUB_SHA"), "owner": args.owner, "operation": args.operation, "full_inspection": not args.repository and not args.role, "records": eligible if roles else [],
                           "assignments": assignments, "account": account,
                           "inventory": [{"repository": r["repository"], "state": r["state"]} for r in records]})
-    matrix = {"include": [{"role": role, "credential": f"FLEET_{role.upper()}",
-                           "permissions": permissions(role, args.operation),
-                           "cache": ROLES[role].get("immutable_evidence", False),
-                           "repositories": ",".join(name.split("/",1)[1] for name in assignments[role])
-                           if args.operation != "inspect" else ""} for role in roles]}
+    configured = json.loads(os.environ.get("FLEET_VARIABLES", "{}"))
+    entries, public = [], []
+    for role in roles:
+        credential = f"FLEET_{role.upper()}"
+        if args.operation == "inspect" and not configured.get(credential + "_CLIENT_ID"):
+            public.append(role)
+            continue
+        entries.append({"role": role, "roles": role, "credential": credential,
+                        "permissions": permissions(role, args.operation),
+                        "cache": ROLES[role].get("immutable_evidence", False),
+                        "repositories": ",".join(name.split("/",1)[1] for name in assignments[role]) if args.operation != "inspect" else ""})
+    if public:
+        entries.append({"role": "public-inspection", "roles": " ".join(public), "credential": "",
+                        "permissions": {}, "cache": any(ROLES[role].get("immutable_evidence", False) for role in public),
+                        "repositories": ""})
+    matrix = {"include": entries}
     if not any(r["authorization"].get("publish_security_counts") for r in eligible if r["repository"] in assignments.get("security", [])):
         for entry in matrix["include"]:
             if entry["role"] == "security":
@@ -179,42 +192,61 @@ def execute(record, role, operation, slug):
 
 def work(args):
     snapshot = read(args.snapshot)
-    operation, role = snapshot["operation"], args.role
-    if operation not in ROLES[role]["operations"]:
+    operation, roles = snapshot["operation"], args.role
+    if any(operation not in ROLES[role]["operations"] for role in roles):
         raise SystemExit("Operation not assigned to this worker")
     slug = os.environ.get("FLEET_APP_SLUG")
     mutation = operation in ("advisory", "reconcile") or operation in TARGETED
-    if mutation and not (args.installed and slug):
+    if mutation and not (args.installed and slug and len(roles) == 1):
         raise SystemExit("This operation requires the worker's own installed GitHub App")
-    assigned = set(snapshot["assignments"].get(role, []))
-    records = [record for record in snapshot["records"] if record["repository"] in assigned]
+    if args.installed and len(roles) != 1:
+        raise SystemExit("An installed identity executes exactly one role")
+    if mutation and snapshot.get("source_sha"):
+        central = g.api(f"repos/{snapshot['owner']}/{g.CONTROL_PLANE}")
+        if g.ref(central) != snapshot["source_sha"]:
+            raise SystemExit("Central policy changed after planning; submit a fresh authorized operation")
+    allowed = None
     if args.installed:
         allowed = {repo["full_name"] for repo in g.repositories(snapshot["owner"], installation=True, public_only=True)}
-        records = [record for record in records if record["repository"] in allowed]
+    records = {record["repository"]: record for record in snapshot["records"]}
     cache = EvidenceCache(args.evidence_cache, snapshot["owner"])
-    journal = Journal(args.journal, snapshot, role) if args.journal and operation == "inspect" else None
-    pending = journal.pending(records) if journal else records
-    resumed = len(records) - len(pending)
-    results = {}
+    journals, results, pending = {}, {}, []
+    resumed = 0
+    for role in roles:
+        assigned = [records[name] for name in snapshot["assignments"].get(role, []) if allowed is None or name in allowed]
+        journal_path = Path(args.journal) if args.journal else None
+        if journal_path and len(roles) > 1:
+            journal_path = journal_path.with_name(journal_path.stem + "-" + role + journal_path.suffix)
+        journal = Journal(journal_path, snapshot, role) if journal_path and operation == "inspect" else None
+        journals[role] = journal
+        todo = journal.pending(assigned) if journal else assigned
+        resumed += len(assigned) - len(todo)
+        for record in assigned:
+            if journal and record["repository"] in journal.results:
+                results[role, record["repository"]] = journal.results[record["repository"]]
+        pending.extend((role, record) for record in todo)
     with ThreadPoolExecutor() as pool:
-        futures = {pool.submit(cache.invoke, execute, record, role, operation, slug): record for record in pending}
+        futures = {pool.submit(cache.invoke, execute, record, role, operation, slug): role for role, record in pending}
         for future in as_completed(futures):
+            role = futures[future]
             result = future.result()
-            if journal:
+            if journal := journals[role]:
                 journal.append(result)
-            results[result["repository"]] = result
-    if journal:
-        results = journal.results
-    results = [results[record["repository"]] for record in records]
+            results[role, result["repository"]] = result
     snapshot_id = fingerprint(snapshot)
-    for result in results:
+    rows = [results[key] for key in sorted(results)]
+    for result in rows:
         result["snapshot_id"] = snapshot_id
     cache.save()
-    write(args.report, results)
-    summary([f"## {ROLES[role]['name']}", f"- Identity: {slug or 'read-only public analysis (no worker App)'}",
-             f"- Evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses", f"- Resumed tasks: {resumed}",
-             *[f"- {state}: {count}" for state, count in sorted(Counter(r["state"] for r in results).items())]])
-    if any(r["state"] != "completed" for r in results):
+    write(args.report, rows)
+    from transport import TRANSPORT
+    summary([f"## {', '.join(ROLES[role]['name'] for role in roles)}",
+             f"- Identity: {slug or 'read-only public analysis (no worker App)'}",
+             f"- Evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses",
+             f"- Resumed tasks: {resumed}",
+             f"- Transport: {dict(TRANSPORT.stats)}",
+             *[f"- {state}: {count}" for state, count in sorted(Counter(r["state"] for r in rows).items())]])
+    if any(r["state"] != "completed" for r in rows):
         raise SystemExit(1)
 
 
@@ -487,7 +519,7 @@ def main():
     p.add_argument("--evidence-cache", help="Public immutable observation cache")
     p.set_defaults(run=plan)
     p = sub.add_parser("work")
-    p.add_argument("--role", choices=HANDLERS, required=True)
+    p.add_argument("--role", choices=HANDLERS, nargs="+", required=True)
     p.add_argument("--installed", action="store_true")
     p.add_argument("--snapshot", default="fleet-snapshot.json")
     p.add_argument("--report", default="fleet-report.json")

@@ -42,26 +42,7 @@ WORKFLOW_DIRECTORY = PATHS["workflow_directory"] + "/"
 WORKFLOW_EXTENSIONS = tuple(PATHS["workflow_extensions"])
 
 
-def api(endpoint, *flags, payload=None, raw=False):
-    args = ["gh", "api", endpoint, *flags]
-    if payload is not None:
-        args += ["--input", "-"]
-    read_only = (payload is None and "--method" not in flags) or (
-        endpoint == "graphql" and payload is not None and payload.get("query", "").lstrip().startswith("query")
-    )
-    # A lost response to a mutation is ambiguous; retry only transient read errors.
-    attempts = 2 if read_only else 1
-    for attempt in range(attempts):
-        result = subprocess.run(
-            args, input=json.dumps(payload) if payload is not None else None,
-            capture_output=True, encoding="utf-8", check=False,
-        )
-        if result.returncode == 0:
-            return result.stdout if raw else json.loads(result.stdout) if result.stdout else None
-        transient = re.search(r"HTTP 5[0-9]{2}|connection reset|connection refused|unexpected EOF|TLS handshake timeout|i/o timeout|temporary failure|operation timed out|context deadline exceeded", result.stderr, re.I)
-        if not transient or attempt + 1 == attempts:
-            raise subprocess.CalledProcessError(result.returncode, args, result.stdout, result.stderr)
-
+from transport import api
 
 
 def pages(endpoint, key=None):
@@ -144,6 +125,31 @@ def discover(entries):
     }
 
 
+def observe_heads(repos):
+    """Batch native repository heads; fall back only for absent observations."""
+    active = [repo for repo in repos if repo["name"] != CONTROL_PLANE and not any(repo.get(flag) for flag in POLICY["excluded_repository_flags"])]
+    # GitHub connection page size is the natural native batch size.
+    query = """
+    query($ids:[ID!]!){
+      nodes(ids:$ids){... on Repository{id defaultBranchRef{name target{oid}}}}
+    }
+    """
+    for start in range(0, len(active), 100):
+        batch = active[start:start + 100]
+        ids = [repo["node_id"] for repo in batch if repo.get("node_id")]
+        if not ids:
+            continue
+        try:
+            response = api("graphql", payload={"query": query, "variables": {"ids": ids}})
+            observed = {row["id"]: row["defaultBranchRef"] for row in response.get("data", {}).get("nodes", []) if row and row.get("defaultBranchRef")}
+        except (subprocess.CalledProcessError, ValueError, TypeError, KeyError):
+            continue
+        for repo in batch:
+            head = observed.get(repo.get("node_id"))
+            if head and head["name"] == repo["default_branch"] and head.get("target"):
+                repo["_observed_head"] = head["target"]["oid"]
+
+
 def inspect(repo, cache):
     name = repo["full_name"]
     record = {"repository": name, "visibility": repo["visibility"]}
@@ -153,7 +159,7 @@ def inspect(repo, cache):
     if excluded:
         return record | {"state": "excluded", "reason": ", ".join(excluded)}
     try:
-        head = ref(repo)
+        head = repo.get("_observed_head") or ref(repo)
         old = cache.get(name)
         if old and old["head"] == head:
             return old | record | {"cached": True}
@@ -304,18 +310,24 @@ def repositories(owner, installation=False, public_only=False, target=None):
 
 def collect(owner, *, installation=False, public_only=False, target=None, workers=None, public_cache=None):
     repos = repositories(owner, installation, public_only, target)
+    observe_heads(repos)
     cache_path = Path(public_cache) if public_only and public_cache else ROOT / PATHS["cache"]
     use_cache = not public_only or bool(public_cache)
     revision = signature()
-    previous = json.loads(cache_path.read_text(encoding="utf-8")) if use_cache and cache_path.exists() else {}
+    try:
+        previous = json.loads(cache_path.read_text(encoding="utf-8")) if use_cache and cache_path.exists() else {}
+    except (OSError, ValueError):
+        previous = {}
     cache = previous.get("repos", {}) if previous.get("signature") == revision and previous.get("owner") == owner and previous.get("public_only") == public_only else {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         records = list(pool.map(lambda repo: inspect(repo, cache), repos))
     if use_cache and not target:
         cache_path.parent.mkdir(parents=True, exist_ok=True)
-        cache_path.write_text(json.dumps({"signature": revision, "owner": owner, "public_only": public_only, "repos": {
+        temporary = cache_path.with_suffix(".tmp")
+        temporary.write_text(json.dumps({"signature": revision, "owner": owner, "public_only": public_only, "repos": {
             record["repository"]: record for record in records if record["state"] == "active"
         }}, ensure_ascii=False), encoding="utf-8")
+        temporary.replace(cache_path)
     requested = {
         job.get("tool") for record in records if record["state"] == "active"
         for job in record["config"].get("quality", [])

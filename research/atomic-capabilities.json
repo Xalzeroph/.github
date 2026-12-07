@@ -119,7 +119,7 @@
       "id": "coordinator.rate-budget-adaptive-concurrency",
       "role": "coordinator",
       "name": "rate-budget adaptive concurrency",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "coordinator.historical-trends",
@@ -1152,6 +1152,30 @@
       "role": "coordinator",
       "name": "deduplicated native Issue inbox digests",
       "state": "implemented"
+    },
+    {
+      "id": "coordinator.transport-read-coalescing",
+      "role": "coordinator",
+      "name": "process-local in-flight read coalescing",
+      "state": "implemented"
+    },
+    {
+      "id": "coordinator.shared-public-execution",
+      "role": "coordinator",
+      "name": "shared public inspection executor",
+      "state": "partial"
+    },
+    {
+      "id": "coordinator.state-pointer-recovery",
+      "role": "coordinator",
+      "name": "fast-forward central state recovery pointer",
+      "state": "partial"
+    },
+    {
+      "id": "coordinator.batch-head-observation",
+      "role": "coordinator",
+      "name": "native batched repository head observation",
+      "state": "partial"
     }
   ]
 }

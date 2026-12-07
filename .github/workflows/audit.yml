@@ -24,8 +24,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ github.event_name == 'issues' && (github.event.issue.user.login != github.repository_owner || github.event.sender.login != github.repository_owner || !startsWith(github.event.issue.title, '/fleet inspect')) && format('fleet-ignored-{0}', github.run_id) || 'governance-fleet' }}
+  group: ${{ (github.ref_name != github.event.repository.default_branch || (github.event_name == 'issues' && (github.event.issue.user.login != github.repository_owner || github.event.sender.login != github.repository_owner || !startsWith(github.event.issue.title, '/fleet inspect')))) && format('fleet-ignored-{0}', github.run_id) || 'governance-fleet' }}
   cancel-in-progress: false
+  queue: max
 jobs:
   coordinator:
     if: github.ref_name == github.event.repository.default_branch && (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && github.event.sender.login == github.repository_owner && startsWith(github.event.issue.title, '/fleet inspect')))
@@ -85,6 +86,7 @@ jobs:
           OPERATION: ${{ steps.route.outputs.operation }}
           TARGET: ${{ steps.route.outputs.repository }}
           ROLE: ${{ steps.route.outputs.role }}
+          FLEET_VARIABLES: ${{ toJSON(vars) }}
         run: |
           args=(--owner "$OWNER" --operation "$OPERATION" --cache .fleet-public-cache.json --evidence-cache .fleet-coordinator-evidence.json)
           [[ -z "$TARGET" ]] || args+=(--repository "$TARGET")
@@ -103,6 +105,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      # Shared fallback token must not generate a burst across all roles.
+      max-parallel: 1
       matrix: ${{ fromJSON(needs.coordinator.outputs.matrix) }}
     name: ${{ matrix.role }}
     steps:
@@ -113,7 +117,7 @@ jobs:
         with:
           name: fleet-snapshot
       - name: Worker identity
-        if: vars[format('{0}_CLIENT_ID', matrix.credential)] != ''
+        if: matrix.credential != '' && vars[format('{0}_CLIENT_ID', matrix.credential)] != ''
         id: app
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
         with:
@@ -153,16 +157,17 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
           FLEET_APP_SLUG: ${{ steps.app.outputs.app-slug }}
           INSTALLED: ${{ steps.app.outputs.token != '' }}
-          ROLE: ${{ matrix.role }}
+          ROLES: ${{ matrix.roles }}
         run: |
-          args=(--role "$ROLE" --evidence-cache .fleet-worker-evidence.json --journal fleet-journal.jsonl)
+          read -r -a roles <<< "$ROLES"
+          args=(--role "${roles[@]}" --evidence-cache .fleet-worker-evidence.json --journal fleet-journal.jsonl)
           [[ "$INSTALLED" != true ]] || args+=(--installed)
           python governance/fleet.py work "${args[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always() && (inputs.operation == '' || inputs.operation == 'inspect')
         with:
           name: fleet-checkpoint-${{ matrix.role }}
-          path: fleet-journal.jsonl
+          path: fleet-journal*.jsonl
           retention-days: 1
           overwrite: true
           if-no-files-found: ignore
