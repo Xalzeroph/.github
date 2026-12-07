@@ -42,11 +42,11 @@ WORKFLOW_DIRECTORY = PATHS["workflow_directory"] + "/"
 WORKFLOW_EXTENSIONS = tuple(PATHS["workflow_extensions"])
 
 
-from transport import api
+from transport import api, TRANSPORT
 
 
 def pages(endpoint, key=None):
-    return [item for page in api(endpoint, "--paginate", "--slurp") for item in (page[key] if key else page)]
+    return [item for page in TRANSPORT.pages(endpoint) for item in (page[key] if key else page)]
 
 
 def ref(repo):

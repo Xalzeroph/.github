@@ -3,13 +3,77 @@
 from concurrent.futures import Future
 from collections import Counter
 from threading import Condition, Lock
-from time import monotonic, sleep
+from time import monotonic, sleep, time
+from pathlib import Path
+from datetime import timezone
+from email.utils import parsedate_to_datetime
+from urllib.parse import urlsplit
+import os
 import json
 import re
 import subprocess
 
 TRANSIENT = re.compile(r"HTTP 5[0-9]{2}|connection reset|connection refused|unexpected EOF|TLS handshake timeout|i/o timeout|temporary failure|operation timed out|context deadline exceeded|server closed abruptly", re.I)
 LIMITED = re.compile(r"secondary rate limit|rate limit exceeded|rate.limit.reached|RATE_LIMITED|HTTP 429|too many requests|abuse detection", re.I)
+
+# The state contains only rate-limit timing, never a token or API response.
+def rate_path():
+    value = os.environ.get("FLEET_RATE_STATE")
+    return Path(value) if value else None
+
+
+def run_identity():
+    return [os.environ.get("GITHUB_RUN_ID"), os.environ.get("GITHUB_RUN_ATTEMPT")]
+
+
+def rate_state():
+    path = rate_path()
+    if not path or not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def cooling(state):
+    return bool(state) and (state["until"] > time() or
+                            (state["run"][0] is not None and state["run"] == run_identity()))
+
+
+def record_rate_stop(headers):
+    now = time()
+    retry = headers.get("retry-after")
+    deadline = now + 60  # GitHub recommends at least one minute without a Retry-After.
+    if retry:
+        try:
+            deadline = max(now, now + int(retry))
+        except ValueError:
+            try:
+                stamp = parsedate_to_datetime(retry)
+                deadline = max(now, stamp.replace(tzinfo=stamp.tzinfo or timezone.utc).timestamp())
+            except (TypeError, ValueError, OverflowError):
+                pass
+    reset = headers.get("x-ratelimit-reset", "")
+    if headers.get("x-ratelimit-remaining") == "0" and reset.isdecimal():
+        deadline = max(deadline, int(reset))
+    path = rate_path()
+    if path:
+        previous = rate_state()
+        state = {"until": max(deadline, previous.get("until", 0)), "run": run_identity()}
+        temporary = path.with_suffix(".tmp")
+        temporary.write_text(json.dumps(state), encoding="utf-8")
+        temporary.replace(path)
+        path.with_suffix(".recorded").touch()
+    return deadline
+
+
+def status():
+    state = rate_state()
+    blocked = cooling(state)
+    recorded = bool(rate_path() and rate_path().with_suffix(".recorded").exists())
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+        print(f"blocked={str(blocked).lower()}", file=stream)
+        print(f"recorded={str(recorded).lower()}", file=stream)
+    if blocked:
+        print("Fleet API cooldown: defer remaining jobs until the server deadline and next run attempt.")
 
 
 class RequestError(subprocess.CalledProcessError):
@@ -27,7 +91,7 @@ class Transport:
         self.active = 0
         self.latency = None
         self.budget = {}
-        self.blocked = None
+        self.blocked = "GitHub rate limit: shared cooldown" if cooling(rate_state()) else None
         self.writes = Lock()
         self.next_write = 0.0
         self.stats = Counter()
@@ -62,11 +126,12 @@ class Transport:
                 # scheduled run may resume after the server's stated reset.
                 self.blocked = "GitHub rate limit: deferred; retry-after=" + headers.get("retry-after", "unspecified") + "; reset=" + str(reset)
                 self.stats["rate_stops"] += 1
+                record_rate_stop(headers)
             elif error and TRANSIENT.search(error):
                 self.stats["transient"] += 1
             self.condition.notify_all()
 
-    def run(self, endpoint, flags, payload, raw, read_only):
+    def run(self, endpoint, flags, payload, raw, read_only, include_headers=False):
         args = ["gh", "api", endpoint, *flags]
         if payload is not None:
             args += ["--input", "-"]
@@ -98,7 +163,7 @@ class Transport:
                         if LIMITED.search(diagnostic):
                             error = "GitHub GraphQL rate limit: " + diagnostic
                             raise RequestError(1, args, body, error)
-                    return value
+                    return (value, headers) if include_headers else value
                 if (not read_only or LIMITED.search(error) or headers.get("retry-after")
                         or headers.get("x-ratelimit-remaining") == "0"
                         or not TRANSIENT.search(error) or attempt + 1 == attempts):
@@ -111,7 +176,7 @@ class Transport:
             # Retry only ordinary transient reads, after admission-aware delay.
             sleep(max(1.0, self.latency or 0.0))
 
-    def call(self, endpoint, *flags, payload=None, raw=False):
+    def call(self, endpoint, *flags, payload=None, raw=False, include_headers=False):
         method = next((flags[index + 1].upper() for index, flag in enumerate(flags[:-1])
                        if flag in ("--method", "-X")), None)
         has_fields = any(
@@ -128,10 +193,10 @@ class Transport:
                 # GitHub recommends at least one second between mutative requests.
                 sleep(max(0.0, self.next_write - monotonic()))
                 try:
-                    return self.run(endpoint, flags, payload, raw, False)
+                    return self.run(endpoint, flags, payload, raw, False, include_headers)
                 finally:
                     self.next_write = monotonic() + 1.0
-        key = (endpoint, flags, json.dumps(payload, sort_keys=True), raw)
+        key = (endpoint, flags, json.dumps(payload, sort_keys=True), raw, include_headers)
         with self.condition:
             future = self.flights.get(key)
             leader = future is None
@@ -142,7 +207,7 @@ class Transport:
         if not leader:
             return future.result()
         try:
-            result = self.run(endpoint, flags, payload, raw, True)
+            result = self.run(endpoint, flags, payload, raw, True, include_headers)
             future.set_result(result)
             return result
         except BaseException as error:
@@ -153,5 +218,20 @@ class Transport:
                 self.flights.pop(key, None)
 
 
+    def pages(self, endpoint):
+        """Follow each REST page through the same rate-aware admission authority."""
+        while endpoint:
+            body, headers = self.call(endpoint, include_headers=True)
+            yield body
+            match = re.search(r'<([^>]+)>\s*;\s*rel="next"', headers.get("link", ""))
+            endpoint = match.group(1) if match else None
+            if endpoint and (urlsplit(endpoint).scheme != "https" or urlsplit(endpoint).netloc != "api.github.com"):
+                raise ValueError("Unexpected GitHub pagination origin")
+
+
 TRANSPORT = Transport()
 api = TRANSPORT.call
+
+
+if __name__ == "__main__":
+    status()

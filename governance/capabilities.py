@@ -46,8 +46,8 @@ def security_counts(record):
         return {"state": "not-authorized"}
     endpoint = f"repos/{record['repository']}"
     return {name: optional_observation(
-        lambda: g.api(endpoint + suffix + "?state=open&per_page=100", "--paginate", "--slurp",
-                      "--jq", "map(length) | add // 0"), lambda count: {"open": count})
+        lambda: sum(len(page) for page in g.TRANSPORT.pages(endpoint + suffix + "?state=open&per_page=100")),
+        lambda count: {"open": count})
         for name, suffix in (("code_scanning", "/code-scanning/alerts"), ("dependabot", "/dependabot/alerts"))}
 
 

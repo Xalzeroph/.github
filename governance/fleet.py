@@ -183,6 +183,9 @@ def execute(record, role, operation, slug):
             if operation == "advisory" and role in record["authorization"].get("advisory_checks", []):
                 publish(record, role, result["result"], slug)
                 result["published"] = True
+        if g.TRANSPORT.blocked:
+            result = {"repository": record["repository"],
+                      "head": record["head"], "role": role, "state": "unavailable", "error": "RateLimited"}
     except (subprocess.CalledProcessError, ValueError, KeyError, UnicodeError, TypeError) as error:
         result["state"] = "unavailable"
         # No raw response or manifest data in the public report.
@@ -202,7 +205,8 @@ def work(args):
     if args.installed and len(roles) != 1:
         raise SystemExit("An installed identity executes exactly one role")
     if mutation and snapshot.get("source_sha"):
-        central = g.api(f"repos/{snapshot['owner']}/{g.CONTROL_PLANE}")
+        central = {"full_name": f"{snapshot['owner']}/{g.CONTROL_PLANE}",
+                   "default_branch": os.environ["GITHUB_REF_NAME"]}
         if g.ref(central) != snapshot["source_sha"]:
             raise SystemExit("Central policy changed after planning; submit a fresh authorized operation")
     allowed = None
@@ -246,7 +250,7 @@ def work(args):
              f"- Resumed tasks: {resumed}",
              f"- Transport: {dict(TRANSPORT.stats)}",
              *[f"- {state}: {count}" for state, count in sorted(Counter(r["state"] for r in rows).items())]])
-    if any(r["state"] != "completed" for r in rows):
+    if TRANSPORT.blocked or any(r["state"] != "completed" for r in rows):
         raise SystemExit(1)
 
 

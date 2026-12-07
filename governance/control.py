@@ -154,7 +154,7 @@ def update_state(previous, report, snapshot, run_url, now):
     completed_by_role = Counter(row["role"] for row in report["results"] if row["state"] == "completed")
     workers = {role: {"assigned": len(repositories), "completed": completed_by_role[role]}
                for role, repositories in report["assignments"].items()}
-    if not latest["failure_signature"]:
+    if not latest["failure_signature"] and (prior.get("url") != run_url or prior.get("failure_signature")):
         state["history"] = accumulate(previous.get("history", {}).get("series", {}), report, now)
     previous_tasks = previous.get("proposals", {})
     visible = {row["repository"] for row in report["inventory"] if row["state"] == "active"}
@@ -331,7 +331,9 @@ def read_state(repository, source_sha):
             raise ValueError("State and recovery refs have diverged; refusing to discard either lineage")
     try:
         data = g.api(f"repos/{repository}/contents/{STATE_FILE}?ref={head}")
-        previous = json.loads(g.blob(repository, data["sha"]))
+        previous = json.loads(g.base64.b64decode(data["content"]).decode("utf-8")
+                              if data.get("encoding") == "base64" and data.get("content")
+                              else g.blob(repository, data["sha"]))
     except subprocess.CalledProcessError as error:
         if "HTTP 404" not in error.stderr:
             raise
