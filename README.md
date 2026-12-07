@@ -74,3 +74,7 @@ Projects need no governance adapter or configuration for read-only observation. 
 `python governance/fleet.py coverage` summarizes the working atomic capability registry, with distinct implemented, partial, planned, conditional and limited states. The count is a development inventory rather than a claim of total Marketplace parity.
 
 Use `fleet.py work --journal <path>` for same-snapshot read-only recovery and `fleet.py compare --before <report> --after <report>` for observation differences. Project-native execution remains independent.
+
+## Engineering documentation
+
+[Architecture](docs/ARCHITECTURE.md) · [Automation](docs/AUTOMATION.md) · [Policies](docs/POLICIES.md) · [Operations](docs/OPERATIONS.md) · [Performance](docs/PERFORMANCE.md) · [Development](docs/DEVELOPMENT.md) · [Licensing](THIRD_PARTY_NOTICES.md)

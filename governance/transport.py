@@ -106,7 +106,14 @@ class Transport:
     def call(self, endpoint, *flags, payload=None, raw=False):
         method = next((flags[index + 1].upper() for index, flag in enumerate(flags[:-1])
                        if flag in ("--method", "-X")), None)
-        read_only = (payload is None and method in (None, "GET", "HEAD")) or (
+        has_fields = any(
+            flag in ("--field", "-F", "--raw-field", "-f") or
+            flag.startswith(("--field=", "--raw-field="))
+            for flag in flags
+        )
+        read_only = (payload is None and (
+            method in ("GET", "HEAD") or (method is None and not has_fields)
+        )) or (
             endpoint == "graphql" and payload is not None and payload.get("query", "").lstrip().startswith("query"))
         if not read_only:
             with self.writes:
