@@ -1,0 +1,41 @@
+{
+  "listings": {
+    "20269": {
+      "id": 20269,
+      "slug": "aceiss-for-github",
+      "categories": [
+        "reporting",
+        "security"
+      ],
+      "role_hints": [
+        "community",
+        "coordinator",
+        "deploy",
+        "security"
+      ],
+      "public_source": null,
+      "has_documentation_link": false,
+      "observed_at": "2026-12-07T04:20:24.591722+00:00",
+      "state": "listing-detail-observed"
+    },
+    "22642": {
+      "id": 22642,
+      "slug": "api-craftpro",
+      "categories": [
+        "api-management",
+        "continuous-integration"
+      ],
+      "role_hints": [
+        "code",
+        "deploy",
+        "quality",
+        "workflow"
+      ],
+      "public_source": null,
+      "has_documentation_link": true,
+      "observed_at": "2026-12-07T04:20:26.372139+00:00",
+      "state": "listing-detail-observed"
+    }
+  },
+  "scope": "Official listing category and detail-derived role hints, not verified individual features or source review."
+}

@@ -14,6 +14,7 @@ from urllib.parse import quote
 
 from practices import Evidence, recommend
 from evidence import signature
+from project_artifacts import kind as artifact_kind
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -168,6 +169,7 @@ def inspect(repo, cache):
             "paths": sorted(blobs),
             "files": {path: sha for path, sha in blobs.items() if (
                 path.startswith(WORKFLOW_DIRECTORY) and path.endswith(WORKFLOW_EXTENSIONS) or PurePosixPath(path).name in POLICY["manifests"]
+                or artifact_kind(path)
                 or PurePosixPath(path).name in LOCK_FILES
                 or PurePosixPath(path).name.casefold() in {"readme.md", "citation.cff", "changelog.md", "license", "license.md", "security.md", "coverage.xml", "coverage.json", "coverage-summary.json", "lcov.info"}
                 or path in {".github/dependabot.yml", ".github/dependabot.yaml", "renovate.json", "renovate.json5", ".github/renovate.json", ".github/renovate.json5"}

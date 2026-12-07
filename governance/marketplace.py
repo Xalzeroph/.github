@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import re
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 
@@ -32,7 +32,8 @@ PATTERNS = {name: re.compile(pattern, re.I) for name, pattern in RULES.items()}
 
 
 class EmbeddedData(HTMLParser):
-    def __init__(self):
+    def __init__(self, required=("searchResults", "categories")):
+        self.required = required
         super().__init__(convert_charrefs=False)
         self.collect = False
         self.parts = []
@@ -54,7 +55,7 @@ class EmbeddedData(HTMLParser):
             payload = json.loads("".join(self.parts)).get("payload", {})
         except (ValueError, AttributeError):
             return
-        if "searchResults" in payload and "categories" in payload:
+        if all(key in payload for key in self.required):
             self.payload = payload
 
 
@@ -85,7 +86,63 @@ def save(path, value):
     temp.replace(path)
 
 
+def detail(row, category_roles):
+    url = ORIGIN + "/" + row["slug"]
+    with urlopen(Request(url, headers={"User-Agent": "MarketplaceResearch/1.0"}), timeout=30) as response:
+        parser = EmbeddedData(("listing",))
+        parser.feed(response.read().decode("utf-8"))
+    if parser.payload is None:
+        raise ValueError("Marketplace listing detail unavailable")
+    listing = parser.payload["listing"]
+    if listing["id"] != row["id"]:
+        raise ValueError("Listing identity changed")
+    categories = sorted(item["slug"] for item in listing.get("categories", []))
+    description = " ".join(str(listing.get(key) or "") for key in ("name", "shortDescription", "extendedDescription", "fullDescription"))
+    hints = {role for role, pattern in PATTERNS.items() if pattern.search(description)}
+    hints.update(category_roles[category] for category in categories if category in category_roles)
+    source = listing.get("repositoryUrl")
+    if source:
+        parsed = urlsplit(source)
+        if parsed.scheme != "https" or parsed.netloc != "github.com" or listing.get("repositoryVisibility") != "public":
+            source = None
+    return {"id": row["id"], "slug": row["slug"], "categories": categories, "role_hints": sorted(hints),
+            "public_source": source, "has_documentation_link": bool(listing.get("documentationUrl")),
+            "observed_at": datetime.now(timezone.utc).isoformat(), "state": "listing-detail-observed"}
+
+
+def details(args):
+    catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
+    category_roles = {item["category"]: item["owner"] for item in json.loads(args.category_map.read_text(encoding="utf-8"))}
+    saved = json.loads(args.output.read_text(encoding="utf-8")) if args.output.exists() else {"listings": {}}
+    records = saved["listings"]
+    pending = sorted((row for row in catalog["listings"] if str(row["id"]) not in records),
+                     key=lambda row: (bool(row["role_hints"]), not row["verified_owner"], row["slug"]))
+    for row in pending[:args.limit]:
+        try:
+            observation = detail(row, category_roles)
+        except HTTPError as error:
+            print(f"{row['slug']}: HTTP {error.code}; stopped", flush=True)
+            break
+        except (OSError, ValueError, KeyError) as error:
+            print(f"{row['slug']}: {type(error).__name__}; stopped", flush=True)
+            break
+        records[str(row["id"])] = observation
+        saved["scope"] = "Official listing category and detail-derived role hints, not verified individual features or source review."
+        save(args.output, saved)
+        print(row["slug"], observation["categories"], observation["role_hints"], flush=True)
+    print("Detailed listings:", len(records), "/", catalog["unique_listings"], flush=True)
+
+
 def main():
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "details":
+        parser = argparse.ArgumentParser(description="Resumable official Marketplace detail research")
+        parser.add_argument("--catalog", type=Path, required=True)
+        parser.add_argument("--category-map", type=Path, required=True)
+        parser.add_argument("--output", type=Path, required=True)
+        parser.add_argument("--limit", type=int, default=12)
+        details(parser.parse_args(sys.argv[2:]))
+        return
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

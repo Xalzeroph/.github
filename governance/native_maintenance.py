@@ -1,0 +1,41 @@
+"""Explicitly authorized native maintenance, separate from observation and replay."""
+
+from urllib.parse import quote
+
+import inventory as g
+
+
+def dispatch(record):
+    spec = record["authorization"]["maintenance"]["dispatch_workflow"]
+    identifier = int(spec["id"])
+    endpoint = f"repos/{record['repository']}/actions/workflows/{identifier}"
+    repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
+    definition = g.api(endpoint)
+    model = next((row for row in record["workflow_evidence"]["models"] if row["file"] == definition["path"]), None)
+    if not model or "workflow_dispatch" not in model.get("events", []) or definition["state"] != "active":
+        return {"state": "unavailable-native-dispatch", "submitted": False}
+    inputs = spec.get("inputs", {})
+    schema = model["dispatch_inputs"]
+    if set(inputs) - schema.keys() or any(info["required"] and not info["has_default"] and key not in inputs for key, info in schema.items()):
+        raise ValueError("Native workflow input declaration does not match authorization")
+    if g.ref(repo) != record["head"]:
+        return {"state": "changed", "submitted": False}
+    g.api(endpoint + "/dispatches", "--method", "POST", payload={"ref": record["default_branch"], "inputs": inputs})
+    return {"state": "submitted", "submitted": True, "workflow_id": identifier}
+
+
+def draft_release(record):
+    tag = record["authorization"]["maintenance"]["release_draft_tag"]
+    endpoint = f"repos/{record['repository']}"
+    # Existing tags only: this operation neither creates a Git tag nor publishes a release.
+    reference = g.api(endpoint + "/git/ref/tags/" + quote(tag, safe=""))
+    if reference["ref"] != "refs/tags/" + tag:
+        raise ValueError("Tag not found")
+    releases = g.pages(endpoint + "/releases?per_page=100")
+    if any(item["tag_name"] == tag for item in releases):
+        return {"state": "already-exists", "submitted": False}
+    g.api(endpoint + "/releases", "--method", "POST", payload={
+        "tag_name": tag, "draft": True, "generate_release_notes": True,
+    })
+    # Never export unpublished release IDs, links or bodies into public artifacts.
+    return {"state": "draft-created", "submitted": True}

@@ -143,7 +143,7 @@
       "id": "coordinator.cross-role-maintenance-planning",
       "role": "coordinator",
       "name": "cross-role maintenance planning",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "coordinator.app-token-identity-verification",
@@ -317,7 +317,7 @@
       "id": "code.api-contract-comparison",
       "role": "code",
       "name": "API contract comparison",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "code.source-transformation",
@@ -383,7 +383,7 @@
       "id": "quality.junit-result-ingestion",
       "role": "quality",
       "name": "JUnit result ingestion",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "quality.coverage-delta",
@@ -713,7 +713,7 @@
       "id": "workflow.native-dispatch-coordination",
       "role": "workflow",
       "name": "native dispatch coordination",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "workflow.runner-resource-trend",
@@ -791,7 +791,7 @@
       "id": "release.release-draft-management",
       "role": "release",
       "name": "release draft management",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "release.release-pr-lifecycle",
@@ -905,7 +905,7 @@
       "id": "docs.localization-key-alignment",
       "role": "docs",
       "name": "localization key alignment",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "docs.api-documentation-generation",
@@ -917,7 +917,7 @@
       "id": "docs.citation-metadata-parsing",
       "role": "docs",
       "name": "citation metadata parsing",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "docs.knowledge-graph",

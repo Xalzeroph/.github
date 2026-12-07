@@ -14,6 +14,9 @@ import inventory as g
 from evidence import EvidenceCache, fingerprint
 from journal import Journal
 from history import update as update_history
+from project_artifacts import artifact_evidence
+from maintenance_plan import plan as maintenance_proposals
+from native_maintenance import dispatch, draft_release
 from workflow_model import workflow_evidence
 from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels, public_packages, issue_evidence
 
@@ -21,7 +24,9 @@ from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, a
 ROLES = json.loads(Path(__file__).with_name("fleet.json").read_text(encoding="utf-8"))
 OPERATIONS = tuple(ROLES["coordinator"]["operations"])
 WORKERS = {role: spec for role, spec in ROLES.items() if role != "coordinator"}
-MAINTENANCE = {"workflow": ("retry_workflow_ids", retry_failed), "community": ("issue_labels", apply_labels)}
+MAINTENANCE = {("maintain", "workflow"): ("retry_workflow_ids", retry_failed), ("maintain", "community"): ("issue_labels", apply_labels),
+               ("dispatch", "workflow"): ("dispatch_workflow", dispatch), ("draft-release", "release"): ("release_draft_tag", draft_release)}
+TARGETED = {operation for operation, role in MAINTENANCE}
 
 
 def permissions(role, operation):
@@ -62,7 +67,7 @@ def summary(lines):
 
 
 def plan(args):
-    if args.operation == "maintain" and (not args.repository or args.role not in MAINTENANCE):
+    if args.operation in TARGETED and (not args.repository or (args.operation, args.role) not in MAINTENANCE):
         raise SystemExit("Maintenance requires one explicit repository and an implemented worker role")
     records = g.collect(args.owner, installation=args.installed, public_only=True, target=args.repository, public_cache=args.cache)
     active = [r for r in records if r["state"] == "active"]
@@ -75,14 +80,16 @@ def plan(args):
         eligible = [r for r in active if r["authorization"].get("advisory_checks") is True]
     elif args.operation == "reconcile":
         eligible = [r for r in active if r["decision"] == "update"]
-    elif args.operation == "maintain":
-        setting, _ = MAINTENANCE[args.role]
+    elif args.operation in TARGETED:
+        setting, _ = MAINTENANCE[args.operation, args.role]
         eligible = [r for r in active if r["authorization"].get("maintenance", {}).get(setting)]
     if not eligible:
         roles = []
     cache = EvidenceCache(args.evidence_cache, args.owner)
-    provider_registry = {fn.__name__: fn for fn in (lock_evidence, pull_evidence, workflow_evidence, issue_evidence)}
+    provider_registry = {fn.__name__: fn for fn in (lock_evidence, pull_evidence, workflow_evidence, issue_evidence, artifact_evidence)}
     required = {key for role in roles for key in ROLES[role].get("evidence_inputs", [])} if args.operation in ("inspect", "advisory") else set()
+    if args.operation == "dispatch" and roles:
+        required.add("workflow_evidence")
     providers = [(key, provider_registry[key]) for key in sorted(required)]
     with ThreadPoolExecutor() as pool:
         pending = [(record, key, pool.submit(cache.invoke, function, record))
@@ -142,8 +149,8 @@ def execute(record, role, operation, slug):
         if operation == "reconcile":
             repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
             result["result"] = {"decision": g.apply(repo, record, record["plan"])}
-        elif operation == "maintain":
-            result["result"] = MAINTENANCE[role][1](record)
+        elif operation in TARGETED:
+            result["result"] = MAINTENANCE[operation, role][1](record)
         else:
             result["result"] = HANDLERS[role](record)
             if operation == "advisory" and record["authorization"].get("advisory_checks") is True:
@@ -162,7 +169,7 @@ def work(args):
     if operation not in ROLES[role]["operations"]:
         raise SystemExit("Operation not assigned to this worker")
     slug = os.environ.get("FLEET_APP_SLUG")
-    mutation = operation in ("advisory", "reconcile", "maintain")
+    mutation = operation in ("advisory", "reconcile") or operation in TARGETED
     if mutation and not (args.installed and slug):
         raise SystemExit("This operation requires the worker's own installed GitHub App")
     assigned = set(snapshot["assignments"].get(role, []))
@@ -254,6 +261,8 @@ def report(args):
                         "dependency_edges": [{"dependent": a, "dependency": b, "kind": kind} for a, b, kind in edges]}
     if args.history and snapshot["operation"] == "inspect" and snapshot["full_inspection"] and not missing and all(r["state"] == "completed" for r in results) and not any(r["state"] == "unavailable" for r in inventory):
         report_data["history"] = update_history(args.history, report_data)
+    if snapshot["operation"] == "inspect":
+        report_data["maintenance_proposals"] = maintenance_proposals(results, missing)
     write(args.output, report_data)
     summary(["## Execution coverage",
              f"- Inventory unavailable: {sum(r['state'] == 'unavailable' for r in inventory)}",

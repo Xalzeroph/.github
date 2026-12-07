@@ -5,7 +5,7 @@ on:
       operation:
         description: Fleet operation
         type: choice
-        options: [inspect, audit, advisory, reconcile, maintain]
+        options: [inspect, audit, advisory, reconcile, maintain, dispatch, draft-release]
         default: inspect
       repository:
         description: Optional repository name
@@ -56,7 +56,7 @@ jobs:
           key: fleet-public-${{ runner.os }}-${{ hashFiles('governance/*.py', 'governance/*.json') }}-${{ github.run_id }}
           restore-keys: fleet-public-${{ runner.os }}-${{ hashFiles('governance/*.py', 'governance/*.json') }}-
       - name: Load pinned YAML parser
-        if: inputs.operation == '' || inputs.operation == 'inspect' || inputs.operation == 'advisory'
+        if: inputs.operation == '' || inputs.operation == 'inspect' || inputs.operation == 'advisory' || inputs.operation == 'dispatch'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: yaml/pyyaml

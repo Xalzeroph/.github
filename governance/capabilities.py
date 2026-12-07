@@ -99,7 +99,7 @@ def code(record):
                  {"openapi.yaml", "openapi.yml", "openapi.json", "swagger.yaml", "swagger.yml", "swagger.json"} or p.endswith(".proto")]
     return {"modules": record["modules"], **record["structure"], "open_pr_diffs": changes,
             "python_analysis": python_analysis(record),
-            "api_spec_paths": api_specs, "diff_scope": "live pull request file metadata, not semantic code review"}
+            "api_spec_paths": api_specs, "artifact_evidence": {key: record["artifact_evidence"][key] for key in ("api", "api_changes", "errors")}, "diff_scope": "live pull request file metadata, not semantic code review"}
 
 
 def security_counts(record):
@@ -472,7 +472,7 @@ def docs(record):
     localization = [path for path in record["paths"] if
                     re.search(r"(?:^|/)(?:locales|i18n|l10n|translations)/", path, re.I)
                     or re.fullmatch(r"readme[._-][a-z]{2}(?:[-_][a-z]{2,4})?\.md", PurePosixPath(path).name, re.I)]
-    return {"localization_paths": localization, "readmes": names["readme.md"], "citations": names["citation.cff"], "changelogs": names["changelog.md"],
+    return {"artifact_evidence": {key: record["artifact_evidence"][key] for key in ("citations", "localization", "errors")}, "localization_paths": localization, "readmes": names["readme.md"], "citations": names["citation.cff"], "changelogs": names["changelog.md"],
             "licenses": names["license"] + names["license.md"], "missing_local_links": missing,
             "research_signals": [signal for signal in record["signals"] if signal.startswith("research")],
             "link_scope": "inline relative README links; generated paths and code examples may need review"}
@@ -676,7 +676,7 @@ def quality(record):
         lambda data: {"state": data["state"] if data["total_count"] else "no-statuses",
                       "total_count": data["total_count"],
                       "contexts": [{"context": row["context"], "state": row["state"]} for row in data["statuses"]]})
-    return {**quality_evidence(record), "head_checks": checks, "commit_statuses": statuses,
+    return {**quality_evidence(record), "artifact_evidence": {key: record["artifact_evidence"][key] for key in ("tests", "errors")}, "head_checks": checks, "commit_statuses": statuses,
             "scope": "tracked reports and existing head check results; does not execute tests or infer coverage from filenames"}
 
 
