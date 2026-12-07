@@ -3,14 +3,13 @@
 from concurrent.futures import Future
 from collections import Counter
 from threading import Condition, Lock
-from time import monotonic, time, sleep
+from time import monotonic, sleep
 import json
-import os
 import re
 import subprocess
 
 TRANSIENT = re.compile(r"HTTP 5[0-9]{2}|connection reset|connection refused|unexpected EOF|TLS handshake timeout|i/o timeout|temporary failure|operation timed out|context deadline exceeded|server closed abruptly", re.I)
-LIMITED = re.compile(r"secondary rate limit|API rate limit exceeded|HTTP 429|abuse detection", re.I)
+LIMITED = re.compile(r"secondary rate limit|rate limit exceeded|rate.limit.reached|RATE_LIMITED|HTTP 429|too many requests|abuse detection", re.I)
 
 
 class RequestError(subprocess.CalledProcessError):
@@ -26,7 +25,6 @@ class Transport:
         self.condition = Condition()
         self.flights = {}
         self.active = 0
-        self.limit = 1
         self.latency = None
         self.budget = {}
         self.blocked = None
@@ -36,7 +34,7 @@ class Transport:
 
     def admit(self, args):
         with self.condition:
-            while self.active >= self.limit and not self.blocked:
+            while self.active and not self.blocked:
                 self.condition.wait()
             if self.blocked:
                 self.stats["deferred"] += 1
@@ -65,15 +63,7 @@ class Transport:
                 self.blocked = "GitHub rate limit: deferred; retry-after=" + headers.get("retry-after", "unspecified") + "; reset=" + str(reset)
                 self.stats["rate_stops"] += 1
             elif error and TRANSIENT.search(error):
-                self.limit = max(1, self.limit // 2)
                 self.stats["transient"] += 1
-            elif not error and self.budget:
-                rates = [n / max(1, t - time()) for n, t in self.budget.values() if t > time()]
-                if rates:
-                    # The observed sustainable rate and service time determine
-                    # the window; the runtime CPU capacity is an upper bound.
-                    target = max(1, int(min(rates) * self.latency))
-                    self.limit = min(target, os.cpu_count() or 1)
             self.condition.notify_all()
 
     def run(self, endpoint, flags, payload, raw, read_only):
@@ -102,14 +92,24 @@ class Transport:
                         body = rest
                 error = result.stderr if result.returncode else ""
                 if result.returncode == 0:
-                    return body if raw else json.loads(body) if body.strip() else None
-                if not read_only or not TRANSIENT.search(error) or attempt + 1 == attempts:
+                    value = body if raw else json.loads(body) if body.strip() else None
+                    if endpoint == "graphql" and isinstance(value, dict) and value.get("errors"):
+                        diagnostic = json.dumps(value["errors"])
+                        if LIMITED.search(diagnostic):
+                            error = "GitHub GraphQL rate limit: " + diagnostic
+                            raise RequestError(1, args, body, error)
+                    return value
+                if (not read_only or LIMITED.search(error) or headers.get("retry-after")
+                        or headers.get("x-ratelimit-remaining") == "0"
+                        or not TRANSIENT.search(error) or attempt + 1 == attempts):
                     raise RequestError(result.returncode, args, body, error)
             except OSError as exc:
                 error = str(exc)
                 raise RequestError(1, args, "", error) from exc
             finally:
                 self.feedback(monotonic() - start, headers, error)
+            # Retry only ordinary transient reads, after admission-aware delay.
+            sleep(max(1.0, self.latency or 0.0))
 
     def call(self, endpoint, *flags, payload=None, raw=False):
         method = next((flags[index + 1].upper() for index, flag in enumerate(flags[:-1])

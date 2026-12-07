@@ -22,14 +22,18 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ${{ (github.ref_name != github.event.repository.default_branch || (github.event_name == 'issues' && (github.event.issue.user.login != github.repository_owner || github.event.sender.login != github.repository_owner || !startsWith(github.event.issue.title, '/fleet inspect')))) && format('fleet-ignored-{0}', github.run_id) || 'governance-fleet' }}
+  group: ${{ (github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner) || (github.event_name == 'repository_dispatch' && github.event.sender.login == github.repository_owner) || (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && github.event.sender.login == github.repository_owner && (github.event.issue.title == '/fleet inspect' || startsWith(github.event.issue.title, '/fleet inspect '))))) && 'governance-fleet' || format('fleet-ignored-{0}', github.run_id) }}
   cancel-in-progress: false
   queue: max
 jobs:
   coordinator:
-    if: github.ref_name == github.event.repository.default_branch && (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && github.event.sender.login == github.repository_owner && startsWith(github.event.issue.title, '/fleet inspect')))
+    if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner) || (github.event_name == 'repository_dispatch' && github.event.sender.login == github.repository_owner) || (github.event_name == 'issues' && github.event.issue.user.login == github.repository_owner && github.event.sender.login == github.repository_owner && (github.event.issue.title == '/fleet inspect' || startsWith(github.event.issue.title, '/fleet inspect '))))
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
     outputs:
+      admitted: ${{ steps.route.outputs.admitted }}
       matrix: ${{ steps.plan.outputs.matrix }}
       work: ${{ steps.plan.outputs.work }}
       operation: ${{ steps.route.outputs.operation }}
@@ -42,12 +46,13 @@ jobs:
       - name: Route owner command
         id: route
         env:
+          GH_TOKEN: ${{ github.token }}
           OPERATION: ${{ inputs.operation || 'inspect' }}
           TARGET: ${{ inputs.repository || '' }}
           ROLE: ${{ inputs.role || '' }}
         run: python governance/control.py route --operation "$OPERATION" --repository "$TARGET" --role "$ROLE"
       - name: Coordinator identity
-        if: vars.FLEET_COORDINATOR_CLIENT_ID != ''
+        if: steps.route.outputs.admitted == 'true' && vars.FLEET_COORDINATOR_CLIENT_ID != ''
         id: app
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
         with:
@@ -57,19 +62,8 @@ jobs:
           permission-contents: read
           permission-issues: ${{ (inputs.operation == '' || inputs.operation == 'inspect' || inputs.operation == 'advisory') && 'read' || '' }}
           permission-pull-requests: ${{ (inputs.operation == '' || inputs.operation == 'inspect' || inputs.operation == 'advisory') && 'read' || '' }}
-      - name: Check current API allowance
-        env:
-          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
-        run: |
-          allowance=$(gh api rate_limit --jq '.resources.core')
-          echo "$allowance"
-          remaining=$(jq -r '.remaining' <<< "$allowance")
-          if [ "$remaining" = 0 ]; then
-            reset=$(jq -r '.reset' <<< "$allowance")
-            echo "Fleet inspection deferred: GitHub core allowance exhausted until $(date -u -d "@$reset" +%FT%TZ)." >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
       - name: Restore public inventory cache
+        if: steps.route.outputs.admitted == 'true'
         id: inventory-cache
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
@@ -79,7 +73,7 @@ jobs:
           key: fleet-public-${{ runner.os }}-${{ hashFiles('governance/*.py', 'governance/*.json') }}-${{ github.run_id }}
           restore-keys: fleet-public-${{ runner.os }}-${{ hashFiles('governance/*.py', 'governance/*.json') }}-
       - name: Load pinned YAML parser
-        if: inputs.operation == '' || inputs.operation == 'inspect' || inputs.operation == 'advisory' || inputs.operation == 'dispatch'
+        if: steps.route.outputs.admitted == 'true' && (steps.route.outputs.operation == 'inspect' || steps.route.outputs.operation == 'advisory' || steps.route.outputs.operation == 'dispatch')
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: yaml/pyyaml
@@ -87,6 +81,7 @@ jobs:
           path: .fleet-libs/pyyaml
           persist-credentials: false
       - name: Plan shared inventory
+        if: steps.route.outputs.admitted == 'true'
         id: plan
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
@@ -98,13 +93,22 @@ jobs:
           ROLE: ${{ steps.route.outputs.role }}
           FLEET_VARIABLES: ${{ toJSON(vars) }}
         run: |
+          cache_digest() {
+            for file in .fleet-public-cache.json .fleet-coordinator-evidence.json; do
+              [[ ! -f "$file" ]] || sha256sum "$file"
+            done
+          }
+          before=$(cache_digest)
           args=(--owner "$OWNER" --operation "$OPERATION" --cache .fleet-public-cache.json --evidence-cache .fleet-coordinator-evidence.json)
           [[ -z "$TARGET" ]] || args+=(--repository "$TARGET")
           [[ -z "$ROLE" ]] || args+=(--role "$ROLE")
           [[ "$INSTALLED" != true ]] || args+=(--installed)
           python governance/fleet.py plan "${args[@]}"
+          if [[ "$before" != "$(cache_digest)" ]]; then
+            echo "cache_changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Save public inventory cache
-        if: steps.route.outputs.repository == ''
+        if: steps.route.outputs.admitted == 'true' && steps.route.outputs.repository == '' && steps.plan.outputs.cache_changed == 'true'
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: |
@@ -112,6 +116,7 @@ jobs:
             .fleet-coordinator-evidence.json
           key: ${{ steps.inventory-cache.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: steps.route.outputs.admitted == 'true'
         with:
           name: fleet-snapshot
           overwrite: true
@@ -123,7 +128,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      # Shared fallback token must not generate a burst across all roles.
+      # Serialize all identities; never rotate to bypass rate limits.
       max-parallel: 1
       matrix: ${{ fromJSON(needs.coordinator.outputs.matrix) }}
     name: ${{ matrix.role }}
@@ -169,7 +174,7 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
-          name: fleet-checkpoint-${{ matrix.role }}
+          name: fleet-report-${{ matrix.role }}
       - name: Execute assigned capability
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
@@ -182,24 +187,18 @@ jobs:
           [[ "$INSTALLED" != true ]] || args+=(--installed)
           python governance/fleet.py work "${args[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always() && (inputs.operation == '' || inputs.operation == 'inspect')
-        with:
-          name: fleet-checkpoint-${{ matrix.role }}
-          path: fleet-journal*.jsonl
-          retention-days: 1
-          overwrite: true
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           overwrite: true
           name: fleet-report-${{ matrix.role }}
-          path: fleet-report.json
+          path: |
+            fleet-report.json
+            fleet-journal*.jsonl
           retention-days: 1
           if-no-files-found: ignore
   results:
     needs: [coordinator, workers]
-    if: always() && needs.coordinator.result == 'success'
+    if: always() && needs.coordinator.result == 'success' && needs.coordinator.outputs.admitted == 'true'
     permissions:
       contents: write
       issues: write

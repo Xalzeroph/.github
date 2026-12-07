@@ -54,13 +54,26 @@ def event():
 def route(args):
     data = event()
     operation, target, role = args.operation, args.repository, args.role
+    admitted = True
     if os.environ.get("GITHUB_EVENT_NAME") == "issues":
         owner = data["repository"]["owner"]["login"]
-        item = request(data["issue"], owner, role_ids())
+        roles = role_ids()
+        item = request(data["issue"], owner, roles)
         if not item or data["sender"]["login"].casefold() != owner.casefold():
-            raise SystemExit("Only the repository owner may submit a valid /fleet inspect command")
-        operation, target, role = "inspect", item["repository"], item["role"]
+            admitted = False
+        else:
+            repository = data["repository"]["full_name"]
+            current = g.api(f"repos/{repository}/issues/{item['number']}")
+            item = request(current, owner, roles)
+            if item:
+                operation, target, role = "inspect", item["repository"], item["role"]
+            else:
+                admitted = False
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+        print(f"admitted={str(admitted).lower()}", file=stream)
+        if not admitted:
+            print("Fleet request is no longer eligible; no App token or inspection required.")
+            return
         for name, value in (("operation", operation), ("repository", target), ("role", role)):
             # Input values are passed as data, not interpolated into shell source.
             if "\n" in value or "\r" in value:
@@ -240,7 +253,8 @@ def finish_requests(repository, report, snapshot, run_url):
     event_issue = event().get("issue", {}).get("number") if os.environ.get("GITHUB_EVENT_NAME") == "issues" else None
     if not snapshot["full_inspection"] and not event_issue:
         return
-    issues = g.pages(f"repos/{repository}/issues?state=open&creator={owner}&per_page=100")
+    issues = (g.pages(f"repos/{repository}/issues?state=open&creator={owner}&per_page=100")
+              if snapshot["full_inspection"] else [g.api(f"repos/{repository}/issues/{event_issue}")])
     inventory = {row["repository"].casefold(): row for row in report["inventory"]}
     for issue in issues:
         if "pull_request" in issue or (not snapshot["full_inspection"] and issue["number"] != event_issue):
