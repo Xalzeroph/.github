@@ -129,7 +129,7 @@ def plan(args):
         entries.append({"role": role, "roles": role, "credential": credential,
                         "permissions": permissions(role, args.operation),
                         "cache": ROLES[role].get("immutable_evidence", False),
-                        "repositories": ",".join(name.split("/",1)[1] for name in assignments[role]) if args.operation != "inspect" else ""})
+                        "repositories": ",".join(name.split("/",1)[1] for name in assignments[role])})
     if public:
         entries.append({"role": "public-inspection", "roles": " ".join(public), "credential": "",
                         "permissions": {}, "cache": any(ROLES[role].get("immutable_evidence", False) for role in public),
