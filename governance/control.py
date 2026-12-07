@@ -69,6 +69,9 @@ def route(args):
                 operation, target, role = "inspect", item["repository"], item["role"]
             else:
                 admitted = False
+    if operation not in ("inspect", "audit") and os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1":
+        # Mutations are explicit one-shot requests, not replayable jobs.
+        admitted = False
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
         print(f"admitted={str(admitted).lower()}", file=stream)
         if not admitted:
@@ -299,8 +302,7 @@ def create_pointer(repository, branch, sha):
                  payload={"ref": "refs/heads/" + branch, "sha": sha})["object"]["sha"]
 
 
-def checkpoint(repository, head):
-    previous = branch_head(repository, RECOVERY_BRANCH)
+def checkpoint(repository, head, previous):
     if previous is None:
         create_pointer(repository, RECOVERY_BRANCH, head)
     elif previous != head:
@@ -331,9 +333,7 @@ def read_state(repository, source_sha):
             raise ValueError("State and recovery refs have diverged; refusing to discard either lineage")
     try:
         data = g.api(f"repos/{repository}/contents/{STATE_FILE}?ref={head}")
-        previous = json.loads(g.base64.b64decode(data["content"]).decode("utf-8")
-                              if data.get("encoding") == "base64" and data.get("content")
-                              else g.blob(repository, data["sha"]))
+        previous = json.loads(g.contents_text(repository, data))
     except subprocess.CalledProcessError as error:
         if "HTTP 404" not in error.stderr:
             raise
@@ -341,7 +341,7 @@ def read_state(repository, source_sha):
     # Do not replace malformed or independently edited state with empty data.
     if previous and previous.get("owner", "").casefold() != repository.split("/", 1)[0].casefold():
         raise ValueError("State belongs to a different owner")
-    return head, previous
+    return head, recovered, previous
 
 
 def inbox(repository, known=None):
@@ -374,7 +374,7 @@ def plan_notices(repository, previous, state, run_url, now):
         enqueue("Maintenance operation result",
                 f"Operation: {last['operation']}. Assigned: {last['expected']}; worker responses: {last['completed']}. "
                 f"Outcomes: {last.get('outcomes', {})}. Submission does not establish successful downstream execution.\n\n{links}",
-                ["operation", run_url, os.environ.get("GITHUB_RUN_ATTEMPT", "1")])
+                ["operation", run_url])
     else:
         latest = state.get("latest_inspection")
         if latest and latest["url"] == run_url:
@@ -456,12 +456,19 @@ def publish(args):
     if g.ref(central) != source:
         print("Central default branch changed; obsolete report will not replace the control surface")
         return
-    head, previous = read_state(repository, source)
+    head, recovered, previous = read_state(repository, source)
     if previous.get("latest_inspection", {}).get("started_at", "") > snapshot["started_at"]:
         print("Obsolete inspection; newer state retained")
         return
-    state = update_state(previous, report, snapshot, run_url, now.isoformat())
-    plan_notices(repository, previous, state, run_url, now)
+    report_id = fingerprint(report)
+    last = previous.get("last_run", {})
+    if last.get("url") == run_url and last.get("report_id") == report_id:
+        state = dict(previous)
+        state["outbox"] = dict(previous.get("outbox", {}))
+    else:
+        state = update_state(previous, report, snapshot, run_url, now.isoformat())
+        state["last_run"]["report_id"] = report_id
+        plan_notices(repository, previous, state, run_url, now)
     # Receipt lookup is a read; if temporarily unavailable, keep the durable
     # pending messages and do not attempt an unverified duplicate delivery.
     delivery_available = True
@@ -470,9 +477,10 @@ def publish(args):
     except subprocess.CalledProcessError:
         issue = None
         delivery_available = False
-    head = g.commit_files(repository, STATE_BRANCH, head, "Update fleet operations state",
-                          {"README.md": dashboard(state), STATE_FILE: json.dumps(state, ensure_ascii=True, indent=2) + "\n"})
-    checkpoint(repository, head)
+    if state != previous:
+        head = g.commit_files(repository, STATE_BRANCH, head, "Update fleet operations state",
+                              {"README.md": dashboard(state), STATE_FILE: json.dumps(state, ensure_ascii=True, indent=2) + "\n"})
+    checkpoint(repository, head, recovered)
     if delivery_available:
         deliver_notices(repository, state, issue)
     finish_requests(repository, report, snapshot, run_url)

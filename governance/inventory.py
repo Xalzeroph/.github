@@ -75,6 +75,13 @@ def blob(name, sha):
     return base64.b64decode(item["content"]).decode("utf-8")
 
 
+def contents_text(name, item):
+    """Reuse inline file bytes; fetch the blob only when Contents omits them."""
+    if item.get("encoding") == "base64" and isinstance(item.get("content"), str):
+        return base64.b64decode(item["content"]).decode("utf-8")
+    return blob(name, item["sha"])
+
+
 def discover(entries):
     """Index files, module capabilities and advisory evidence in one tree traversal."""
     modules = defaultdict(lambda: {"stacks": set(), "tools": set()})
@@ -326,13 +333,18 @@ def collect(owner, *, installation=False, public_only=False, target=None, worker
     cache = previous.get("repos", {}) if previous.get("signature") == revision and previous.get("owner") == owner and previous.get("public_only") == public_only else {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         records = list(pool.map(lambda repo: inspect(repo, cache), repos))
-    if use_cache and not target:
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = cache_path.with_suffix(".tmp")
-        temporary.write_text(json.dumps({"signature": revision, "owner": owner, "public_only": public_only, "repos": {
-            record["repository"]: record for record in records if record["state"] == "active"
-        }}, ensure_ascii=False), encoding="utf-8")
-        temporary.replace(cache_path)
+    if use_cache and not target and not TRANSPORT.blocked:
+        # Cached is a per-run observation, not part of the immutable tree record.
+        # Stable ordering avoids uploading a new cache for identical evidence.
+        data = {"signature": revision, "owner": owner, "public_only": public_only, "repos": {
+            record["repository"]: {k: v for k, v in record.items() if k != "cached"}
+            for record in records if record["state"] == "active"
+        }}
+        if data != previous:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = cache_path.with_suffix(".tmp")
+            temporary.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+            temporary.replace(cache_path)
     requested = {
         job.get("tool") for record in records if record["state"] == "active"
         for job in record["config"].get("quality", [])

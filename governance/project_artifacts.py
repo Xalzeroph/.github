@@ -199,7 +199,7 @@ def artifact_evidence(record):
                 category = "api-delta" if path in current else "test-delta"
                 try:
                     previous = g.api(f"repos/{record['repository']}/contents/{quote(oldpath, safe='/')}?ref={parents[0]}")
-                    raw = g.blob(record["repository"], previous["sha"])
+                    raw = g.contents_text(record["repository"], previous)
                     if path in current:
                         before = api_projection(structured(raw, oldpath))
                         changes.append({"file": path, "parent": parents[0], **contract_delta(before, current[path])})

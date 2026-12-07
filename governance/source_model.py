@@ -12,7 +12,7 @@ from evidence import immutable
 @immutable(lambda record: record["head"])
 def head_evidence(record):
     try:
-        pages = g.api(f"repos/{record['repository']}/commits/{record['head']}?per_page=100", "--paginate", "--slurp")
+        pages = list(g.TRANSPORT.pages(f"repos/{record['repository']}/commits/{record['head']}?per_page=100"))
         if not pages:
             return {"state": "unavailable", "parents": [], "files": []}
         files = {file["filename"]: {key: file[key] for key in ("filename", "status", "sha", "previous_filename") if key in file}

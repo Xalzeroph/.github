@@ -137,6 +137,8 @@ jobs:
       - name: Record API cooldown
         if: always()
         id: rate-result
+        env:
+          FLEET_IDENTITY_OUTCOME: ${{ steps.app.outcome }}
         run: python governance/transport.py
       - name: Share newly observed API cooldown
         if: always() && steps.rate-result.outputs.recorded == 'true'
@@ -144,9 +146,12 @@ jobs:
         with:
           path: .fleet-rate-stop.json
           key: fleet-rate-stop-${{ github.run_id }}-${{ github.run_attempt }}-coordinator
+      - name: Mark deferred coordinator
+        if: always() && steps.rate-result.outputs.blocked == 'true'
+        run: exit 1
   workers:
     needs: coordinator
-    if: needs.coordinator.outputs.work == 'true'
+    if: needs.coordinator.outputs.work == 'true' && (github.run_attempt == 1 || needs.coordinator.outputs.operation == 'inspect')
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -232,6 +237,8 @@ jobs:
       - name: Record API cooldown
         if: always()
         id: rate-result
+        env:
+          FLEET_IDENTITY_OUTCOME: ${{ steps.app.outcome }}
         run: python governance/transport.py
       - name: Share newly observed API cooldown
         if: always() && steps.rate-result.outputs.recorded == 'true'
@@ -239,6 +246,9 @@ jobs:
         with:
           path: .fleet-rate-stop.json
           key: fleet-rate-stop-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.role }}
+      - name: Mark deferred worker
+        if: always() && steps.rate-result.outputs.blocked == 'true'
+        run: exit 1
   results:
     needs: [coordinator, workers]
     if: always() && needs.coordinator.result == 'success' && needs.coordinator.outputs.admitted == 'true'
@@ -259,7 +269,9 @@ jobs:
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
         with:
           name: fleet-snapshot
-      - run: python governance/fleet.py report --directory reports
+      - name: Aggregate execution coverage
+        id: report
+        run: python governance/fleet.py report --directory reports
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: fleet-summary
@@ -290,3 +302,6 @@ jobs:
         with:
           path: .fleet-rate-stop.json
           key: fleet-rate-stop-${{ github.run_id }}-${{ github.run_attempt }}-results
+      - name: Mark incomplete execution
+        if: always() && (steps.rate-result.outputs.blocked == 'true' || steps.report.outputs.incomplete == 'true')
+        run: exit 1

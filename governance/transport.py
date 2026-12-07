@@ -38,7 +38,7 @@ def cooling(state):
                             (state["run"][0] is not None and state["run"] == run_identity()))
 
 
-def record_rate_stop(headers):
+def record_rate_stop(headers, reason="api-rate-limit"):
     now = time()
     retry = headers.get("retry-after")
     deadline = now + 60  # GitHub recommends at least one minute without a Retry-After.
@@ -57,7 +57,7 @@ def record_rate_stop(headers):
     path = rate_path()
     if path:
         previous = rate_state()
-        state = {"until": max(deadline, previous.get("until", 0)), "run": run_identity()}
+        state = {"until": max(deadline, previous.get("until", 0)), "run": run_identity(), "reason": reason}
         temporary = path.with_suffix(".tmp")
         temporary.write_text(json.dumps(state), encoding="utf-8")
         temporary.replace(path)
@@ -67,13 +67,19 @@ def record_rate_stop(headers):
 
 def status():
     state = rate_state()
+    # The official token action does not expose response headers on failure.
+    # Stop this attempt without assuming that an identity error is a rate limit.
+    if os.environ.get("FLEET_IDENTITY_OUTCOME") == "failure" and not cooling(state):
+        record_rate_stop({}, reason="identity-unavailable")
+        state = rate_state()
     blocked = cooling(state)
     recorded = bool(rate_path() and rate_path().with_suffix(".recorded").exists())
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
         print(f"blocked={str(blocked).lower()}", file=stream)
         print(f"recorded={str(recorded).lower()}", file=stream)
     if blocked:
-        print("Fleet API cooldown: defer remaining jobs until the server deadline and next run attempt.")
+        print(f"Fleet deferred ({state.get('reason', 'api-rate-limit')}): "
+              "remaining jobs stop until the recorded deadline and a new attempt.")
 
 
 class RequestError(subprocess.CalledProcessError):
@@ -126,7 +132,10 @@ class Transport:
                 # scheduled run may resume after the server's stated reset.
                 self.blocked = "GitHub rate limit: deferred; retry-after=" + headers.get("retry-after", "unspecified") + "; reset=" + str(reset)
                 self.stats["rate_stops"] += 1
-                record_rate_stop(headers)
+                try:
+                    record_rate_stop(headers)
+                finally:
+                    self.condition.notify_all()
             elif error and TRANSIENT.search(error):
                 self.stats["transient"] += 1
             self.condition.notify_all()
@@ -135,8 +144,9 @@ class Transport:
         args = ["gh", "api", endpoint, *flags]
         if payload is not None:
             args += ["--input", "-"]
-        # --include is intentionally not combined with slurp/jq or log streams.
-        headers_enabled = not raw and not any(flag in flags for flag in ("--paginate", "--slurp", "--jq"))
+        # All current REST and GraphQL requests, including text log reads,
+        # retain HTTP headers. Pagination is implemented by pages().
+        headers_enabled = not any(flag in flags for flag in ("--paginate", "--slurp", "--jq"))
         if headers_enabled:
             args.append("--include")
         attempts = 2 if read_only else 1

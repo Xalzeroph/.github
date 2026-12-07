@@ -116,6 +116,8 @@ def plan(args):
     from transport import TRANSPORT
     summary([f"- Coordinator transport: {dict(TRANSPORT.stats)}"])
     summary([f"- Coordinator evidence cache: {cache.counts['hit']} hits, {cache.counts['miss']} misses"])
+    if TRANSPORT.blocked:
+        raise SystemExit("Coordinator deferred by API cooldown")
     write(args.snapshot, {"inspection_id": uuid4().hex, "started_at": started_at, "source_sha": os.environ.get("GITHUB_SHA"), "owner": args.owner, "operation": args.operation, "full_inspection": not args.repository and not args.role, "records": eligible if roles else [],
                           "assignments": assignments, "account": account,
                           "inventory": [{"repository": r["repository"], "state": r["state"]} for r in records]})
@@ -200,6 +202,8 @@ def work(args):
         raise SystemExit("Operation not assigned to this worker")
     slug = os.environ.get("FLEET_APP_SLUG")
     mutation = operation in ("advisory", "reconcile") or operation in TARGETED
+    if mutation and os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1":
+        raise SystemExit("Mutations require a new explicit workflow dispatch, not a rerun")
     if mutation and not (args.installed and slug and len(roles) == 1):
         raise SystemExit("This operation requires the worker's own installed GitHub App")
     if args.installed and len(roles) != 1:
@@ -335,6 +339,11 @@ def report(args):
                  *[f"| {role['role']} | {role['capabilities'].get('implemented', 0)} | {role['capabilities'].get('partial', 0)} | {role['capabilities'].get('planned', 0)} | {role['capabilities'].get('conditional', 0) + role['capabilities'].get('limited', 0)} |"
                    for role in report_data["organization"]["roles"]]])
     write(args.output, report_data)
+    if output := os.environ.get("GITHUB_OUTPUT"):
+        incomplete = bool(missing or any(r["state"] != "completed" for r in results)
+                          or any(r["state"] == "unavailable" for r in inventory))
+        with open(output, "a", encoding="utf-8") as stream:
+            print(f"incomplete={str(incomplete).lower()}", file=stream)
     summary(["## Execution coverage",
              f"- Inventory unavailable: {sum(r['state'] == 'unavailable' for r in inventory)}",
              f"- Assigned tasks: {len(expected)}",

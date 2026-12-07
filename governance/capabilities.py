@@ -685,7 +685,7 @@ def quality_evidence(record):
                 continue
             try:
                 previous = g.api(f"repos/{record['repository']}/contents/{quote(item.get('previous_filename', path), safe='/')}?ref={diff['parents'][0]}")
-                old = coverage_report(path, g.blob(record["repository"], previous["sha"]))
+                old = coverage_report(path, g.contents_text(record["repository"], previous))
                 if old and old["total"]:
                     before, after = old["covered"] / old["total"], tracked[path]["line_rate"]
                     changes.append({"file": path, "parent": diff["parents"][0], "before": before, "after": after, "delta": after - before})

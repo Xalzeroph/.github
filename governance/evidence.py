@@ -40,6 +40,7 @@ class EvidenceCache:
         self.owner = owner
         self.signature = signature()
         self.entries = {}
+        self.dirty = False
         self.flights = {}
         self.counts = Counter()
         self.lock = Lock()
@@ -72,6 +73,7 @@ class EvidenceCache:
             with self.lock:
                 if complete(result):
                     self.entries[key] = {"revision": revision, "result": result}
+                    self.dirty = True
                 else:
                     self.counts["incomplete"] += 1
             future.set_result(result)
@@ -84,13 +86,14 @@ class EvidenceCache:
                 self.flights.pop(flight_key, None)
 
     def save(self):
-        if self.path:
+        if self.path and self.dirty:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             temporary = self.path.with_suffix(".tmp")
             temporary.write_text(json.dumps({"owner": self.owner, "signature": self.signature,
                                              "entries": self.entries}, ensure_ascii=True,
-                                            separators=(",", ":")), encoding="utf-8")
+                                            sort_keys=True, separators=(",", ":")), encoding="utf-8")
             temporary.replace(self.path)
+            self.dirty = False
 
     def invoke(self, function, *args):
         token = CURRENT.set(self)
