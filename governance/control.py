@@ -10,6 +10,7 @@ import subprocess
 
 import inventory as g
 from evidence import fingerprint
+from history import accumulate, summarize
 
 STATE_BRANCH = "fleet-state"
 RECOVERY_BRANCH = STATE_BRANCH + "-recovery"
@@ -137,10 +138,11 @@ def update_state(previous, report, snapshot, run_url, now):
     if prior.get("started_at") and prior["started_at"] > snapshot["started_at"]:
         return state
     # No raw findings, log text, source, credentials, alert locations or payloads.
-    workers = {}
-    for role, repositories in report["assignments"].items():
-        rows = [row for row in report["results"] if row["role"] == role]
-        workers[role] = {"assigned": len(repositories), "completed": sum(row["state"] == "completed" for row in rows)}
+    completed_by_role = Counter(row["role"] for row in report["results"] if row["state"] == "completed")
+    workers = {role: {"assigned": len(repositories), "completed": completed_by_role[role]}
+               for role, repositories in report["assignments"].items()}
+    if not latest["failure_signature"]:
+        state["history"] = accumulate(previous.get("history", {}).get("series", {}), report, now)
     previous_tasks = previous.get("proposals", {})
     visible = {row["repository"] for row in report["inventory"] if row["state"] == "active"}
     tasks = {}
@@ -198,6 +200,10 @@ def dashboard(state):
                   "| Role | Operation | Proposals |", "| --- | --- | ---: |"]
         for (role, operation), number in sorted(Counter((item["role"], item["operation"]) for item in state["proposals"].values()).items()):
             lines.append(f"| {role} | {operation} | {number} |")
+    if "history" in state:
+        history = summarize(state["history"])
+        lines += ["", "## Durable observation history", "",
+                  f"Metric series: {history['series']} · Repeated observations: {history['repeated_series']} · Latest changes: {len(history['changes'])}"]
     last = state["last_run"]
     lines += ["", "## Last run", "", f"[{last['operation']}]({last['url']}) · {last['at']} · {last['completed']}/{last['expected']} worker tasks completed",
               *([f"Reported operation outcomes: {last['outcomes']}"] if last.get("outcomes") else []),
@@ -286,9 +292,24 @@ def checkpoint(repository, head):
 
 def read_state(repository, source_sha):
     head = branch_head(repository, STATE_BRANCH)
+    recovered = branch_head(repository, RECOVERY_BRANCH)
     if head is None:
-        recovered = branch_head(repository, RECOVERY_BRANCH)
-        head = create_pointer(repository, STATE_BRANCH, recovered or source_sha)
+        try:
+            head = create_pointer(repository, STATE_BRANCH, recovered or source_sha)
+        except subprocess.CalledProcessError:
+            # Another publisher may have recreated the ref after discovery.
+            head = branch_head(repository, STATE_BRANCH)
+            if head is None:
+                raise
+    if recovered and recovered != head:
+        relation = g.api(f"repos/{repository}/compare/{head}...{recovered}?per_page=1")["status"]
+        if relation == "ahead":
+            # A presentation ref can be accidentally reset to an older state.
+            # Recover the existing lineage without force or a new state commit.
+            head = g.api(f"repos/{repository}/git/refs/heads/{STATE_BRANCH}", "--method", "PATCH",
+                         payload={"sha": recovered, "force": False})["object"]["sha"]
+        elif relation not in ("behind", "identical"):
+            raise ValueError("State and recovery refs have diverged; refusing to discard either lineage")
     try:
         data = g.api(f"repos/{repository}/contents/{STATE_FILE}?ref={head}")
         previous = json.loads(g.blob(repository, data["sha"]))

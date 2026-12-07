@@ -308,6 +308,15 @@ def report(args):
     if args.history and snapshot["operation"] == "inspect" and snapshot["full_inspection"] and not missing and all(r["state"] == "completed" for r in results) and not any(r["state"] == "unavailable" for r in inventory):
         report_data["history"] = update_history(args.history, report_data)
     if snapshot["operation"] == "inspect":
+        # A dependency must precede its dependents. Cycles and unknown external
+        # relationships remain explicit rather than inventing a total order.
+        active = {row["repository"] for row in inventory if row["state"] == "active"}
+        prerequisites = defaultdict(set)
+        for dependent, dependency, _ in edges:
+            if dependent in active and dependency in active:
+                prerequisites[dependent].add(dependency)
+        report_data["repository_roadmap"] = schedule([
+            {"id": name, "requires": sorted(prerequisites[name])} for name in sorted(active)])
         report_data["maintenance_proposals"] = maintenance_proposals(results, missing)
         report_data["maintenance_proposals"]["schedule"] = schedule(report_data["maintenance_proposals"]["tasks"])
         registry = read(Path(__file__).resolve().parents[1] / "research/atomic-capabilities.json")

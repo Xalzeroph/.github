@@ -725,7 +725,7 @@
       "id": "workflow.workflow-optimization-proposals",
       "role": "workflow",
       "name": "workflow optimization proposals",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "workflow.resource-sustainability-analysis",
@@ -971,7 +971,7 @@
       "id": "project.work-progress-trends",
       "role": "project",
       "name": "work progress trends",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "project.task-planning",
@@ -983,7 +983,7 @@
       "id": "project.cross-repository-roadmap",
       "role": "project",
       "name": "cross-repository roadmap",
-      "state": "planned"
+      "state": "partial"
     },
     {
       "id": "project.personal-projects-v2-integration",

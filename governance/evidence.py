@@ -1,6 +1,7 @@
 """Revision-keyed storage for deterministic public observations, never raw source."""
 
 from collections import Counter
+from concurrent.futures import Future
 from contextvars import ContextVar
 from functools import wraps, cache
 import hashlib
@@ -39,6 +40,7 @@ class EvidenceCache:
         self.owner = owner
         self.signature = signature()
         self.entries = {}
+        self.flights = {}
         self.counts = Counter()
         self.lock = Lock()
         if self.path and self.path.exists():
@@ -55,15 +57,31 @@ class EvidenceCache:
             if old and old["revision"] == revision:
                 self.counts["hit"] += 1
                 return old["result"]
-            self.counts["miss"] += 1
-        result = compute()
-        with self.lock:
-            if complete(result):
-                self.entries[key] = {"revision": revision, "result": result}
+            flight_key = (key, revision)
+            future = self.flights.get(flight_key)
+            leader = future is None
+            if leader:
+                future = self.flights[flight_key] = Future()
+                self.counts["miss"] += 1
             else:
-                self.entries.pop(key, None)
-                self.counts["incomplete"] += 1
-        return result
+                self.counts["coalesced"] += 1
+        if not leader:
+            return future.result()
+        try:
+            result = compute()
+            with self.lock:
+                if complete(result):
+                    self.entries[key] = {"revision": revision, "result": result}
+                else:
+                    self.counts["incomplete"] += 1
+            future.set_result(result)
+            return result
+        except BaseException as error:
+            future.set_exception(error)
+            raise
+        finally:
+            with self.lock:
+                self.flights.pop(flight_key, None)
 
     def save(self):
         if self.path:

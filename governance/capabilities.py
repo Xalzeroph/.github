@@ -15,7 +15,7 @@ import inventory as g
 from source_model import python_analysis
 from review_model import pull_evidence
 from document_model import documents
-from workflow_timing import analyze as analyze_timing
+from workflow_timing import analyze as analyze_timing, optimization_proposals
 from organization import schedule
 from evidence import immutable, CURRENT, fingerprint
 from lock_model import ECOSYSTEMS as LOCK_ECOSYSTEMS, parse as parse_lock
@@ -318,6 +318,7 @@ def workflow(record):
         lambda rows: [{"id": row["id"], "path": row["path"], "state": row["state"]} for row in rows])
     result["pinned_provenance"] = record["workflow_provenance"]
     result["declared_duration_paths"] = analyze_timing(record, result)
+    result["optimization_proposals"] = optimization_proposals(result)
     result["failed_jobs"] = failed
     result["maintenance_plan"] = retry_plan(record, result["runs"]["latest"])
     return result

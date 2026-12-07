@@ -54,3 +54,21 @@ def analyze(record, result):
             unmatched += 1
     return {"paths": paths, "unmatched": unmatched,
             "scope": "longest declared dependency path weighted by observed job durations at the same HEAD; not wall-clock critical path, matrix/reusable calls or queue delays"}
+
+def optimization_proposals(result):
+    """Expose measured opportunities without guessing dependencies or changing workflows."""
+    proposals = []
+    for path in result["declared_duration_paths"]["paths"]:
+        if path["all_job_seconds"] > path["duration_sum_seconds"]:
+            proposals.append({"kind": "critical-chain-review", "run_id": path["run_id"],
+                              "attempt": path["attempt"], "jobs": path["jobs"],
+                              "chain_seconds": path["duration_sum_seconds"],
+                              "total_job_seconds": path["all_job_seconds"]})
+    for observation in result["runs"].get("workflow_statistics", []):
+        queued = observation.get("median_start_delay_seconds")
+        elapsed = observation.get("median_elapsed_seconds")
+        if queued is not None and elapsed is not None and queued > elapsed:
+            proposals.append({"kind": "runner-queue-review", "workflow_id": observation["workflow_id"],
+                              "median_queue_seconds": queued, "median_elapsed_seconds": elapsed})
+    return {"proposals": proposals,
+            "scope": "observed scheduling opportunities; dependency removal and runner changes require project-specific analysis"}

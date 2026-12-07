@@ -42,7 +42,14 @@ def update(path, report):
                 previous = data["series"]
         except (ValueError, KeyError):
             pass
-    now = datetime.now(timezone.utc).isoformat()
+    result = accumulate(previous, report, datetime.now(timezone.utc).isoformat())
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(result, ensure_ascii=True, separators=(",", ":")), encoding="utf-8")
+    tmp.replace(path)
+    return summarize(result)
+
+
+def accumulate(previous, report, now):
     current, changes = {}, []
     for row in report["results"]:
         if row["state"] != "completed":
@@ -66,7 +73,10 @@ def update(path, report):
     # Only the latest full inspection's observed series survive. Unknown is not zero.
     result = {"owner": report["owner"], "series": current, "changes": changes, "observed_at": now,
               "scope": "rolling statistics of inspection samples; not event history or causal diagnosis"}
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(result, ensure_ascii=True, separators=(",", ":")), encoding="utf-8")
-    tmp.replace(path)
-    return {"series": len(current), "changes": changes, "repeated_series": sum(item["samples"] > 1 for item in current.values())}
+    return result
+
+
+def summarize(result):
+    series = result["series"]
+    return {"series": len(series), "changes": result["changes"],
+            "repeated_series": sum(item["samples"] > 1 for item in series.values())}

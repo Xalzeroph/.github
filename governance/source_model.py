@@ -12,11 +12,14 @@ from evidence import immutable
 @immutable(lambda record: record["head"])
 def head_evidence(record):
     try:
-        value = g.api(f"repos/{record['repository']}/commits/{record['head']}?per_page=100")
-        return {"parents": [p["sha"] for p in value.get("parents", [])],
-                "files": [{key: file[key] for key in ("filename", "status", "sha", "previous_filename") if key in file}
-                          for file in value.get("files", [])],
-                "scope": "first page of immutable HEAD commit changes"}
+        pages = g.api(f"repos/{record['repository']}/commits/{record['head']}?per_page=100", "--paginate", "--slurp")
+        if not pages:
+            return {"state": "unavailable", "parents": [], "files": []}
+        files = {file["filename"]: {key: file[key] for key in ("filename", "status", "sha", "previous_filename") if key in file}
+                 for page in pages for file in page.get("files", [])}
+        return {"parents": [p["sha"] for p in pages[0].get("parents", [])],
+                "files": list(files.values()),
+                "scope": "paginated immutable HEAD commit changes within GitHub's endpoint file limit"}
     except (subprocess.CalledProcessError, KeyError, TypeError):
         return {"state": "unavailable", "parents": [], "files": []}
 
@@ -130,4 +133,4 @@ def python_analysis(record):
         except (SyntaxError, ValueError, UnicodeError, RecursionError, subprocess.CalledProcessError) as error:
             rows.append({"file": path, "state": "unavailable", "error": type(error).__name__, "line": getattr(error, "lineno", None)})
     return {"files": rows, "syntax_duplicate_groups": [items for items in groups.values() if len(items) > 1],
-            "scope": "changed Python files in HEAD first-page diff; lexical symbols, syntax identity and local call candidates, not runtime binding or full dataflow"}
+            "scope": "changed Python files in paginated HEAD diff; lexical symbols, syntax identity and local call candidates, not runtime binding or full dataflow"}

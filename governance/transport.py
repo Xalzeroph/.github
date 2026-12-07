@@ -41,8 +41,16 @@ class Transport:
             self.stats["requests"] += 1
             self.latency = elapsed if self.latency is None else (self.latency + elapsed) / 2
             remaining, reset = headers.get("x-ratelimit-remaining"), headers.get("x-ratelimit-reset")
-            if remaining is not None and reset is not None:
-                self.budget[headers.get("x-ratelimit-resource", "core")] = (int(remaining), int(reset))
+            if remaining is not None and reset is not None and remaining.isdecimal() and reset.isdecimal():
+                resource = headers.get("x-ratelimit-resource", "core")
+                observed = (int(remaining), int(reset))
+                prior = self.budget.get(resource)
+                # Concurrent replies can arrive out of order. Never increase a
+                # remaining allowance on the same reset window.
+                if prior is None or observed[1] > prior[1]:
+                    self.budget[resource] = observed
+                elif observed[1] == prior[1]:
+                    self.budget[resource] = (min(prior[0], observed[0]), observed[1])
             if LIMITED.search(error) or headers.get("retry-after") or remaining == "0":
                 # Do not consume more API budget in this invocation. A future
                 # scheduled run may resume after the server's stated reset.
@@ -96,7 +104,9 @@ class Transport:
                 self.feedback(monotonic() - start, headers, error)
 
     def call(self, endpoint, *flags, payload=None, raw=False):
-        read_only = (payload is None and "--method" not in flags) or (
+        method = next((flags[index + 1].upper() for index, flag in enumerate(flags[:-1])
+                       if flag in ("--method", "-X")), None)
+        read_only = (payload is None and method in (None, "GET", "HEAD")) or (
             endpoint == "graphql" and payload is not None and payload.get("query", "").lstrip().startswith("query"))
         if not read_only:
             with self.writes:
