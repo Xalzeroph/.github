@@ -80,10 +80,54 @@ def counts(report):
                 [f"{r['repository']}:inventory" for r in inventory])) if unavailable or missing or inventory else None}
 
 
+def project_signals(report):
+    failures = {}
+    for row in report["results"]:
+        if row["state"] != "completed":
+            continue
+        data = row["result"]
+        repo, role = row["repository"], row["role"]
+        if role == "workflow":
+            for run in data.get("runs", {}).get("latest", []):
+                if run["conclusion"] in ("failure", "timed_out"):
+                    key = fingerprint([repo, role, run["id"], run["attempt"]])
+                    failures[key] = {"repository": repo, "role": role}
+        elif role == "deploy":
+            for environment in data.get("environments", []):
+                if environment["state"] in ("failure", "error"):
+                    key = fingerprint([repo, role, environment["deployment_id"], environment["state"]])
+                    failures[key] = {"repository": repo, "role": role}
+    return failures
+
+
+def operation_outcomes(report):
+    outcomes = Counter()
+    for row in report["results"]:
+        if row["state"] != "completed":
+            outcomes["unavailable"] += 1
+            continue
+        result = row.get("result", {})
+        if row.get("published"):
+            outcomes["check-published"] += 1
+        elif result.get("submitted") is True:
+            outcomes["submitted"] += 1
+        elif result.get("submitted") is False:
+            outcomes["not-submitted"] += 1
+        elif result.get("decision") == "applied":
+            outcomes["applied"] += 1
+        else:
+            outcomes["observed"] += 1
+    if report["missing_results"]:
+        outcomes["missing"] += len(report["missing_results"])
+    return dict(outcomes)
+
+
 def update_state(previous, report, snapshot, run_url, now):
     state = dict(previous)
     state["owner"] = report["owner"]
     state["last_run"] = {"url": run_url, "operation": report["operation"], "at": now, **counts(report)}
+    if report["operation"] != "inspect":
+        state["last_run"]["outcomes"] = operation_outcomes(report)
     if report["operation"] != "inspect" or not snapshot["full_inspection"]:
         return state
     latest = state["last_run"]
@@ -109,10 +153,15 @@ def update_state(previous, report, snapshot, run_url, now):
             if key not in tasks and item["repository"] in visible:
                 tasks[key] = {**item, "state": "observation-incomplete"}
     state["proposals"] = tasks
+    signals = project_signals(report)
+    if latest["failure_signature"]:
+        signals = {**previous.get("project_signals", {}), **signals}
+    state["project_signals"] = signals
     state["latest_inspection"] = {**latest, "snapshot": report["snapshot_id"], "workers": workers,
         "active_repositories": len(visible), "graph_nodes": len(report["object_graph"]["nodes"]),
         "graph_edges": len(report["object_graph"]["edges"]),
         "proposal_count": len(tasks), "new_proposals": len(tasks.keys() - previous_tasks.keys()),
+        "project_failure_signals": len(signals),
         "no_longer_observed": len(previous_tasks.keys() - tasks.keys()),
         "waves": [len(wave) for wave in plan.get("schedule", {}).get("waves", [])]}
     return state
@@ -138,6 +187,7 @@ def dashboard(state):
             lines.append(f"| {role} | {row['assigned']} | {row['completed']} | {proposed[role]} |")
         lines += ["", f"## Proposed work ({latest['proposal_count']})", "",
                   f"New: {latest['new_proposals']} · No longer observed: {latest['no_longer_observed']}",
+                  f"Observed CI/deployment failure signals: {latest.get('project_failure_signals', 0)}",
                   "", "Proposed work is not completed maintenance. A missing signal is not proof of a fix.",
                   "", "[Machine-readable proposal index](fleet-state.json)", "",
                   "| Role | Operation | Proposals |", "| --- | --- | ---: |"]
@@ -145,6 +195,7 @@ def dashboard(state):
             lines.append(f"| {role} | {operation} | {number} |")
     last = state["last_run"]
     lines += ["", "## Last run", "", f"[{last['operation']}]({last['url']}) · {last['at']} · {last['completed']}/{last['expected']} worker tasks completed",
+              *([f"Reported operation outcomes: {last['outcomes']}"] if last.get("outcomes") else []),
               "", "## Submit a task", "", "Create a central Issue with the exact title `/fleet inspect`, `/fleet inspect Noetrium` or `/fleet inspect * security`.",
               "Only owner-authored read-only commands are accepted. Authorized maintenance operations use the Actions dispatch form; an App identity is required.",
               "", "Sensitive findings and raw reports are not copied into this public dashboard.", ""]
@@ -234,31 +285,47 @@ def inbox(repository):
     })["number"]
 
 
+def post_notice(repository, owner, title, body, key):
+    marker = f"<!-- fleet-notice:{fingerprint(key)[:24]} -->"
+    number = inbox(repository)
+    endpoint = f"repos/{repository}/issues/{number}/comments"
+    if not any(marker in (comment.get("body") or "") and comment["user"]["login"] == "github-actions[bot]"
+               for comment in g.pages(endpoint + "?per_page=100")):
+        g.api(endpoint, "--method", "POST", payload={"body": f"@{owner} **{title}**\n\n{body}\n\n{marker}"})
+
+
 def notify(repository, previous, state, run_url, now):
+    owner = state["owner"]
+    last = state["last_run"]
+    links = f"[Latest run]({run_url}) · [Operations console](https://github.com/{repository}/tree/{STATE_BRANCH})"
+    if last["operation"] not in ("inspect", "audit"):
+        post_notice(repository, owner, "Maintenance operation result",
+                    f"Operation: {last['operation']}. Assigned: {last['expected']}; worker responses: {last['completed']}. "
+                    f"Outcomes: {last.get('outcomes', {})}. A submitted operation is not proof of successful downstream execution.\n\n{links}",
+                    ["operation", run_url, os.environ.get("GITHUB_RUN_ATTEMPT", "1")])
+        return
     latest = state.get("latest_inspection")
     if not latest or latest["url"] != run_url:
         return
     week = now.strftime("%G-W%V")
     notices = dict(previous.get("notices", {}))
-    failed = latest["failure_signature"]
-    prior = notices.get("failure")
+    failed, prior = latest["failure_signature"], notices.get("failure")
+    signals = set(state.get("project_signals", {}))
+    # Compare against acknowledged observations, not merely the last stored report.
+    acknowledged = set(notices.get("project_signals", []))
+    new_signals = signals - acknowledged
     kind = "inspection-incomplete" if failed and failed != prior else "inspection-recovered" if prior and not failed else None
+    if new_signals and kind is None:
+        kind = "new-project-failure"
     if kind is None and notices.get("week") == week:
         return
     kind = kind or "weekly-digest"
-    marker = f"<!-- fleet-notice:{fingerprint([kind, week, failed, prior])[:24]} -->"
-    number = inbox(repository)
-    endpoint = f"repos/{repository}/issues/{number}/comments"
-    if not any(marker in (comment.get("body") or "") and comment["user"]["login"] == "github-actions[bot]"
-               for comment in g.pages(endpoint + "?per_page=100")):
-        owner = state["owner"]
-        title = kind.replace("-", " ").capitalize()
-        g.api(endpoint, "--method", "POST", payload={"body":
-            f"@{owner} **{title}**\n\n"
-            f"Worker tasks: {latest['completed']}/{latest['expected']}; missing: {latest['missing']}; unavailable: {latest['unavailable']}; "
-            f"inventory unavailable: {latest['inventory_unavailable']}.\n\n"
-            f"[Latest run]({run_url}) · [Operations console](https://github.com/{repository}/tree/{STATE_BRANCH})\n\n{marker}"})
-    state["notices"] = {"week": week, "failure": failed}
+    post_notice(repository, owner, kind.replace("-", " ").capitalize(),
+                f"Worker tasks: {latest['completed']}/{latest['expected']}; missing: {latest['missing']}; unavailable: {latest['unavailable']}; "
+                f"inventory unavailable: {latest['inventory_unavailable']}. New public CI/deployment failure signals: {len(new_signals)}. "
+                f"These are observations, not confirmed root causes.\n\n{links}",
+                [kind, week, failed, prior, sorted(new_signals)])
+    state["notices"] = {"week": week, "failure": failed, "project_signals": sorted(signals)}
 
 
 def publish(args):

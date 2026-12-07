@@ -24,7 +24,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: governance-fleet
+  group: ${{ github.event_name == 'issues' && (github.event.issue.user.login != github.repository_owner || github.event.sender.login != github.repository_owner || !startsWith(github.event.issue.title, '/fleet inspect')) && format('fleet-ignored-{0}', github.run_id) || 'governance-fleet' }}
   cancel-in-progress: false
 jobs:
   coordinator:
