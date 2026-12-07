@@ -20,3 +20,9 @@ If a run fails, inspect the role and request evidence before retrying.
 Rate-limit feedback stops further requests in the affected invocation.
 The next eligible run re-observes current state; do not replay a stale
 write proposal. Keep private observations out of public reports.
+
+The coordinator checks the actual remaining core allowance before loading
+inventory dependencies. Exhaustion records the server-reported reset time
+and terminates the inspection without performing additional inventory calls.
+Targeted inspection may restore the full public cache, but only full
+inspections publish a new cache snapshot.

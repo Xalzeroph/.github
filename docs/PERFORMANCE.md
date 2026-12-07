@@ -28,3 +28,7 @@ Source-only commits execute offline CLI checks instead of a fleet-wide
 remote scan. A targeted public request resolves the repository directly
 rather than enumerating the account inventory. Live API allowance is
 reported at the start of an inspection.
+
+A targeted inspection shares reusable public observations with full
+inspection; it does not overwrite the full inventory cache. The allowance
+endpoint is checked before remote enumeration.
