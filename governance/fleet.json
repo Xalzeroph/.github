@@ -31,6 +31,9 @@
       },
       "repair-docs": {
         "contents": "read"
+      },
+      "propose-patch": {
+        "contents": "read"
       }
     }
   },
@@ -61,6 +64,10 @@
         "checks": "write",
         "pull_requests": "read",
         "contents": "read"
+      },
+      "propose-patch": {
+        "contents": "write",
+        "pull_requests": "write"
       }
     },
     "immutable_evidence": true,
@@ -101,13 +108,15 @@
       "inspect": {
         "contents": "read",
         "security_events": "read",
-        "vulnerability_alerts": "read"
+        "vulnerability_alerts": "read",
+        "secret_scanning_alerts": "read"
       },
       "advisory": {
         "contents": "read",
         "checks": "write",
         "security_events": "read",
-        "vulnerability_alerts": "read"
+        "vulnerability_alerts": "read",
+        "secret_scanning_alerts": "read"
       }
     },
     "evidence_inputs": [
@@ -127,12 +136,17 @@
       "advisory": {
         "contents": "read",
         "checks": "write"
+      },
+      "propose-patch": {
+        "contents": "write",
+        "pull_requests": "write"
       }
     },
     "immutable_evidence": true,
     "evidence_inputs": [
       "lock_evidence",
-      "manifest_evidence"
+      "manifest_evidence",
+      "head_evidence"
     ]
   },
   "workflow": {
@@ -181,6 +195,10 @@
       },
       "draft-release": {
         "contents": "write"
+      },
+      "propose-patch": {
+        "contents": "write",
+        "pull_requests": "write"
       }
     },
     "evidence_inputs": [

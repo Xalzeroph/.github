@@ -21,7 +21,7 @@ from document_model import documents
 from provenance import collect as collect_provenance
 from project_artifacts import artifact_evidence
 from maintenance_plan import plan as maintenance_proposals
-from native_maintenance import dispatch, draft_release, repair_docs
+from native_maintenance import dispatch, draft_release, repair_docs, approved_patch
 from workflow_model import workflow_evidence
 from capabilities import HANDLERS, lock_evidence, pull_evidence, retry_failed, apply_labels, public_packages, issue_evidence, manifest_evidence
 
@@ -31,7 +31,9 @@ OPERATIONS = tuple(ROLES["coordinator"]["operations"])
 WORKERS = {role: spec for role, spec in ROLES.items() if role != "coordinator"}
 MAINTENANCE = {("maintain", "workflow"): ("retry_workflow_ids", retry_failed), ("maintain", "community"): ("issue_labels", apply_labels),
                ("dispatch", "workflow"): ("dispatch_workflow", dispatch), ("draft-release", "release"): ("release_draft_tag", draft_release),
-               ("repair-docs", "docs"): ("repair_readme_case", repair_docs)}
+               ("repair-docs", "docs"): ("repair_readme_case", repair_docs),
+               **{("propose-patch", role): ("approved_patch", approved_patch)
+                  for role in ("code", "dependency", "release")}}
 TARGETED = {operation for operation, role in MAINTENANCE}
 
 
@@ -137,11 +139,15 @@ def plan(args):
                         "permissions": {}, "cache": any(ROLES[role].get("immutable_evidence", False) for role in public),
                         "repositories": ""})
     matrix = {"include": entries}
-    if not any(r["authorization"].get("publish_security_counts") for r in eligible if r["repository"] in assignments.get("security", [])):
-        for entry in matrix["include"]:
-            if entry["role"] == "security":
-                for permission in ("security_events", "vulnerability_alerts"):
-                    entry["permissions"].pop(permission, None)
+    for entry in matrix["include"]:
+        if entry["role"] != "security":
+            continue
+        targets = [r for r in eligible if r["repository"] in assignments.get("security", [])]
+        if not any(r["authorization"].get("publish_security_counts") for r in targets):
+            for permission in ("security_events", "vulnerability_alerts"):
+                entry["permissions"].pop(permission, None)
+        if not any(r["authorization"].get("publish_secret_counts") for r in targets):
+            entry["permissions"].pop("secret_scanning_alerts", None)
     if output := os.environ.get("GITHUB_OUTPUT"):
         with open(output, "a", encoding="utf-8") as stream:
             print("matrix=" + json.dumps(matrix, separators=(",", ":")), file=stream)
@@ -179,7 +185,10 @@ def execute(record, role, operation, slug):
             repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
             result["result"] = {"decision": g.apply(repo, record, record["plan"])}
         elif operation in TARGETED:
-            result["result"] = MAINTENANCE[operation, role][1](record)
+            if operation == "propose-patch":
+                result["result"] = approved_patch(record, role)
+            else:
+                result["result"] = MAINTENANCE[operation, role][1](record)
         else:
             result["result"] = HANDLERS[role](record)
             if operation == "advisory" and role in record["authorization"].get("advisory_checks", []):
@@ -572,6 +581,18 @@ def main():
     p.set_defaults(run=symbols)
     p = sub.add_parser("coverage")
     p.set_defaults(run=coverage)
+    from dependency_versions import lookup_command
+    p = sub.add_parser("versions", help="Explicit public registry version lookup (no automatic registry traffic)")
+    p.add_argument("--ecosystem", choices=("pip", "npm", "rust"), required=True)
+    p.add_argument("--package", required=True)
+    p.add_argument("--specifier", default="")
+    p.set_defaults(run=lookup_command)
+    from repository_transfer import bundle_command
+    p = sub.add_parser("bundle", help="Create an independent local Git bundle from one owned public repository")
+    p.add_argument("--owner", required=True)
+    p.add_argument("--repository", required=True)
+    p.add_argument("--output", required=True)
+    p.set_defaults(run=bundle_command)
     p = sub.add_parser("impact")
     p.add_argument("--repository", required=True)
     p.add_argument("--report", default="fleet-summary.json")

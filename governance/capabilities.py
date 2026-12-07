@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from urllib.parse import quote, quote_plus, unquote, urlencode, urlsplit
 
 import inventory as g
-from source_model import python_analysis
+from source_model import python_analysis, multilingual_analysis
 from review_model import pull_evidence
 from document_model import documents
 from workflow_timing import analyze as analyze_timing, optimization_proposals
@@ -37,7 +37,7 @@ def code(record):
     api_specs = [p for p in record["paths"] if PurePosixPath(p).name.casefold() in
                  {"openapi.yaml", "openapi.yml", "openapi.json", "swagger.yaml", "swagger.yml", "swagger.json"} or p.endswith(".proto")]
     return {"modules": record["modules"], **record["structure"], "open_pr_diffs": changes,
-            "python_analysis": python_analysis(record),
+            "python_analysis": python_analysis(record), "multilingual_analysis": multilingual_analysis(record),
             "api_spec_paths": api_specs, "artifact_evidence": {key: record["artifact_evidence"][key] for key in ("api", "api_changes", "errors")}, "diff_scope": "live pull request file metadata, not semantic code review"}
 
 
@@ -51,11 +51,21 @@ def security_counts(record):
         for name, suffix in (("code_scanning", "/code-scanning/alerts"), ("dependabot", "/dependabot/alerts"))}
 
 
+def secret_counts(record):
+    # Only native aggregate counts; never return secret values, locations or bodies.
+    if not record["authorization"].get("publish_secret_counts"):
+        return {"state": "not-authorized"}
+    return optional_observation(
+        lambda: sum(len(page) for page in g.TRANSPORT.pages(
+            f"repos/{record['repository']}/secret-scanning/alerts?state=open&per_page=100")),
+        lambda count: {"open": count})
+
+
 def security(record):
     locked = record["lock_evidence"]["packages"]
     return {**{key: record['workflow_evidence'][key] for key in ('references', 'findings', 'unpinned')},
             "unavailable_definitions": [model["file"] for model in record["workflow_evidence"]["models"] if model.get("state") == "unavailable"],
-            "native_alert_counts": security_counts(record), "tracked_sarif": record["artifact_evidence"]["sarif"], "pinned_provenance": record["workflow_provenance"],
+            "native_alert_counts": security_counts(record), "native_secret_alert_count": secret_counts(record), "tracked_sarif": record["artifact_evidence"]["sarif"], "pinned_provenance": record["workflow_provenance"],
             "advisories": advisory_matches(locked),
             "queried_versions": {ecosystem: len(packages) for ecosystem, packages in locked.items()},
             "lock_sources": record["lock_evidence"]["locks"],
@@ -164,7 +174,7 @@ def manifest_revision(record):
 
 @immutable(manifest_revision)
 def manifest_evidence(record):
-    manifests, versions = [], []
+    manifests, versions, python_constraints = [], [], []
     repository_links = set()
     for path, sha in record["files"].items():
         name = PurePosixPath(path).name
@@ -187,6 +197,10 @@ def manifest_evidence(record):
                 deps = {"dependencies": project.get("dependencies", []), "optional": project.get("optional-dependencies", {}),
                         "groups": data.get("dependency-groups", {}), "poetry": tool.get("poetry", {}).get("dependencies", {})}
                 extra = [tool.get("uv", {}).get("sources", {})]
+                from dependency_versions import requirements
+                python_constraints.extend(requirements(path, project.get("dependencies", []), "runtime"))
+                for group, values in project.get("optional-dependencies", {}).items():
+                    python_constraints.extend(requirements(path, values, "optional:" + group))
             elif name == "Cargo.toml":
                 data = tomllib.loads(raw)
                 package = data.get("package", {})
@@ -196,6 +210,8 @@ def manifest_evidence(record):
                 lines = [line for line in raw.splitlines() if line.strip() and not line.lstrip().startswith(("#", "-"))]
                 deps = {"requirement_lines": len(lines)}
                 extra = lines
+                from dependency_versions import requirements
+                python_constraints.extend(requirements(path, lines, "requirements"))
             repository_links.update(github_dependency_links([*deps.values(), *extra]))
             version = package.get("version")
             if isinstance(version, str):
@@ -207,6 +223,7 @@ def manifest_evidence(record):
     dependabot = bool(DEPENDABOT_PATHS.intersection(files))
     renovate = bool(RENOVATE_PATHS.intersection(files))
     return {"manifests": manifests, "repository_links": sorted(repository_links), "module_versions": versions,
+            "python_constraints": python_constraints,
             "tools": sorted({tool for module in record["modules"] for tool in module["tools"]}),
             "dependabot": dependabot, "renovate": renovate, "competing_updaters": dependabot and renovate}
 
@@ -223,6 +240,7 @@ def sbom_summary(data):
 
 
 def dependency(record):
+    from dependency_versions import compatibility
     sbom = optional_observation(
         lambda: g.api(f"repos/{record['repository']}/dependency-graph/sbom"), sbom_summary)
     graphs = record["lock_evidence"]["graphs"]
@@ -235,7 +253,22 @@ def dependency(record):
                             "multiple_versions": [{"package": name, "versions": sorted(values)}
                                                   for name, values in sorted(versions.items()) if len(values) > 1],
                             "unresolved": graph["unresolved"], "cycle_count": len(graph["cycles"])})
+    head = record["head_evidence"]
+    parents = head.get("parents", [])
+    review = {"state": "not-applicable"}
+    if head.get("state") == "unavailable":
+        review = {"state": "unavailable"}
+    elif parents:
+        review = optional_observation(
+            lambda: g.pages(f"repos/{record['repository']}/dependency-graph/compare/{parents[0]}...{record['head']}?per_page=100"),
+            lambda rows: [{"change": row.get("change_type"), "manifest": row.get("manifest"),
+                           "ecosystem": row.get("ecosystem"), "name": row.get("name"),
+                           "version": row.get("version"), "license": row.get("license"),
+                           "scope": row.get("scope"), "vulnerability_count": len(row.get("vulnerabilities") or [])}
+                          for row in rows])
     return {**record["manifest_evidence"], "locks": record["lock_evidence"]["locks"], "native_sbom": sbom,
+            "native_dependency_review": review,
+            "python_compatibility": compatibility(record["manifest_evidence"]["python_constraints"], graphs),
             "resolved_lock_graphs": graphs, "resolution_diagnostics": diagnostics,
             "resolution_scope": "observed locked versions and unresolved edges; multiple versions are not necessarily conflicts"}
 

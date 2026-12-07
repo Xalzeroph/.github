@@ -232,3 +232,57 @@ def python_analysis(record):
             rows.append({"file": path, "state": "unavailable", "error": type(error).__name__, "line": getattr(error, "lineno", None)})
     return {"files": rows, "syntax_duplicate_groups": [items for items in groups.values() if len(items) > 1],
             "scope": "changed Python files in paginated HEAD diff; compiler bindings, supported statement CFGs, syntax identity and local call candidates, not full runtime dataflow"}
+
+
+# Tree-sitter grammar bindings are installed only for the Code worker.
+# Language selection is a parser registry, not a project-specific rule.
+GRAMMARS = {
+    ".js": ("tree_sitter_javascript", "language", "javascript"),
+    ".jsx": ("tree_sitter_javascript", "language", "javascript"),
+    ".ts": ("tree_sitter_typescript", "language_typescript", "typescript"),
+    ".tsx": ("tree_sitter_typescript", "language_tsx", "tsx"),
+    ".go": ("tree_sitter_go", "language", "go"),
+    ".rs": ("tree_sitter_rust", "language", "rust"),
+}
+
+
+def syntax_projection(raw, path, grammar):
+    from importlib import import_module
+    from tree_sitter import Language, Parser
+    module, factory, name = grammar
+    parser = Parser(Language(getattr(import_module(module), factory)()))
+    tree = parser.parse(raw.encode("utf-8"))
+    root = tree.root_node
+    pending, kinds, errors = [root], Counter(), []
+    while pending:
+        node = pending.pop()
+        if node.is_named:
+            kinds[node.type] += 1
+        if node.is_error or node.is_missing:
+            errors.append({"kind": "missing" if node.is_missing else "error",
+                           "line": node.start_point.row + 1,
+                           "end_line": node.end_point.row + 1})
+        pending.extend(reversed(node.children))
+    return {"file": path, "language": name, "state": "syntax-error" if root.has_error else "observed",
+            "named_nodes": sum(kinds.values()), "node_types": dict(sorted(kinds.items())),
+            "diagnostics": errors, "scope": "native concrete syntax tree projection; no source text, execution or type resolution"}
+
+
+@immutable(lambda record: record["head"])
+def multilingual_analysis(record):
+    from pathlib import PurePosixPath
+    head = record["head_evidence"]
+    if head.get("state") == "unavailable":
+        return {"state": "unavailable", "files": []}
+    rows = []
+    for item in head["files"]:
+        path = item["filename"]
+        grammar = GRAMMARS.get(PurePosixPath(path).suffix.casefold())
+        if not grammar or item["status"] == "removed":
+            continue
+        try:
+            rows.append(file_observation(record, "syntax", path, item["sha"],
+                        lambda: syntax_projection(g.blob(record["repository"], item["sha"]), path, grammar)))
+        except (ImportError, AttributeError, ValueError, UnicodeError, subprocess.CalledProcessError) as error:
+            rows.append({"file": path, "language": grammar[2], "state": "unavailable", "error": type(error).__name__})
+    return {"files": rows, "scope": "changed JavaScript, JSX, TypeScript, TSX, Go and Rust files"}

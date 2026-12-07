@@ -223,13 +223,15 @@
       "id": "repository.repository-migration",
       "role": "repository",
       "name": "repository migration",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Verified local portable Git object bundle and native clone restore; remote transfer and metadata migration not executed or implemented."
     },
     {
       "id": "repository.independent-backup-and-recovery",
       "role": "repository",
       "name": "independent backup and recovery",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Explicit local Git bundle command creates and verifies independent public repository Git object backup; restore uses native Git. Metadata/LFS not included; not executed on any repository."
     },
     {
       "id": "repository.repository-activity-history",
@@ -289,7 +291,8 @@
       "id": "code.multi-language-syntax-trees",
       "role": "code",
       "name": "multi-language syntax trees",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Tree-sitter concrete syntax projection for changed JS/JSX/TS/TSX/Go/Rust plus existing Python AST; not full language coverage."
     },
     {
       "id": "code.control-flow",
@@ -327,19 +330,22 @@
       "id": "code.source-transformation",
       "role": "code",
       "name": "source transformation",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Explicit revision-bound text replacements reuse the existing deterministic transform function; no autonomous synthesis."
     },
     {
       "id": "code.repair-proposal",
       "role": "code",
       "name": "repair proposal",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Syntax diagnostics generate review tasks; explicit approved source replacements can produce a draft PR."
     },
     {
       "id": "code.pr-creation-and-update",
       "role": "code",
       "name": "PR creation and update",
-      "state": "planned"
+      "state": "conditional",
+      "implementation_scope": "Shared draft patch executor with idempotent branch/PR creation; Code App requires Contents write and Pull requests write approval. Existing PR updates not implemented."
     },
     {
       "id": "code.line-level-review",
@@ -478,7 +484,8 @@
       "id": "security.static-taint-propagation",
       "role": "security",
       "name": "static taint propagation",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Workflow root/job/step environment expression provenance to shell interpolation; no interprocedural source-level taint analysis."
     },
     {
       "id": "security.transitive-action-provenance",
@@ -496,7 +503,8 @@
       "id": "security.credential-safe-secret-detection",
       "role": "security",
       "name": "credential-safe secret detection",
-      "state": "planned"
+      "state": "conditional",
+      "implementation_scope": "Native open alert aggregate count only with explicit authorization and Secret scanning alerts read permission; not a standalone scanner."
     },
     {
       "id": "security.artifact-attestation-inspection",
@@ -580,13 +588,15 @@
       "id": "dependency.ecosystem-range-solving",
       "role": "dependency",
       "name": "ecosystem range solving",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "PEP 440/508 candidate matching using Packaging; explicit public PyPI candidates; transitive, npm and Cargo solving remains native project-owned work."
     },
     {
       "id": "dependency.version-lookup",
       "role": "dependency",
       "name": "version lookup",
-      "state": "planned"
+      "state": "implemented",
+      "implementation_scope": "Explicit CLI public PyPI, npm and crates.io version metadata lookup; no implicit package traffic."
     },
     {
       "id": "dependency.upgrade-planning",
@@ -598,19 +608,22 @@
       "id": "dependency.native-lock-regeneration",
       "role": "dependency",
       "name": "native lock regeneration",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Explicit native dispatch purpose delegates lock regeneration to project-owned workflow; no invented solver or execution environment."
     },
     {
       "id": "dependency.update-pr-lifecycle",
       "role": "dependency",
       "name": "update PR lifecycle",
-      "state": "planned"
+      "state": "conditional",
+      "implementation_scope": "Explicit approved dependency patch draft PR through shared executor; current App write permissions not granted; no automatic resolver or merge."
     },
     {
       "id": "dependency.dependency-compatibility-analysis",
       "role": "dependency",
       "name": "dependency compatibility analysis",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "PEP 440 direct same-module locked candidate comparisons and native dependency review; no full resolver or runtime test."
     },
     {
       "id": "workflow.workflow-yaml-structure",
@@ -802,7 +815,8 @@
       "id": "release.release-pr-lifecycle",
       "role": "release",
       "name": "release PR lifecycle",
-      "state": "planned"
+      "state": "conditional",
+      "implementation_scope": "Explicit approved release patch draft PR through shared executor; current App PR write permission not granted."
     },
     {
       "id": "release.package-version-history",
@@ -857,7 +871,8 @@
       "id": "deploy.authorized-native-deployment-coordination",
       "role": "deploy",
       "name": "authorized native deployment coordination",
-      "state": "planned"
+      "state": "partial",
+      "implementation_scope": "Explicit native dispatch purpose uses existing Workflow identity and declared workflow; deployment completion must be observed separately."
     },
     {
       "id": "deploy.pages-build-history",

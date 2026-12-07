@@ -9,6 +9,9 @@ import inventory as g
 
 def dispatch(record):
     spec = record["authorization"]["maintenance"]["dispatch_workflow"]
+    purpose = spec.get("purpose", "workflow")
+    if purpose not in ("workflow", "quality", "dependency", "release", "deploy"):
+        raise ValueError("Unknown native dispatch purpose")
     identifier = int(spec["id"])
     endpoint = f"repos/{record['repository']}/actions/workflows/{identifier}"
     repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
@@ -23,7 +26,7 @@ def dispatch(record):
     if g.ref(repo) != record["head"]:
         return {"state": "changed", "submitted": False}
     g.api(endpoint + "/dispatches", "--method", "POST", payload={"ref": record["default_branch"], "inputs": inputs})
-    return {"state": "submitted", "submitted": True, "workflow_id": identifier}
+    return {"state": "submitted", "submitted": True, "workflow_id": identifier, "purpose": purpose}
 
 
 def draft_release(record):
@@ -57,7 +60,19 @@ def repair_docs(record):
             patches[path] = transform(g.blob(repo, record["files"][path]), document["repairs"])
     if not patches:
         return {"state": "no-changes", "submitted": False}
-    branch = "engineering/docs-case/" + record["head"]
+    return draft_patch(record, "docs-case", patches, "docs: correct tracked link path casing",
+                       "Correct case-only relative README links to uniquely matching tracked paths. Review the diff before merging.")
+
+
+def draft_patch(record, namespace, patches, title, body):
+    """One native draft-PR executor for all explicit, revision-bound changes."""
+    from evidence import fingerprint
+    repo = record["repository"]
+    endpoint = f"repos/{repo}"
+    current = {"full_name": repo, "default_branch": record["default_branch"]}
+    if g.ref(current) != record["head"]:
+        return {"state": "changed", "submitted": False}
+    branch = f"engineering/{namespace}/{record['head']}-{fingerprint(patches)[:16]}"
     owner = repo.split("/", 1)[0]
     existing = g.api(endpoint + "/pulls?state=all&head=" + quote(owner + ":" + branch, safe=""))
     if existing:
@@ -71,7 +86,7 @@ def repair_docs(record):
         head = g.api(endpoint + "/git/refs", "--method", "POST",
                      payload={"ref": "refs/heads/" + branch, "sha": record["head"]})["object"]["sha"]
     if head == record["head"]:
-        g.commit_files(repo, branch, head, "docs: correct tracked link path casing", patches)
+        g.commit_files(repo, branch, head, title, patches)
     else:
         # Resume only a single, exact prior repair commit. Never overwrite an
         # independently changed branch or reapply an ambiguous mutation.
@@ -83,8 +98,30 @@ def repair_docs(record):
         if comparison["status"] != "ahead" or comparison["ahead_by"] != 1 or len(comparison.get("files", [])) != len(patches) or observed != {path: blob_oid(content) for path, content in patches.items()}:
             return {"state": "branch-diverged", "submitted": False}
     pull = g.api(endpoint + "/pulls", "--method", "POST", payload={
-        "title": "docs: correct tracked link path casing", "head": branch, "base": record["default_branch"],
-        "body": "Correct case-only relative README links to uniquely matching tracked paths. Review the diff before merging.",
+        "title": title, "head": branch, "base": record["default_branch"],
+        "body": body,
         "draft": True,
     })
     return {"state": "proposed", "submitted": True, "pull": pull["number"], "files": sorted(patches)}
+
+
+def approved_patch(record, role):
+    """Apply only owner-approved replacements to an exact public source revision."""
+    from document_model import transform
+    spec = record["authorization"]["maintenance"]["approved_patch"]
+    if spec.get("role") != role or spec.get("head") != record["head"]:
+        return {"state": "changed-or-unapproved", "submitted": False}
+    patches = {}
+    for path, replacements in spec["files"].items():
+        # Existing tracked files only, no workflow or policy changes through
+        # a general source patch. Workflow ownership stays with Workflow.
+        if path not in record["files"] or path.startswith(".github/"):
+            raise ValueError("Patch outside approved tracked source")
+        raw = g.blob(record["repository"], record["files"][path])
+        changed = transform(raw, replacements)
+        if raw != changed:
+            patches[path] = changed
+    if not patches:
+        return {"state": "no-changes", "submitted": False}
+    return draft_patch(record, role, patches, spec["title"],
+                       "Owner-approved revision-bound replacements. Review the native diff before merging.")

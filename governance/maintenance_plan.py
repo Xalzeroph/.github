@@ -65,6 +65,11 @@ def plan(results, missing):
                         add(repo, role, "review-python-unreachable-statements", {
                             "file": row["file"], "scope": scope, "lines": flow["structurally_unreachable_lines"],
                             "head": successful[(repo, role)]["head"]})
+            for row in data.get("multilingual_analysis", {}).get("files", []):
+                if row.get("state") == "syntax-error":
+                    add(repo, role, "review-language-syntax", {
+                        "file": row["file"], "language": row["language"], "diagnostics": row["diagnostics"],
+                        "head": successful[(repo, role)]["head"]})
             for change in data.get("artifact_evidence", {}).get("api_changes", []):
                 if change["removed_routes"] or change["potential_breaking_changes"]:
                     add(repo, role, "review-api-contract-change", {"file": change["file"], "parent": change["parent"],
@@ -104,6 +109,12 @@ def plan(results, missing):
         elif role == "dependency":
             if data.get("competing_updaters"):
                 add(repo, role, "review-update-ownership", {"competing_updaters": True})
+            for constraint in data.get("python_compatibility", []):
+                if constraint["state"] == "no-matching-locked-version":
+                    add(repo, role, "review-python-version-constraint", constraint)
+            for change in data.get("native_dependency_review", {}).get("data", []):
+                if change["vulnerability_count"]:
+                    add(repo, role, "review-native-dependency-change", change)
             for diagnostic in data.get("resolution_diagnostics", []):
                 if diagnostic["unresolved"] or diagnostic["cycle_count"]:
                     add(repo, role, "review-lock-graph-resolution", {key: diagnostic[key] for key in ("file", "ecosystem", "unresolved", "cycle_count")})

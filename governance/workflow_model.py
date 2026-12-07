@@ -101,6 +101,23 @@ def parse(path, text):
                        "has_default": "default" in mapping(spec)}
                 for name, spec in items.items()}
     jobs, references, findings = {}, [], []
+    env_reference = re.compile(r"\$\{\{[^}]*?\benv\.([A-Za-z_][A-Za-z0-9_]*)\b", re.I)
+
+    def tainted_environment(node, inherited):
+        # Scope overrides replace inherited values. GitHub does not support
+        # references between entries in the same env map.
+        result = set(inherited)
+        for key, value in mapping(node).items():
+            script = scalar(value) or ""
+            name = key.casefold()
+            if UNTRUSTED.search(script) or any(ref.casefold() in inherited for ref in env_reference.findall(script)):
+                result.add(name)
+            else:
+                result.discard(name)
+        return result
+
+    root_taint = tainted_environment(root.get("env"), set())
+
     def finding(node, rule, job=None, step=None):
         findings.append({"file": path, "line": node.start_mark.line + 1, "rule": rule, "job": job, "step": step})
     def inspect_permissions(node, job=None):
@@ -124,14 +141,19 @@ def parse(path, text):
         job["matrix_base_combinations"] = (prod(job["matrix_axes"].values()) if job["matrix_axes"] and all(v is not None for v in job["matrix_axes"].values()) else None)
         jobs[name] = job
         inspect_permissions(spec.get("permissions"), name)
+        job_taint = tainted_environment(spec.get("env"), root_taint)
         for step, item in [(None, spec), *((i, mapping(node)) for i, node in enumerate(sequence(spec.get("steps")), 1))]:
             if ref := reference(item.get("uses"), name, step):
                 references.append({"file": path, **ref})
                 if not ref["immutable"]:
                     finding(item["uses"], "mutable-or-unresolved-action-reference", name, step)
             run = item.get("run")
-            if (script := scalar(run)) and UNTRUSTED.search(script):
-                finding(run, "untrusted-event-expression-in-shell", name, step)
+            if script := scalar(run):
+                if UNTRUSTED.search(script):
+                    finding(run, "untrusted-event-expression-in-shell", name, step)
+                step_taint = tainted_environment(item.get("env"), job_taint) if step is not None else job_taint
+                if any(ref.casefold() in step_taint for ref in env_reference.findall(script)):
+                    finding(run, "untrusted-environment-expression-in-shell", name, step)
     return {"file": path, "events": events, "dispatch_inputs": input_schema(dispatch),
             "call_inputs": input_schema(call), "permissions": permissions(root.get("permissions")) if "permissions" in root else None,
             "jobs": jobs, "topology": topology(jobs), "references": references, "findings": findings}

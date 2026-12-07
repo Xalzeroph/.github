@@ -16,7 +16,7 @@ CURRENT = ContextVar("evidence_cache", default=None)
 def signature():
     digest = hashlib.sha256()
     for path in sorted(Path(__file__).parent.iterdir()):
-        if path.suffix in {".py", ".json"}:
+        if path.suffix in {".py", ".json", ".txt"}:
             digest.update(path.name.encode())
             digest.update(path.read_bytes())
     return digest.hexdigest()
