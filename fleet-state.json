@@ -1,0 +1,2092 @@
+{
+  "owner": "Xalzeroph",
+  "last_run": {
+    "url": "https://github.com/Xalzeroph/.github/actions/runs/47754038465",
+    "operation": "inspect",
+    "at": "2026-12-07T05:09:01.906210+00:00",
+    "expected": 99,
+    "completed": 99,
+    "missing": 0,
+    "unavailable": 0,
+    "inventory_unavailable": 0,
+    "failure_signature": null
+  },
+  "proposals": {
+    "13b458ca0ef964c085b07ee2": {
+      "id": "13b458ca0ef964c085b07ee2",
+      "repository": "Xalzeroph/AnchorBell",
+      "role": "docs",
+      "operation": "repair-relative-link",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "b2f8e22784f48ff25d4068e1": {
+      "id": "b2f8e22784f48ff25d4068e1",
+      "repository": "Xalzeroph/AnchorBell",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "8eca498c640a82c5f4baa3cc": {
+      "id": "8eca498c640a82c5f4baa3cc",
+      "repository": "Xalzeroph/AnchorBell",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "b2f8e22784f48ff25d4068e1"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "f59a610d0563b39462b72cbf": {
+      "id": "f59a610d0563b39462b72cbf",
+      "repository": "Xalzeroph/AnchorBell",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "b855bb34407dd993e47eff94": {
+      "id": "b855bb34407dd993e47eff94",
+      "repository": "Xalzeroph/AnchorBell",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "f59a610d0563b39462b72cbf"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "a1e5cc8a64413b5df86ca7e6": {
+      "id": "a1e5cc8a64413b5df86ca7e6",
+      "repository": "Xalzeroph/AnchorBell",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "5567679c1929a0f12844449c": {
+      "id": "5567679c1929a0f12844449c",
+      "repository": "Xalzeroph/AnchorBell",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "a1e5cc8a64413b5df86ca7e6"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "ffcee14624c9fcd748406697": {
+      "id": "ffcee14624c9fcd748406697",
+      "repository": "Xalzeroph/AnchorBell",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "0b43405cf631108e2a6b80f0": {
+      "id": "0b43405cf631108e2a6b80f0",
+      "repository": "Xalzeroph/AnchorBell",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "ffcee14624c9fcd748406697"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "c03323e3bc6450770e81b92a": {
+      "id": "c03323e3bc6450770e81b92a",
+      "repository": "Xalzeroph/Charterion",
+      "role": "community",
+      "operation": "review-pull-readiness",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "6b20cf2d62a9380206cce378": {
+      "id": "6b20cf2d62a9380206cce378",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "1ee3b4e98eba539132b8cf19": {
+      "id": "1ee3b4e98eba539132b8cf19",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "6b20cf2d62a9380206cce378"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "a2fbd53cffad9103416ab2bd": {
+      "id": "a2fbd53cffad9103416ab2bd",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "7a8d87bf9e84f099ef93c0b4": {
+      "id": "7a8d87bf9e84f099ef93c0b4",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "a2fbd53cffad9103416ab2bd"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "622f3e70dcc974fcceb55dee": {
+      "id": "622f3e70dcc974fcceb55dee",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "38e1b5715ec4c6d4c4551e91": {
+      "id": "38e1b5715ec4c6d4c4551e91",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "622f3e70dcc974fcceb55dee"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "05e49c9aa6c23a294a350ad4": {
+      "id": "05e49c9aa6c23a294a350ad4",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "4b0ec337cbb9145fbcd91bc0": {
+      "id": "4b0ec337cbb9145fbcd91bc0",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "05e49c9aa6c23a294a350ad4"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "fc4969fe73672ed20099b676": {
+      "id": "fc4969fe73672ed20099b676",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "d644bffb819a07918c09c153": {
+      "id": "d644bffb819a07918c09c153",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "fc4969fe73672ed20099b676"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "4346e9d509eed1613a87b26f": {
+      "id": "4346e9d509eed1613a87b26f",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "1dd0eb022bdc72e615c0bd96": {
+      "id": "1dd0eb022bdc72e615c0bd96",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "4346e9d509eed1613a87b26f"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "a48d8388f9f2ec7408beec15": {
+      "id": "a48d8388f9f2ec7408beec15",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "bce2f5b51c01986366ebd16a": {
+      "id": "bce2f5b51c01986366ebd16a",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "a48d8388f9f2ec7408beec15"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "bed9c663fefe6f7c4c912a67": {
+      "id": "bed9c663fefe6f7c4c912a67",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "eeab995c672e475edffaaf3a": {
+      "id": "eeab995c672e475edffaaf3a",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "bed9c663fefe6f7c4c912a67"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "77b2274dba47d138c0b0cfd9": {
+      "id": "77b2274dba47d138c0b0cfd9",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "48266b823b0c8100d192eb34": {
+      "id": "48266b823b0c8100d192eb34",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "77b2274dba47d138c0b0cfd9"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "2ea0e49698756633ae90260e": {
+      "id": "2ea0e49698756633ae90260e",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "8288d2120faf3a513d6ee31f": {
+      "id": "8288d2120faf3a513d6ee31f",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "2ea0e49698756633ae90260e"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "68db9287e5d88ea3bd4f932c": {
+      "id": "68db9287e5d88ea3bd4f932c",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "5571d294ee7fc5b85910b854": {
+      "id": "5571d294ee7fc5b85910b854",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "68db9287e5d88ea3bd4f932c"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "37b637cea4c84bb8db034bde": {
+      "id": "37b637cea4c84bb8db034bde",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "b2e3d4cf58c4aa4f38976681": {
+      "id": "b2e3d4cf58c4aa4f38976681",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "37b637cea4c84bb8db034bde"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "73ea7f8d972de0db863a24b7": {
+      "id": "73ea7f8d972de0db863a24b7",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "d85dd4e4166dfbe88bc0ec6c": {
+      "id": "d85dd4e4166dfbe88bc0ec6c",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "73ea7f8d972de0db863a24b7"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "5e9554ec728a4aae4829449d": {
+      "id": "5e9554ec728a4aae4829449d",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "137ff7c667624cde3228c200": {
+      "id": "137ff7c667624cde3228c200",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "5e9554ec728a4aae4829449d"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "42265d718cf00a99f5539e42": {
+      "id": "42265d718cf00a99f5539e42",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "662c36d7177fda6d6e228838": {
+      "id": "662c36d7177fda6d6e228838",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "42265d718cf00a99f5539e42"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "08fa35fb02d3f83362c5c6f4": {
+      "id": "08fa35fb02d3f83362c5c6f4",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "56b2519ca5212b0b0013989f": {
+      "id": "56b2519ca5212b0b0013989f",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "08fa35fb02d3f83362c5c6f4"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "e46598975533aba2f7679c7e": {
+      "id": "e46598975533aba2f7679c7e",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "18e40128d9bcb4e6d9c63c81": {
+      "id": "18e40128d9bcb4e6d9c63c81",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "e46598975533aba2f7679c7e"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "2b3129c4d8bdd0b27e4edf96": {
+      "id": "2b3129c4d8bdd0b27e4edf96",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "dca60f7c4c7e33c96daa0022": {
+      "id": "dca60f7c4c7e33c96daa0022",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "2b3129c4d8bdd0b27e4edf96"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "030d534444b80cce67321295": {
+      "id": "030d534444b80cce67321295",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "792fd496f7a9585b24ba9c26": {
+      "id": "792fd496f7a9585b24ba9c26",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "030d534444b80cce67321295"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "98fd61098e532d57cd7d161a": {
+      "id": "98fd61098e532d57cd7d161a",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "f14c22c32524e84090456033": {
+      "id": "f14c22c32524e84090456033",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "98fd61098e532d57cd7d161a"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "9a14432862d2e6d207810b1b": {
+      "id": "9a14432862d2e6d207810b1b",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "742c006a9f8f12d1db4f23e7": {
+      "id": "742c006a9f8f12d1db4f23e7",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "9a14432862d2e6d207810b1b"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "52766e62fc61da295aeff743": {
+      "id": "52766e62fc61da295aeff743",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "2433bcaae03cd45961a9e6fe": {
+      "id": "2433bcaae03cd45961a9e6fe",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "52766e62fc61da295aeff743"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "3a4edcb7e3717210e89b0915": {
+      "id": "3a4edcb7e3717210e89b0915",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "ee41fb8309a3e0f0115c5fa7": {
+      "id": "ee41fb8309a3e0f0115c5fa7",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "3a4edcb7e3717210e89b0915"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "e93b209087712c3590842a15": {
+      "id": "e93b209087712c3590842a15",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "d74a6ec3f5f5f845308c5f56": {
+      "id": "d74a6ec3f5f5f845308c5f56",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "e93b209087712c3590842a15"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "cdf023b247ee762f65993242": {
+      "id": "cdf023b247ee762f65993242",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "3ad3db3c2944385acbd9f6e8": {
+      "id": "3ad3db3c2944385acbd9f6e8",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "cdf023b247ee762f65993242"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "08b4ab9434252ac902daabea": {
+      "id": "08b4ab9434252ac902daabea",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "2fdd002ee27d06ef36f346bf": {
+      "id": "2fdd002ee27d06ef36f346bf",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "08b4ab9434252ac902daabea"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "e01270e0190780bd04dac5b0": {
+      "id": "e01270e0190780bd04dac5b0",
+      "repository": "Xalzeroph/Charterion",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "0bbdbd12f9760319b631970b": {
+      "id": "0bbdbd12f9760319b631970b",
+      "repository": "Xalzeroph/Charterion",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "e01270e0190780bd04dac5b0"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "c24238d70a483937e221f043": {
+      "id": "c24238d70a483937e221f043",
+      "repository": "Xalzeroph/Charterion",
+      "role": "workflow",
+      "operation": "investigate-failed-run",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "e7681c0b754403df52d59991": {
+      "id": "e7681c0b754403df52d59991",
+      "repository": "Xalzeroph/Charterion",
+      "role": "quality",
+      "operation": "review-failed-checks",
+      "requires": [
+        "c24238d70a483937e221f043"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "45b27df13cd0eb68600b99ff": {
+      "id": "45b27df13cd0eb68600b99ff",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "b038c5b08cb0abc97a71b01f": {
+      "id": "b038c5b08cb0abc97a71b01f",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "45b27df13cd0eb68600b99ff"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "bc05daf92030661f0a73f3df": {
+      "id": "bc05daf92030661f0a73f3df",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "9ec01939fd94bde8ccdda5e5": {
+      "id": "9ec01939fd94bde8ccdda5e5",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "bc05daf92030661f0a73f3df"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "69d20bc842905a60ff3c91df": {
+      "id": "69d20bc842905a60ff3c91df",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "a1ddd0b3f94ba83d3d498ae2": {
+      "id": "a1ddd0b3f94ba83d3d498ae2",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "69d20bc842905a60ff3c91df"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "1dde14ee1c5d48605bb4e4a9": {
+      "id": "1dde14ee1c5d48605bb4e4a9",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "b1e3bac731a0c5eafaeede90": {
+      "id": "b1e3bac731a0c5eafaeede90",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "1dde14ee1c5d48605bb4e4a9"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "94f5e8fc2312b48da4cab6ad": {
+      "id": "94f5e8fc2312b48da4cab6ad",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "0aa0c7b54b1e1f9849505db5": {
+      "id": "0aa0c7b54b1e1f9849505db5",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "94f5e8fc2312b48da4cab6ad"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "9d7123bc8f45eaa3394cc1a3": {
+      "id": "9d7123bc8f45eaa3394cc1a3",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "5301879d450a97f0ea02c4c7": {
+      "id": "5301879d450a97f0ea02c4c7",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "9d7123bc8f45eaa3394cc1a3"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "4f738f52be60810f29e8110c": {
+      "id": "4f738f52be60810f29e8110c",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "216bae1bb377ac7a0b44fb67": {
+      "id": "216bae1bb377ac7a0b44fb67",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "4f738f52be60810f29e8110c"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "53696b15cb54716f41c49d3e": {
+      "id": "53696b15cb54716f41c49d3e",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "f546451bf64ed6e6dc7b82a5": {
+      "id": "f546451bf64ed6e6dc7b82a5",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "53696b15cb54716f41c49d3e"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "526431adad35d69827c97618": {
+      "id": "526431adad35d69827c97618",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "c77bb69b5e3a11e1e885bdea": {
+      "id": "c77bb69b5e3a11e1e885bdea",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "526431adad35d69827c97618"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "bf34bb3ed1b8d44f452be90c": {
+      "id": "bf34bb3ed1b8d44f452be90c",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "ede3b23573150ba52ddb3ced": {
+      "id": "ede3b23573150ba52ddb3ced",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "bf34bb3ed1b8d44f452be90c"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "e0a15c96e926e8891647e6c9": {
+      "id": "e0a15c96e926e8891647e6c9",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "5249c03c0346c448bdd95ca2": {
+      "id": "5249c03c0346c448bdd95ca2",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "e0a15c96e926e8891647e6c9"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "f53dd0cb18fce1bed4028b3b": {
+      "id": "f53dd0cb18fce1bed4028b3b",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "8cb6d6fc8348dc05c5d36315": {
+      "id": "8cb6d6fc8348dc05c5d36315",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "f53dd0cb18fce1bed4028b3b"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "7214dc370e51e3e96a19be6b": {
+      "id": "7214dc370e51e3e96a19be6b",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "d4c662e97655c7cb90d8e0ff": {
+      "id": "d4c662e97655c7cb90d8e0ff",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "7214dc370e51e3e96a19be6b"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "d123bfcc1bff55eeead1416b": {
+      "id": "d123bfcc1bff55eeead1416b",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "93607d32e66945fb5e4d8310": {
+      "id": "93607d32e66945fb5e4d8310",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "d123bfcc1bff55eeead1416b"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "e5d17aae58f0e3b40eb2feb8": {
+      "id": "e5d17aae58f0e3b40eb2feb8",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "ece4abe247fe2561e5e89446": {
+      "id": "ece4abe247fe2561e5e89446",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "e5d17aae58f0e3b40eb2feb8"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "fccab7c52d7e395eb9463f0f": {
+      "id": "fccab7c52d7e395eb9463f0f",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "2bc0173074bad0fd19c93cdb": {
+      "id": "2bc0173074bad0fd19c93cdb",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "fccab7c52d7e395eb9463f0f"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "22583ef61516574cc226b4a8": {
+      "id": "22583ef61516574cc226b4a8",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "7d5dbb4869df6ef5d206fffb": {
+      "id": "7d5dbb4869df6ef5d206fffb",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "22583ef61516574cc226b4a8"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "e38d0201b92361f985276b97": {
+      "id": "e38d0201b92361f985276b97",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "dd9262bcbaf7022d6df52f47": {
+      "id": "dd9262bcbaf7022d6df52f47",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "e38d0201b92361f985276b97"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "edefe74b0741f806b6c661e0": {
+      "id": "edefe74b0741f806b6c661e0",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "96a530ed3fbb055ff7eaf354": {
+      "id": "96a530ed3fbb055ff7eaf354",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "edefe74b0741f806b6c661e0"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "c954d3b972cc20ef1f3e8d27": {
+      "id": "c954d3b972cc20ef1f3e8d27",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "fc88d0c47206efc3b0297646": {
+      "id": "fc88d0c47206efc3b0297646",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "c954d3b972cc20ef1f3e8d27"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "841baedd9bde4b69ddc775f4": {
+      "id": "841baedd9bde4b69ddc775f4",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "b32ef475d87dc63a95e781ba": {
+      "id": "b32ef475d87dc63a95e781ba",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "841baedd9bde4b69ddc775f4"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "52300e33d0a46a7cbf3851f7": {
+      "id": "52300e33d0a46a7cbf3851f7",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "b3324deb53f97752916ccd74": {
+      "id": "b3324deb53f97752916ccd74",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "52300e33d0a46a7cbf3851f7"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "972ab05d1d83d8ddc4c83caa": {
+      "id": "972ab05d1d83d8ddc4c83caa",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "2f996f6861d60c1e148a13c3": {
+      "id": "2f996f6861d60c1e148a13c3",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "972ab05d1d83d8ddc4c83caa"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "e9bc6b9f659fa6dd9da7e47c": {
+      "id": "e9bc6b9f659fa6dd9da7e47c",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "a6becc4e8dfbe16936685737": {
+      "id": "a6becc4e8dfbe16936685737",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "e9bc6b9f659fa6dd9da7e47c"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "5bf253d4b6eebbe1c62b79c2": {
+      "id": "5bf253d4b6eebbe1c62b79c2",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "3cb788eaf50da6b1acd3ed12": {
+      "id": "3cb788eaf50da6b1acd3ed12",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "5bf253d4b6eebbe1c62b79c2"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "2790d7274350106cf6add23a": {
+      "id": "2790d7274350106cf6add23a",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "d37548cfc21219fce2aeecd0": {
+      "id": "d37548cfc21219fce2aeecd0",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "2790d7274350106cf6add23a"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "47e06f24689a9e891ea3e7a7": {
+      "id": "47e06f24689a9e891ea3e7a7",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "562678a3325ead91305b8b48": {
+      "id": "562678a3325ead91305b8b48",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "47e06f24689a9e891ea3e7a7"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "220b9b7c61065653e24d4f39": {
+      "id": "220b9b7c61065653e24d4f39",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "9216d25683857f9462c0d61b": {
+      "id": "9216d25683857f9462c0d61b",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "220b9b7c61065653e24d4f39"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "719a8db9a3b3758b1dd8728d": {
+      "id": "719a8db9a3b3758b1dd8728d",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "aff362b75097d0195740cece": {
+      "id": "aff362b75097d0195740cece",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "719a8db9a3b3758b1dd8728d"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "eec86320c4704c124200a4e3": {
+      "id": "eec86320c4704c124200a4e3",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "dad0e99aa9f9ad1e96c47312": {
+      "id": "dad0e99aa9f9ad1e96c47312",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "eec86320c4704c124200a4e3"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "3daf800f37cfc407559b7051": {
+      "id": "3daf800f37cfc407559b7051",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "d1b0af9da67ebdd4e947687d": {
+      "id": "d1b0af9da67ebdd4e947687d",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "3daf800f37cfc407559b7051"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "ac084686b6a62df8c2820ccb": {
+      "id": "ac084686b6a62df8c2820ccb",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "55b75072f5d7f1045cc3b0b6": {
+      "id": "55b75072f5d7f1045cc3b0b6",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "ac084686b6a62df8c2820ccb"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "2b55fd6a93d5328a8d2e4de5": {
+      "id": "2b55fd6a93d5328a8d2e4de5",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "8778cbd93a549243b976099c": {
+      "id": "8778cbd93a549243b976099c",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "2b55fd6a93d5328a8d2e4de5"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "78edd939718047e78c1576fa": {
+      "id": "78edd939718047e78c1576fa",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "02916ced045b5a23625a3307": {
+      "id": "02916ced045b5a23625a3307",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "78edd939718047e78c1576fa"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "55fbbd278a38c0c5abb3966d": {
+      "id": "55fbbd278a38c0c5abb3966d",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "0b674585328756022d958083": {
+      "id": "0b674585328756022d958083",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "55fbbd278a38c0c5abb3966d"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "cc6af95413dbf3d50894e811": {
+      "id": "cc6af95413dbf3d50894e811",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "ab2c789878e829b7425ccc4b": {
+      "id": "ab2c789878e829b7425ccc4b",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "cc6af95413dbf3d50894e811"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "51cad7f75dd83986cde8fe0e": {
+      "id": "51cad7f75dd83986cde8fe0e",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "83785db50da97830387af8dc": {
+      "id": "83785db50da97830387af8dc",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "51cad7f75dd83986cde8fe0e"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "2ecb14d806ef53fafda12602": {
+      "id": "2ecb14d806ef53fafda12602",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "2b76703e006b43e0428b08df": {
+      "id": "2b76703e006b43e0428b08df",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "2ecb14d806ef53fafda12602"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "8a00a5a70eb390440e5af398": {
+      "id": "8a00a5a70eb390440e5af398",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "888354154ffa2b83dc52efde": {
+      "id": "888354154ffa2b83dc52efde",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "8a00a5a70eb390440e5af398"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "ec9c275e8df5f4f01ca3f506": {
+      "id": "ec9c275e8df5f4f01ca3f506",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "73a6400f568d0d7830f45420": {
+      "id": "73a6400f568d0d7830f45420",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "ec9c275e8df5f4f01ca3f506"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "f129a3059f16502d349e56c6": {
+      "id": "f129a3059f16502d349e56c6",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "03ccc1ce8fca173f8ff7609d": {
+      "id": "03ccc1ce8fca173f8ff7609d",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "f129a3059f16502d349e56c6"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "7750149ace679094b47af1dc": {
+      "id": "7750149ace679094b47af1dc",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "bf27885e9cd0cf3b8a91e543": {
+      "id": "bf27885e9cd0cf3b8a91e543",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "7750149ace679094b47af1dc"
+      ],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "435ffe8d9f4b242a42efa160": {
+      "id": "435ffe8d9f4b242a42efa160",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "bc219c6efe241bbb937ce6cb": {
+      "id": "bc219c6efe241bbb937ce6cb",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "5d903b2494718e9cf95eed77": {
+      "id": "5d903b2494718e9cf95eed77",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "8677fc906f6f923ddaf457b0": {
+      "id": "8677fc906f6f923ddaf457b0",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "26fd105201e7cfea5aaf6a97": {
+      "id": "26fd105201e7cfea5aaf6a97",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "da01b432ac550044997f2400": {
+      "id": "da01b432ac550044997f2400",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "02479ea8f141efd1a91c0d9b": {
+      "id": "02479ea8f141efd1a91c0d9b",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "60bf48bfcf6ee57531a48dec": {
+      "id": "60bf48bfcf6ee57531a48dec",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "46fd66e80baf91377f222ab2": {
+      "id": "46fd66e80baf91377f222ab2",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "4dc76f39df81ed3a3c47f66c": {
+      "id": "4dc76f39df81ed3a3c47f66c",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "a86a526b882bab9c77872d9a": {
+      "id": "a86a526b882bab9c77872d9a",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "7a3a621ded0b26b3ffe9c143": {
+      "id": "7a3a621ded0b26b3ffe9c143",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "80a879acc3896f3a1e1896e6": {
+      "id": "80a879acc3896f3a1e1896e6",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "2a7d24b7b4441cdf6c0c451b": {
+      "id": "2a7d24b7b4441cdf6c0c451b",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "workflow",
+      "operation": "investigate-failed-run",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "f10635dd53606a7d1b7bdd44": {
+      "id": "f10635dd53606a7d1b7bdd44",
+      "repository": "Xalzeroph/Noetrium",
+      "role": "workflow",
+      "operation": "investigate-failed-run",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "0ddc2091feaf98c785190fa5": {
+      "id": "0ddc2091feaf98c785190fa5",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "3e322f763a5be52290deed30": {
+      "id": "3e322f763a5be52290deed30",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "b462417a97c1f7fecdd90507": {
+      "id": "b462417a97c1f7fecdd90507",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "bfc8523d90278fe2af9c5571": {
+      "id": "bfc8523d90278fe2af9c5571",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "c90697e7ffdb6a21ece4e714": {
+      "id": "c90697e7ffdb6a21ece4e714",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "9d203e81f6f7a18b87426fa6": {
+      "id": "9d203e81f6f7a18b87426fa6",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "83806103031f2cf0c0f59a7c": {
+      "id": "83806103031f2cf0c0f59a7c",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "ee539e47a5c5b28424ec0f95": {
+      "id": "ee539e47a5c5b28424ec0f95",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "7b3c117dfc3ddf1744fe8e07": {
+      "id": "7b3c117dfc3ddf1744fe8e07",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "d4d2933595831835f622ab54": {
+      "id": "d4d2933595831835f622ab54",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "3f95a83d1f78be4ba63f9916": {
+      "id": "3f95a83d1f78be4ba63f9916",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "37a0ea04c9fa22b2faf74b8d": {
+      "id": "37a0ea04c9fa22b2faf74b8d",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "b91894b7a75fe16a4946930d": {
+      "id": "b91894b7a75fe16a4946930d",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "c9dccfd43a067a1f006aa58a": {
+      "id": "c9dccfd43a067a1f006aa58a",
+      "repository": "Xalzeroph/Xalzeroph",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "676c35647e3a8133f9d904c7": {
+      "id": "676c35647e3a8133f9d904c7",
+      "repository": "Xalzeroph/Xalzeroph.github.io",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "87b39b0725ff2f8ffd57fe4f": {
+      "id": "87b39b0725ff2f8ffd57fe4f",
+      "repository": "Xalzeroph/Xalzeroph.github.io",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "58ff9bc60d54a47b0c832c19": {
+      "id": "58ff9bc60d54a47b0c832c19",
+      "repository": "Xalzeroph/Xalzeroph.github.io",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "c321b4f9d3753a568dcd35a0": {
+      "id": "c321b4f9d3753a568dcd35a0",
+      "repository": "Xalzeroph/Xalzeroph.github.io",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "de675ef567222ef76efb7cc6": {
+      "id": "de675ef567222ef76efb7cc6",
+      "repository": "Xalzeroph/Xalzeroph.github.io",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "d98be269be15171087634415": {
+      "id": "d98be269be15171087634415",
+      "repository": "Xalzeroph/Xalzeroph.github.io",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    },
+    "5f6722078cc3e460432bc12e": {
+      "id": "5f6722078cc3e460432bc12e",
+      "repository": "Xalzeroph/Xalzeroph.github.io",
+      "role": "security",
+      "operation": "review-workflow-signal",
+      "requires": [],
+      "state": "proposed",
+      "first_seen": "2026-12-07T05:09:01.906210+00:00",
+      "last_seen": "2026-12-07T05:09:01.906210+00:00"
+    }
+  },
+  "latest_inspection": {
+    "url": "https://github.com/Xalzeroph/.github/actions/runs/47754038465",
+    "operation": "inspect",
+    "at": "2026-12-07T05:09:01.906210+00:00",
+    "expected": 99,
+    "completed": 99,
+    "missing": 0,
+    "unavailable": 0,
+    "inventory_unavailable": 0,
+    "failure_signature": null,
+    "snapshot": "0e3c2845637a88dd13ce2bfe77037a23c6dc06f1fb11514bec88f0334fcc081c",
+    "workers": {
+      "repository": {
+        "assigned": 9,
+        "completed": 9
+      },
+      "code": {
+        "assigned": 9,
+        "completed": 9
+      },
+      "quality": {
+        "assigned": 9,
+        "completed": 9
+      },
+      "security": {
+        "assigned": 9,
+        "completed": 9
+      },
+      "dependency": {
+        "assigned": 9,
+        "completed": 9
+      },
+      "workflow": {
+        "assigned": 9,
+        "completed": 9
+      },
+      "release": {
+        "assigned": 9,
+        "completed": 9
+      },
+      "deploy": {
+        "assigned": 9,
+        "completed": 9
+      },
+      "docs": {
+        "assigned": 9,
+        "completed": 9
+      },
+      "project": {
+        "assigned": 9,
+        "completed": 9
+      },
+      "community": {
+        "assigned": 9,
+        "completed": 9
+      }
+    },
+    "active_repositories": 9,
+    "graph_nodes": 239,
+    "graph_edges": 255,
+    "proposal_count": 186,
+    "new_proposals": 186,
+    "no_longer_observed": 0,
+    "waves": [
+      112,
+      74
+    ]
+  }
+}
