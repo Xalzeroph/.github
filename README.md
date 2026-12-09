@@ -6,31 +6,31 @@ Live central operations console
 
 ## Latest full inspection
 
-Updated: 2026-12-08T17:04:53.899274+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/48112734559)
+Updated: 2026-12-09T19:21:30.846059+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/48383589088)
 
-**99/99** worker tasks completed · **9** public repositories
+**121/121** worker tasks completed · **11** public repositories
 Missing: 0 · Unavailable: 0 · Inventory unavailable: 0
 
-Engineering graph: 255 nodes, 274 edges
+Engineering graph: 260 nodes, 273 edges
 
 | Worker | Assigned | Completed | Proposed work |
 | --- | ---: | ---: | ---: |
-| repository | 9 | 9 | 6 |
-| code | 9 | 9 | 0 |
-| quality | 9 | 9 | 4 |
-| security | 9 | 9 | 95 |
-| dependency | 9 | 9 | 76 |
-| workflow | 9 | 9 | 6 |
-| release | 9 | 9 | 1 |
-| deploy | 9 | 9 | 0 |
-| docs | 9 | 9 | 2 |
-| project | 9 | 9 | 0 |
-| community | 9 | 9 | 1 |
+| repository | 11 | 11 | 13 |
+| code | 11 | 11 | 0 |
+| quality | 11 | 11 | 0 |
+| security | 11 | 11 | 69 |
+| dependency | 11 | 11 | 48 |
+| workflow | 11 | 11 | 4 |
+| release | 11 | 11 | 1 |
+| deploy | 11 | 11 | 0 |
+| docs | 11 | 11 | 2 |
+| project | 11 | 11 | 0 |
+| community | 11 | 11 | 0 |
 
-## Proposed work (191)
+## Proposed work (137)
 
-New: 7 · No longer observed: 4
-Observed CI/deployment failure signals: 4
+New: 9 · No longer observed: 67
+Observed CI/deployment failure signals: 3
 
 Proposed work is not completed maintenance. A missing signal is not proof of a fix.
 
@@ -38,23 +38,20 @@ Proposed work is not completed maintenance. A missing signal is not proof of a f
 
 | Role | Operation | Proposals |
 | --- | --- | ---: |
-| community | review-pull-readiness | 1 |
-| dependency | investigate-affected-version | 74 |
-| dependency | review-lock-graph-resolution | 2 |
+| dependency | investigate-affected-version | 47 |
+| dependency | review-lock-graph-resolution | 1 |
 | docs | repair-relative-link | 1 |
 | docs | review-research-artifact-linkage | 1 |
-| quality | review-failed-checks | 2 |
-| quality | review-head-quality-failures | 2 |
 | release | review-release-version | 1 |
-| repository | review-deleted-branch-recovery | 6 |
-| security | review-advisory | 74 |
-| security | review-workflow-signal | 21 |
-| workflow | investigate-failed-run | 4 |
-| workflow | review-workflow-optimization | 2 |
+| repository | review-deleted-branch-recovery | 13 |
+| security | review-advisory | 47 |
+| security | review-workflow-signal | 22 |
+| workflow | investigate-failed-run | 3 |
+| workflow | review-workflow-optimization | 1 |
 
 ## Persistent problem memory
 
-Actionable: **191** · Muted: **0** · Not currently observed: 4 · Confirmed recoveries: 0
+Actionable: **137** · Muted: **0** · Not currently observed: 67 · Confirmed recoveries: 1
 
 Decisions are remembered across runs. Missing evidence is not proof of a repair.
 Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accept`, `/fleet decision ID snooze YYYY-MM-DD`, or `/fleet decision ID resume`.
@@ -70,73 +67,21 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `87003c69ffba76bf6e9087a6` | Xalzeroph/AnchorBell | security / review-advisory | proposed | open |
 | `ac079b91b4589dac318ba5b4` | Xalzeroph/AnchorBell | security / review-advisory | proposed | open |
 | `ae4e9c3851d8d2bad3fc680a` | Xalzeroph/AnchorBell | security / review-advisory | proposed | open |
-| `4bd9b17478e289d9c906499e` | Xalzeroph/Charterion | community / review-pull-readiness | proposed | open |
-| `056ed60a1eccfe7faeae070e` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `0a5b6eec3701d217a8297eaa` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `0ab7ec97bebfc1f3d640f5d8` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `13666b8c9d67a6ec8c3ae910` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `15390021673d414732696ca5` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `2bc487aefd643434c7f8df42` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `2ef0124f80ddac303c268270` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `3b12b1aef29601ad815eb4a6` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `3edbf3d8be62188ba8db1c7c` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `49416645adddbc52ce173a34` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `4f2ecf367aea32d499672d8a` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `5315babcf73796ff764d4b91` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `573d65f570068e527bfcb223` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `79dc111a935e3710dbdc1ff6` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `8179b7085753e307c96eed2e` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `8a476b37d82c54d5a176c121` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `98b4f6b7ba6d690635c27f24` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `a4330da33dee466f1999efbe` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `ace3d643ca8b4d85c7090092` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `ada70c8ddf3e17701142f6ce` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `b3d84ccfa8eb4793bbf3ea5b` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `b7bc0257f8dedccd1b9bd9e6` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `bf95c61103c93db0a167e8fe` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `cc15fa804ccedb6032c795b2` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `cd97fd80cb0aa430a769706d` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `ebc301b580ab3c546525d67c` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `ec9504a85bdacd5490a16117` | Xalzeroph/Charterion | dependency / investigate-affected-version | proposed | open |
-| `74041013d366ea0803a894a1` | Xalzeroph/Charterion | dependency / review-lock-graph-resolution | proposed | open |
-| `def274be5eeb262a74c6fb06` | Xalzeroph/Charterion | quality / review-failed-checks | proposed | open |
-| `03f65f646facb96a0b31b675` | Xalzeroph/Charterion | quality / review-head-quality-failures | proposed | open |
 | `b892ab19d39530712371f0cd` | Xalzeroph/Charterion | release / review-release-version | proposed | open |
+| `018d295361e17a74bb2c843a` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
 | `1ad5f6692e90247512a3bbac` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
 | `22f967c4095fb0889f20cf6b` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
 | `2ba5ad030db27642397b2f6b` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
 | `423986a160dd92e40e624bf0` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
+| `5640e2f491c690100968fc9e` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
+| `583269869ee82e8fb38644ab` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
+| `6833b6e0fb3cb02709fcb3b6` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
 | `76cad680e815166118eb40cc` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
+| `f06d8ce169d39aa02e3dc8f7` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
+| `f363243358959174b47730f0` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
+| `f4080cd9c0448b1c51a99bd5` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
 | `fe9f05c4c87f3399daf53f43` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
-| `03b8bf0b990b44b3c4f3fd75` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `0b31b33878a067f1d3431750` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `0cf46f7e5a64acf39e08b25a` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `0eaf9535aca99b7d39dea4ff` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `10c3f769b95aad14dc8e0c71` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `182f54876b8da7897c3f6f07` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `1dfef8fa8e97f6026417d82c` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `1f3c003ae63bd17cc7d175d5` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `25f915736023ac5d4a0a7df1` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `2791f75b78f786a16ca277d3` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `55f0907b13b86afc7a64ae22` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `5d480686e24ad6917f1db132` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `68fe91155c02747728d7c9e0` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `745162192ea44bbb177475be` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `796d8138b2d162ae83db1bd0` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `7f39bffe178f0a7b0872a65a` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `8968a0b799214aebe12a84af` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `97534130a324f1ed256798ef` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `b400d7027f26455c18434362` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `c688aed1698e96ef78367489` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `c760c99875a17f4f11b6fb37` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `d77fee6a471898fe44604d5a` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `db3b25b28c0e6df68be744b3` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `e315d3efa0a75e4fb6857a42` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `f23cc1361bbdf68a7f3f5f98` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `f79d9c348796923491552c2e` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
-| `fcb4c81acc2992f5310d599a` | Xalzeroph/Charterion | security / review-advisory | proposed | open |
 | `7431f1f9624725a98e1f8f10` | Xalzeroph/Charterion | workflow / investigate-failed-run | proposed | open |
-| `3fe9098d6904ab72c0c7ed32` | Xalzeroph/Charterion | workflow / review-workflow-optimization | proposed | open |
 | `000a8ed87d7eb1f0b0b6984e` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `01d9579941a53d84383d1cf1` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `05c3f64bf6cd4f09625d351c` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
@@ -239,31 +184,29 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `fd0043003a4d914992967ffc` | Xalzeroph/Noetrium | workflow / investigate-failed-run | proposed | open |
 | `35a34080efc967951b7bea0d` | Xalzeroph/Noetrium | workflow / review-workflow-optimization | proposed | open |
 | `9c2b60b68e179efa0f7d3cec` | Xalzeroph/Xalzeroph | docs / review-research-artifact-linkage | proposed | open |
+| `0d4677b8885854d0f2f49656` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `419941d507a999e6a5021fdf` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `6886901fba4136b3d44177f6` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
-| `72baf3221949cb922e9575b4` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
+| `a1d927b78cbb5cd488217bf2` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `bd086ed592aa196a7e3652cd` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `bf735a6fb51916a028b30878` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `c3b22142ceb5728fc394fcf4` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `c6619f82e0c3c11a0b859e43` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `d608efe11a9180e22660ddd1` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `8d62859c0e0447ab67a054b3` | Xalzeroph/Xalzeroph.github.io | dependency / investigate-affected-version | proposed | open |
-| `d0191e2306942e77da0401fd` | Xalzeroph/Xalzeroph.github.io | quality / review-failed-checks | proposed | open |
-| `612dfead19a1e277cac4b924` | Xalzeroph/Xalzeroph.github.io | quality / review-head-quality-failures | proposed | open |
 | `04e35711c1b0f1ae6371f32f` | Xalzeroph/Xalzeroph.github.io | security / review-advisory | proposed | open |
-| `83c632784a58e9556e1f598e` | Xalzeroph/Xalzeroph.github.io | workflow / investigate-failed-run | proposed | open |
 
 ## Observed repository dependency roadmap
 
-Readiness waves: 9 · Unresolved repositories: 0
+Readiness waves: 11 · Unresolved repositories: 0
 
 ## Durable observation history
 
-Metric series: 136 · Repeated observations: 136 · Latest changes: 8
+Metric series: 162 · Repeated observations: 134 · Latest changes: 13
 
 ## Last run
 
-[inspect](https://github.com/Xalzeroph/.github/actions/runs/48112734559) · 2026-12-08T17:04:53.899274+00:00 · 99/99 worker tasks completed
+[inspect](https://github.com/Xalzeroph/.github/actions/runs/48383589088) · 2026-12-09T19:21:30.846059+00:00 · 121/121 worker tasks completed
 
 ## Submit a task
 
