@@ -6,30 +6,30 @@ Live central operations console
 
 ## Latest full inspection
 
-Updated: 2026-12-09T19:21:30.846059+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/48383589088)
+Updated: 2026-12-10T21:16:32.546475+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/48648400726)
 
-**121/121** worker tasks completed · **11** public repositories
+**110/110** worker tasks completed · **10** public repositories
 Missing: 0 · Unavailable: 0 · Inventory unavailable: 0
 
-Engineering graph: 260 nodes, 273 edges
+Engineering graph: 257 nodes, 270 edges
 
 | Worker | Assigned | Completed | Proposed work |
 | --- | ---: | ---: | ---: |
-| repository | 11 | 11 | 13 |
-| code | 11 | 11 | 0 |
-| quality | 11 | 11 | 0 |
-| security | 11 | 11 | 69 |
-| dependency | 11 | 11 | 48 |
-| workflow | 11 | 11 | 4 |
-| release | 11 | 11 | 1 |
-| deploy | 11 | 11 | 0 |
-| docs | 11 | 11 | 2 |
-| project | 11 | 11 | 0 |
-| community | 11 | 11 | 0 |
+| repository | 10 | 10 | 13 |
+| code | 10 | 10 | 0 |
+| quality | 10 | 10 | 0 |
+| security | 10 | 10 | 69 |
+| dependency | 10 | 10 | 48 |
+| workflow | 10 | 10 | 4 |
+| release | 10 | 10 | 1 |
+| deploy | 10 | 10 | 0 |
+| docs | 10 | 10 | 2 |
+| project | 10 | 10 | 0 |
+| community | 10 | 10 | 0 |
 
 ## Proposed work (137)
 
-New: 9 · No longer observed: 67
+New: 0 · No longer observed: 67
 Observed CI/deployment failure signals: 3
 
 Proposed work is not completed maintenance. A missing signal is not proof of a fix.
@@ -198,15 +198,15 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 
 ## Observed repository dependency roadmap
 
-Readiness waves: 11 · Unresolved repositories: 0
+Readiness waves: 10 · Unresolved repositories: 0
 
 ## Durable observation history
 
-Metric series: 162 · Repeated observations: 134 · Latest changes: 13
+Metric series: 148 · Repeated observations: 148 · Latest changes: 5
 
 ## Last run
 
-[inspect](https://github.com/Xalzeroph/.github/actions/runs/48383589088) · 2026-12-09T19:21:30.846059+00:00 · 121/121 worker tasks completed
+[inspect](https://github.com/Xalzeroph/.github/actions/runs/48648400726) · 2026-12-10T21:16:32.546475+00:00 · 110/110 worker tasks completed
 
 ## Submit a task
 
