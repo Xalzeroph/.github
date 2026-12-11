@@ -6,12 +6,12 @@ Live central operations console
 
 ## Latest full inspection
 
-Updated: 2026-12-10T21:16:32.546475+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/48648400726)
+Updated: 2026-12-11T22:34:50.005235+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/48887124016)
 
 **110/110** worker tasks completed · **10** public repositories
 Missing: 0 · Unavailable: 0 · Inventory unavailable: 0
 
-Engineering graph: 257 nodes, 270 edges
+Engineering graph: 258 nodes, 270 edges
 
 | Worker | Assigned | Completed | Proposed work |
 | --- | ---: | ---: | ---: |
@@ -20,16 +20,16 @@ Engineering graph: 257 nodes, 270 edges
 | quality | 10 | 10 | 0 |
 | security | 10 | 10 | 69 |
 | dependency | 10 | 10 | 48 |
-| workflow | 10 | 10 | 4 |
+| workflow | 10 | 10 | 6 |
 | release | 10 | 10 | 1 |
 | deploy | 10 | 10 | 0 |
 | docs | 10 | 10 | 2 |
 | project | 10 | 10 | 0 |
 | community | 10 | 10 | 0 |
 
-## Proposed work (137)
+## Proposed work (139)
 
-New: 0 · No longer observed: 67
+New: 4 · No longer observed: 69
 Observed CI/deployment failure signals: 3
 
 Proposed work is not completed maintenance. A missing signal is not proof of a fix.
@@ -47,11 +47,11 @@ Proposed work is not completed maintenance. A missing signal is not proof of a f
 | security | review-advisory | 47 |
 | security | review-workflow-signal | 22 |
 | workflow | investigate-failed-run | 3 |
-| workflow | review-workflow-optimization | 1 |
+| workflow | review-workflow-optimization | 3 |
 
 ## Persistent problem memory
 
-Actionable: **137** · Muted: **0** · Not currently observed: 67 · Confirmed recoveries: 1
+Actionable: **139** · Muted: **0** · Not currently observed: 69 · Confirmed recoveries: 1
 
 Decisions are remembered across runs. Missing evidence is not proof of a repair.
 Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accept`, `/fleet decision ID snooze YYYY-MM-DD`, or `/fleet decision ID resume`.
@@ -185,16 +185,18 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `35a34080efc967951b7bea0d` | Xalzeroph/Noetrium | workflow / review-workflow-optimization | proposed | open |
 | `9c2b60b68e179efa0f7d3cec` | Xalzeroph/Xalzeroph | docs / review-research-artifact-linkage | proposed | open |
 | `0d4677b8885854d0f2f49656` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
-| `419941d507a999e6a5021fdf` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
+| `57a9c43aae3711b04c664c77` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
+| `5aa3c59b98e10e53d847bf05` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `6886901fba4136b3d44177f6` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
+| `69d5634749f1b0014dea2b8d` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `a1d927b78cbb5cd488217bf2` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
+| `a21c765cdd4e75ac2301857e` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `bd086ed592aa196a7e3652cd` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
-| `bf735a6fb51916a028b30878` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
-| `c3b22142ceb5728fc394fcf4` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `c6619f82e0c3c11a0b859e43` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
-| `d608efe11a9180e22660ddd1` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
+| `01cf1067fbd2257b67585b1c` | Xalzeroph/Xalzeroph | workflow / review-workflow-optimization | proposed | open |
 | `8d62859c0e0447ab67a054b3` | Xalzeroph/Xalzeroph.github.io | dependency / investigate-affected-version | proposed | open |
 | `04e35711c1b0f1ae6371f32f` | Xalzeroph/Xalzeroph.github.io | security / review-advisory | proposed | open |
+| `53a966f88d1a62f4107eda9c` | Xalzeroph/Xalzeroph.github.io | workflow / review-workflow-optimization | proposed | open |
 
 ## Observed repository dependency roadmap
 
@@ -202,11 +204,11 @@ Readiness waves: 10 · Unresolved repositories: 0
 
 ## Durable observation history
 
-Metric series: 148 · Repeated observations: 148 · Latest changes: 5
+Metric series: 148 · Repeated observations: 148 · Latest changes: 6
 
 ## Last run
 
-[inspect](https://github.com/Xalzeroph/.github/actions/runs/48648400726) · 2026-12-10T21:16:32.546475+00:00 · 110/110 worker tasks completed
+[inspect](https://github.com/Xalzeroph/.github/actions/runs/48887124016) · 2026-12-11T22:34:50.005235+00:00 · 110/110 worker tasks completed
 
 ## Submit a task
 
