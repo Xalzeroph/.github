@@ -15,7 +15,7 @@ import inventory as g
 from source_model import python_analysis, multilingual_analysis
 from review_model import pull_evidence
 from document_model import documents
-from workflow_timing import analyze as analyze_timing, optimization_proposals
+from workflow_timing import analyze as analyze_timing, optimization_proposals, maximum_daily_schedule_gap
 from organization import schedule
 from evidence import immutable, CURRENT, fingerprint, file_observation
 from lock_model import ECOSYSTEMS as LOCK_ECOSYSTEMS, parse as parse_lock
@@ -344,6 +344,30 @@ def failed_log_summary(record, job):
                      "scope": "aggregate pattern occurrences, not causal diagnosis; no raw logs retained"})
 
 
+def observe_schedules(record, result):
+    """Fetch schedule-only observations for active declared periodic workflows."""
+    from datetime import datetime, timezone
+
+    models = {model["file"]: model for model in result["definitions"]["models"]}
+    now = datetime.now(timezone.utc).isoformat()
+    observations = []
+    for row in result.get("registry", {}).get("data", []):
+        model = models.get(row["path"], {})
+        cadence = maximum_daily_schedule_gap(model.get("cron", []))
+        if row["state"] != "active" or cadence is None:
+            continue
+        endpoint = f"repos/{record['repository']}/actions/workflows/{row['id']}/runs?event=schedule&per_page=10"
+        observation = optional_observation(
+            lambda: g.api(endpoint),
+            lambda data: {"total_count": data["total_count"],
+                          "arrivals": [run["created_at"] for run in data["workflow_runs"]],
+                          "successes": [run["updated_at"] for run in data["workflow_runs"]
+                                        if run["conclusion"] == "success"]})
+        observations.append({"workflow_id": row["id"], "cron": model["cron"],
+                             "cadence_seconds": cadence, "observed_at": now, **observation})
+    return observations
+
+
 def workflow(record):
     repo = {"full_name": record["repository"], "default_branch": record["default_branch"]}
     result = {"runs": g.ci_status(repo), "decision": record["decision"],
@@ -381,6 +405,7 @@ def workflow(record):
         lambda rows: [{"id": row["id"], "path": row["path"], "state": row["state"]} for row in rows])
     result["pinned_provenance"] = record["workflow_provenance"]
     result["declared_duration_paths"] = analyze_timing(record, result)
+    result["scheduled_observations"] = observe_schedules(record, result)
     result["optimization_proposals"] = optimization_proposals(result)
     result["failed_jobs"] = failed
     result["maintenance_plan"] = retry_plan(record, result["runs"]["latest"])

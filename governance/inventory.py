@@ -270,12 +270,10 @@ def ci_status(repo):
     runs = api(f"repos/{name}/actions/runs?branch={branch}&per_page=100")["workflow_runs"]
     latest = {}
     elapsed, queued = [], []
-    by_workflow = defaultdict(lambda: {"outcomes": Counter(), "elapsed": [], "queued": [], "scheduled": []})
+    by_workflow = defaultdict(lambda: {"outcomes": Counter(), "elapsed": [], "queued": []})
     for run in runs:
         observed = by_workflow[run["workflow_id"]]
         observed["outcomes"][run["conclusion"] or run["status"]] += 1
-        if run["event"] == "schedule":
-            observed["scheduled"].append(run["created_at"])
         if run.get("run_started_at"):
             start = datetime.fromisoformat(run["run_started_at"].replace("Z", "+00:00"))
             created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
@@ -295,7 +293,6 @@ def ci_status(repo):
             "median_start_delay_seconds": median(queued) if queued else None,
             "median_observed_elapsed_seconds": median(elapsed) if elapsed else None,
             "workflow_statistics": [{"workflow_id": key, "outcomes": dict(item["outcomes"]),
-                                     "scheduled_at": item["scheduled"],
                                      "median_elapsed_seconds": median(item["elapsed"]) if item["elapsed"] else None,
                                      "median_start_delay_seconds": median(item["queued"]) if item["queued"] else None}
                                     for key, item in by_workflow.items()],

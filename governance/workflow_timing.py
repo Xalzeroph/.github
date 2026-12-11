@@ -87,35 +87,29 @@ def maximum_daily_schedule_gap(crons):
 
 
 def scheduled_gap_proposals(result):
-    """Compare recent native schedule arrivals with the currently declared cadence."""
-    from datetime import datetime, timezone
+    """Report current arrival staleness; historical gaps remain descriptive."""
+    from datetime import datetime
 
-    models = {model["file"]: model for model in result["definitions"]["models"]}
-    registry = {row["id"]: row for row in result.get("registry", {}).get("data", [])}
     proposals = []
-    now = datetime.now(timezone.utc)
-    for observation in result["runs"].get("workflow_statistics", []):
-        workflow_id = observation["workflow_id"]
-        workflow = registry.get(workflow_id, {})
-        model = models.get(workflow.get("path"), {})
-        cadence = maximum_daily_schedule_gap(model.get("cron", []))
-        if not cadence or workflow.get("state") not in (None, "active"):
+    for row in result.get("scheduled_observations", []):
+        if row["state"] != "observed":
             continue
+        data = row["data"]
         arrivals = sorted(datetime.fromisoformat(value.replace("Z", "+00:00"))
-                          for value in observation.get("scheduled_at", []))
+                          for value in data["arrivals"])
         if not arrivals:
+            # No history does not establish when the current schedule began.
             continue
-        gaps = [(b - a).total_seconds() for a, b in zip(arrivals, arrivals[1:])]
+        now = datetime.fromisoformat(row["observed_at"])
         age = (now - arrivals[-1]).total_seconds()
-        observed = max([age, *gaps])
-        # Report repeated missed opportunities, not ordinary scheduler jitter.
-        if observed > 2 * cadence:
-            proposals.append({"kind": "scheduled-arrival-gap", "workflow_id": workflow_id,
-                              "declared_cron": model["cron"], "nominal_max_gap_seconds": cadence,
-                              "observed_gap_seconds": round(observed),
+        cadence = row["cadence_seconds"]
+        if age > 2 * cadence:
+            proposals.append({"kind": "scheduled-arrival-gap", "workflow_id": row["workflow_id"],
+                              "declared_cron": row["cron"], "nominal_max_gap_seconds": cadence,
+                              "observed_gap_seconds": round(age),
                               "last_scheduled_at": arrivals[-1].isoformat(),
                               "sample_size": len(arrivals),
-                              "scope": "recent arrival gaps versus current unrestricted daily cadence; not proof of platform cause"})
+                              "scope": "schedule-only arrivals; current staleness against declared UTC cadence"})
     return proposals
 
 
