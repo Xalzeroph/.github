@@ -55,6 +55,70 @@ def analyze(record, result):
     return {"paths": paths, "unmatched": unmatched,
             "scope": "longest declared dependency path weighted by observed job durations at the same HEAD; not wall-clock critical path, matrix/reusable calls or queue delays"}
 
+def maximum_daily_schedule_gap(crons):
+    """Exact maximum nominal gap for unrestricted daily UTC cron expressions."""
+    slots = set()
+
+    def expand(field, limit):
+        values = set()
+        for part in field.split(","):
+            if part == "*":
+                values.update(range(limit))
+            elif part.startswith("*/") and part[2:].isdigit() and int(part[2:]) > 0:
+                values.update(range(0, limit, int(part[2:])))
+            elif part.isdigit() and int(part) < limit:
+                values.add(int(part))
+            else:
+                return None
+        return values
+
+    for cron in crons:
+        fields = cron.split()
+        if len(fields) != 5 or fields[2:] != ["*", "*", "*"]:
+            return None
+        minutes, hours = expand(fields[0], 60), expand(fields[1], 24)
+        if not minutes or not hours:
+            return None
+        slots.update(hour * 60 + minute for hour in hours for minute in minutes)
+    if not slots:
+        return None
+    ordered = sorted(slots)
+    return 60 * max(b - a for a, b in zip(ordered, ordered[1:] + [ordered[0] + 1440]))
+
+
+def scheduled_gap_proposals(result):
+    """Compare recent native schedule arrivals with the currently declared cadence."""
+    from datetime import datetime, timezone
+
+    models = {model["file"]: model for model in result["definitions"]["models"]}
+    registry = {row["id"]: row for row in result.get("registry", {}).get("data", [])}
+    proposals = []
+    now = datetime.now(timezone.utc)
+    for observation in result["runs"].get("workflow_statistics", []):
+        workflow_id = observation["workflow_id"]
+        workflow = registry.get(workflow_id, {})
+        model = models.get(workflow.get("path"), {})
+        cadence = maximum_daily_schedule_gap(model.get("cron", []))
+        if not cadence or workflow.get("state") not in (None, "active"):
+            continue
+        arrivals = sorted(datetime.fromisoformat(value.replace("Z", "+00:00"))
+                          for value in observation.get("scheduled_at", []))
+        if not arrivals:
+            continue
+        gaps = [(b - a).total_seconds() for a, b in zip(arrivals, arrivals[1:])]
+        age = (now - arrivals[-1]).total_seconds()
+        observed = max([age, *gaps])
+        # Report repeated missed opportunities, not ordinary scheduler jitter.
+        if observed > 2 * cadence:
+            proposals.append({"kind": "scheduled-arrival-gap", "workflow_id": workflow_id,
+                              "declared_cron": model["cron"], "nominal_max_gap_seconds": cadence,
+                              "observed_gap_seconds": round(observed),
+                              "last_scheduled_at": arrivals[-1].isoformat(),
+                              "sample_size": len(arrivals),
+                              "scope": "recent arrival gaps versus current unrestricted daily cadence; not proof of platform cause"})
+    return proposals
+
+
 def optimization_proposals(result):
     """Expose measured opportunities without guessing dependencies or changing workflows."""
     proposals = []
@@ -70,5 +134,6 @@ def optimization_proposals(result):
         if queued is not None and elapsed is not None and queued > elapsed:
             proposals.append({"kind": "runner-queue-review", "workflow_id": observation["workflow_id"],
                               "median_queue_seconds": queued, "median_elapsed_seconds": elapsed})
+    proposals.extend(scheduled_gap_proposals(result))
     return {"proposals": proposals,
             "scope": "observed scheduling opportunities; dependency removal and runner changes require project-specific analysis"}

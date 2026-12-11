@@ -154,7 +154,10 @@ def parse(path, text):
                 step_taint = tainted_environment(item.get("env"), job_taint) if step is not None else job_taint
                 if any(ref.casefold() in step_taint for ref in env_reference.findall(script)):
                     finding(run, "untrusted-environment-expression-in-shell", name, step)
-    return {"file": path, "events": events, "dispatch_inputs": input_schema(dispatch),
+    return {"file": path, "events": events,
+            "cron": [scalar(mapping(item).get("cron")) for item in sequence(triggers.get("schedule"))
+                     if scalar(mapping(item).get("cron"))],
+            "dispatch_inputs": input_schema(dispatch),
             "call_inputs": input_schema(call), "permissions": permissions(root.get("permissions")) if "permissions" in root else None,
             "jobs": jobs, "topology": topology(jobs), "references": references, "findings": findings}
 
