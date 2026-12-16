@@ -6,20 +6,20 @@ Live central operations console
 
 ## Latest full inspection
 
-Updated: 2026-12-14T23:11:56.465593+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/49415864144)
+Updated: 2026-12-16T01:32:32.757493+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/49692825585)
 
 **110/110** worker tasks completed · **10** public repositories
 Missing: 0 · Unavailable: 0 · Inventory unavailable: 0
 
-Engineering graph: 258 nodes, 270 edges
+Engineering graph: 259 nodes, 272 edges
 
 | Worker | Assigned | Completed | Proposed work |
 | --- | ---: | ---: | ---: |
 | repository | 10 | 10 | 13 |
 | code | 10 | 10 | 0 |
 | quality | 10 | 10 | 0 |
-| security | 10 | 10 | 69 |
-| dependency | 10 | 10 | 48 |
+| security | 10 | 10 | 70 |
+| dependency | 10 | 10 | 49 |
 | workflow | 10 | 10 | 6 |
 | release | 10 | 10 | 1 |
 | deploy | 10 | 10 | 0 |
@@ -27,9 +27,9 @@ Engineering graph: 258 nodes, 270 edges
 | project | 10 | 10 | 0 |
 | community | 10 | 10 | 0 |
 
-## Proposed work (139)
+## Proposed work (141)
 
-New: 0 · No longer observed: 69
+New: 2 · No longer observed: 69
 Observed CI/deployment failure signals: 3
 
 Proposed work is not completed maintenance. A missing signal is not proof of a fix.
@@ -38,20 +38,20 @@ Proposed work is not completed maintenance. A missing signal is not proof of a f
 
 | Role | Operation | Proposals |
 | --- | --- | ---: |
-| dependency | investigate-affected-version | 47 |
+| dependency | investigate-affected-version | 48 |
 | dependency | review-lock-graph-resolution | 1 |
 | docs | repair-relative-link | 1 |
 | docs | review-research-artifact-linkage | 1 |
 | release | review-release-version | 1 |
 | repository | review-deleted-branch-recovery | 13 |
-| security | review-advisory | 47 |
+| security | review-advisory | 48 |
 | security | review-workflow-signal | 22 |
 | workflow | investigate-failed-run | 3 |
 | workflow | review-workflow-optimization | 3 |
 
 ## Persistent problem memory
 
-Actionable: **139** · Muted: **0** · Not currently observed: 69 · Confirmed recoveries: 1
+Actionable: **141** · Muted: **0** · Not currently observed: 69 · Confirmed recoveries: 1
 
 Decisions are remembered across runs. Missing evidence is not proof of a repair.
 Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accept`, `/fleet decision ID snooze YYYY-MM-DD`, or `/fleet decision ID resume`.
@@ -93,6 +93,7 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `1f9978521ebb0643116b72e7` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `203b724f0e4f363194a42a39` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `2cfce6aef55b49964c87b917` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
+| `2dc38f6ea67b2b51847f9c57` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `2f49c71a9aba20902136c85d` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `31834e72fb2388b1aa178a80` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `3480a9ca355fd3f87f2395a8` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
@@ -153,6 +154,7 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `83d73c1495ef203701055a4b` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `8647384502f296e5ef9b907b` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `8f95835b9517831f1e9bac5f` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
+| `94c03aee89cffdc8dcd96ff7` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `987c02ea6e16a748ad0bc145` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `ae903522aee39e6d034e2345` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `aeac980282be006d55d6220c` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
@@ -208,7 +210,7 @@ Metric series: 148 · Repeated observations: 148 · Latest changes: 5
 
 ## Last run
 
-[inspect](https://github.com/Xalzeroph/.github/actions/runs/49415864144) · 2026-12-14T23:11:56.465593+00:00 · 110/110 worker tasks completed
+[inspect](https://github.com/Xalzeroph/.github/actions/runs/49692825585) · 2026-12-16T01:32:32.757493+00:00 · 110/110 worker tasks completed
 
 ## Submit a task
 
