@@ -6,30 +6,30 @@ Live central operations console
 
 ## Latest full inspection
 
-Updated: 2026-12-16T16:18:14.517411+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/49842886246)
+Updated: 2026-12-17T11:55:45.832493+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/50046088462)
 
 **110/110** worker tasks completed · **10** public repositories
 Missing: 0 · Unavailable: 0 · Inventory unavailable: 0
 
-Engineering graph: 259 nodes, 272 edges
+Engineering graph: 258 nodes, 270 edges
 
 | Worker | Assigned | Completed | Proposed work |
 | --- | ---: | ---: | ---: |
-| repository | 10 | 10 | 13 |
+| repository | 10 | 10 | 47 |
 | code | 10 | 10 | 0 |
 | quality | 10 | 10 | 0 |
 | security | 10 | 10 | 70 |
 | dependency | 10 | 10 | 49 |
-| workflow | 10 | 10 | 5 |
+| workflow | 10 | 10 | 6 |
 | release | 10 | 10 | 1 |
 | deploy | 10 | 10 | 0 |
 | docs | 10 | 10 | 2 |
 | project | 10 | 10 | 0 |
 | community | 10 | 10 | 0 |
 
-## Proposed work (140)
+## Proposed work (175)
 
-New: 0 · No longer observed: 70
+New: 34 · No longer observed: 69
 Observed CI/deployment failure signals: 3
 
 Proposed work is not completed maintenance. A missing signal is not proof of a fix.
@@ -43,15 +43,15 @@ Proposed work is not completed maintenance. A missing signal is not proof of a f
 | docs | repair-relative-link | 1 |
 | docs | review-research-artifact-linkage | 1 |
 | release | review-release-version | 1 |
-| repository | review-deleted-branch-recovery | 13 |
+| repository | review-deleted-branch-recovery | 47 |
 | security | review-advisory | 48 |
 | security | review-workflow-signal | 22 |
 | workflow | investigate-failed-run | 3 |
-| workflow | review-workflow-optimization | 2 |
+| workflow | review-workflow-optimization | 3 |
 
 ## Persistent problem memory
 
-Actionable: **140** · Muted: **0** · Not currently observed: 70 · Confirmed recoveries: 1
+Actionable: **175** · Muted: **0** · Not currently observed: 69 · Confirmed recoveries: 1
 
 Decisions are remembered across runs. Missing evidence is not proof of a repair.
 Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accept`, `/fleet decision ID snooze YYYY-MM-DD`, or `/fleet decision ID resume`.
@@ -82,6 +82,40 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `f4080cd9c0448b1c51a99bd5` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
 | `fe9f05c4c87f3399daf53f43` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
 | `7431f1f9624725a98e1f8f10` | Xalzeroph/Charterion | workflow / investigate-failed-run | proposed | open |
+| `0982098873a306f8b2874c1e` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `2107562631f442496c2a0916` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `23db21d325148d4927dc0916` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `26facdb91223785b2c44e93a` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `3de2c027a0074be59ab1d159` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `489a8f3a18f77a5d27c9e12f` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `4b0999f397e572c00cf7ee2d` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `4c3ce4c7d2253203b4da7bea` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `4d832e6b078c23539ae5a075` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `5054ab5b8b332bcadeb7f900` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `549303866a0e3bb384b56d01` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `59fe6e071242923278bbc1f5` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `646a9f2d535c52c51188c17e` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `6b4f5e95c61ea38b3e10d60b` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `7842bc6a8c140d1fe9b53b42` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `7eb94cba129eafe0b19d362d` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `89d2beda15967da425d210d2` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `8b622ae791f1700bfd601881` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `a22bf191c5befe351d9ff2aa` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `b3be8e55b8bbf23ca3dbe1f2` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `b52e2b223070600c7601ae87` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `b53cfa5484e1c1066127e2a1` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `b80ea066e26d221b3d9636c3` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `bd86029e4e5eeac5ea35398f` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `bdbf70d6e42defe3f3328987` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `c3ff4ecbf90386a77b21401c` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `d0e29af68a3a6e40fde2bf6c` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `d0f894f30c36045e0ababcfe` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `d58b884e86455d9c640e052f` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `dc094befbb07dc819d5460a0` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `e62be7821d9fdc0e1aa50ee6` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `e834e0c8648c1884f55ed59e` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `e8d218c10bff8c8dc3622b62` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `f7d25e980b44cc6e17022bf6` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
 | `000a8ed87d7eb1f0b0b6984e` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `01d9579941a53d84383d1cf1` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `05c3f64bf6cd4f09625d351c` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
@@ -195,6 +229,7 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `a21c765cdd4e75ac2301857e` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `bd086ed592aa196a7e3652cd` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `c6619f82e0c3c11a0b859e43` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
+| `01cf1067fbd2257b67585b1c` | Xalzeroph/Xalzeroph | workflow / review-workflow-optimization | proposed | open |
 | `8d62859c0e0447ab67a054b3` | Xalzeroph/Xalzeroph.github.io | dependency / investigate-affected-version | proposed | open |
 | `04e35711c1b0f1ae6371f32f` | Xalzeroph/Xalzeroph.github.io | security / review-advisory | proposed | open |
 | `53a966f88d1a62f4107eda9c` | Xalzeroph/Xalzeroph.github.io | workflow / review-workflow-optimization | proposed | open |
@@ -205,11 +240,11 @@ Readiness waves: 10 · Unresolved repositories: 0
 
 ## Durable observation history
 
-Metric series: 148 · Repeated observations: 148 · Latest changes: 3
+Metric series: 148 · Repeated observations: 148 · Latest changes: 5
 
 ## Last run
 
-[inspect](https://github.com/Xalzeroph/.github/actions/runs/49842886246) · 2026-12-16T16:18:14.517411+00:00 · 110/110 worker tasks completed
+[inspect](https://github.com/Xalzeroph/.github/actions/runs/50046088462) · 2026-12-17T11:55:45.832493+00:00 · 110/110 worker tasks completed
 
 ## Submit a task
 
