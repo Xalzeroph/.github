@@ -6,12 +6,12 @@ Live central operations console
 
 ## Latest full inspection
 
-Updated: 2026-12-18T11:36:52.299276+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/50286161400)
+Updated: 2026-12-19T11:02:35.953735+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/50478811798)
 
 **110/110** worker tasks completed · **10** public repositories
 Missing: 0 · Unavailable: 0 · Inventory unavailable: 0
 
-Engineering graph: 255 nodes, 267 edges
+Engineering graph: 253 nodes, 266 edges
 
 | Worker | Assigned | Completed | Proposed work |
 | --- | ---: | ---: | ---: |
@@ -20,16 +20,16 @@ Engineering graph: 255 nodes, 267 edges
 | quality | 10 | 10 | 0 |
 | security | 10 | 10 | 70 |
 | dependency | 10 | 10 | 49 |
-| workflow | 10 | 10 | 5 |
+| workflow | 10 | 10 | 6 |
 | release | 10 | 10 | 1 |
 | deploy | 10 | 10 | 0 |
 | docs | 10 | 10 | 2 |
 | project | 10 | 10 | 0 |
 | community | 10 | 10 | 0 |
 
-## Proposed work (174)
+## Proposed work (175)
 
-New: 0 · No longer observed: 70
+New: 0 · No longer observed: 69
 Observed CI/deployment failure signals: 3
 
 Proposed work is not completed maintenance. A missing signal is not proof of a fix.
@@ -47,11 +47,11 @@ Proposed work is not completed maintenance. A missing signal is not proof of a f
 | security | review-advisory | 48 |
 | security | review-workflow-signal | 22 |
 | workflow | investigate-failed-run | 3 |
-| workflow | review-workflow-optimization | 2 |
+| workflow | review-workflow-optimization | 3 |
 
 ## Persistent problem memory
 
-Actionable: **174** · Muted: **0** · Not currently observed: 70 · Confirmed recoveries: 1
+Actionable: **175** · Muted: **0** · Not currently observed: 69 · Confirmed recoveries: 1
 
 Decisions are remembered across runs. Missing evidence is not proof of a repair.
 Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accept`, `/fleet decision ID snooze YYYY-MM-DD`, or `/fleet decision ID resume`.
@@ -232,6 +232,7 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `01cf1067fbd2257b67585b1c` | Xalzeroph/Xalzeroph | workflow / review-workflow-optimization | proposed | open |
 | `8d62859c0e0447ab67a054b3` | Xalzeroph/Xalzeroph.github.io | dependency / investigate-affected-version | proposed | open |
 | `04e35711c1b0f1ae6371f32f` | Xalzeroph/Xalzeroph.github.io | security / review-advisory | proposed | open |
+| `53a966f88d1a62f4107eda9c` | Xalzeroph/Xalzeroph.github.io | workflow / review-workflow-optimization | proposed | open |
 
 ## Observed repository dependency roadmap
 
@@ -243,7 +244,7 @@ Metric series: 148 · Repeated observations: 148 · Latest changes: 5
 
 ## Last run
 
-[inspect](https://github.com/Xalzeroph/.github/actions/runs/50286161400) · 2026-12-18T11:36:52.299276+00:00 · 110/110 worker tasks completed
+[inspect](https://github.com/Xalzeroph/.github/actions/runs/50478811798) · 2026-12-19T11:02:35.953735+00:00 · 110/110 worker tasks completed
 
 ## Submit a task
 
