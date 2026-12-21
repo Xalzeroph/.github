@@ -6,30 +6,30 @@ Live central operations console
 
 ## Latest full inspection
 
-Updated: 2026-12-20T11:06:40.435840+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/50616386888)
+Updated: 2026-12-21T13:32:06.819579+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/50810474933)
 
-**110/110** worker tasks completed · **10** public repositories
+**121/121** worker tasks completed · **11** public repositories
 Missing: 0 · Unavailable: 0 · Inventory unavailable: 0
 
-Engineering graph: 252 nodes, 264 edges
+Engineering graph: 285 nodes, 298 edges
 
 | Worker | Assigned | Completed | Proposed work |
 | --- | ---: | ---: | ---: |
-| repository | 10 | 10 | 47 |
-| code | 10 | 10 | 0 |
-| quality | 10 | 10 | 0 |
-| security | 10 | 10 | 70 |
-| dependency | 10 | 10 | 49 |
-| workflow | 10 | 10 | 6 |
-| release | 10 | 10 | 1 |
-| deploy | 10 | 10 | 0 |
-| docs | 10 | 10 | 2 |
-| project | 10 | 10 | 0 |
-| community | 10 | 10 | 0 |
+| repository | 11 | 11 | 47 |
+| code | 11 | 11 | 0 |
+| quality | 11 | 11 | 0 |
+| security | 11 | 11 | 72 |
+| dependency | 11 | 11 | 51 |
+| workflow | 11 | 11 | 6 |
+| release | 11 | 11 | 1 |
+| deploy | 11 | 11 | 0 |
+| docs | 11 | 11 | 2 |
+| project | 11 | 11 | 0 |
+| community | 11 | 11 | 0 |
 
-## Proposed work (175)
+## Proposed work (179)
 
-New: 0 · No longer observed: 69
+New: 4 · No longer observed: 69
 Observed CI/deployment failure signals: 3
 
 Proposed work is not completed maintenance. A missing signal is not proof of a fix.
@@ -38,20 +38,20 @@ Proposed work is not completed maintenance. A missing signal is not proof of a f
 
 | Role | Operation | Proposals |
 | --- | --- | ---: |
-| dependency | investigate-affected-version | 48 |
+| dependency | investigate-affected-version | 50 |
 | dependency | review-lock-graph-resolution | 1 |
 | docs | repair-relative-link | 1 |
 | docs | review-research-artifact-linkage | 1 |
 | release | review-release-version | 1 |
 | repository | review-deleted-branch-recovery | 47 |
-| security | review-advisory | 48 |
+| security | review-advisory | 50 |
 | security | review-workflow-signal | 22 |
 | workflow | investigate-failed-run | 3 |
 | workflow | review-workflow-optimization | 3 |
 
 ## Persistent problem memory
 
-Actionable: **175** · Muted: **0** · Not currently observed: 69 · Confirmed recoveries: 1
+Actionable: **179** · Muted: **0** · Not currently observed: 69 · Confirmed recoveries: 1
 
 Decisions are remembered across runs. Missing evidence is not proof of a repair.
 Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accept`, `/fleet decision ID snooze YYYY-MM-DD`, or `/fleet decision ID resume`.
@@ -82,6 +82,10 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `f4080cd9c0448b1c51a99bd5` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
 | `fe9f05c4c87f3399daf53f43` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
 | `7431f1f9624725a98e1f8f10` | Xalzeroph/Charterion | workflow / investigate-failed-run | proposed | open |
+| `1d2676c5817f1533d17fdac9` | Xalzeroph/DocxFoundry | dependency / investigate-affected-version | proposed | open |
+| `b9dc359012f73b1403313ea5` | Xalzeroph/DocxFoundry | dependency / investigate-affected-version | proposed | open |
+| `0173053fb7a86b65510032b5` | Xalzeroph/DocxFoundry | security / review-advisory | proposed | open |
+| `a400085f15cc917e453fa7d2` | Xalzeroph/DocxFoundry | security / review-advisory | proposed | open |
 | `0982098873a306f8b2874c1e` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
 | `2107562631f442496c2a0916` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
 | `23db21d325148d4927dc0916` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
@@ -236,15 +240,15 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 
 ## Observed repository dependency roadmap
 
-Readiness waves: 10 · Unresolved repositories: 0
+Readiness waves: 11 · Unresolved repositories: 0
 
 ## Durable observation history
 
-Metric series: 148 · Repeated observations: 148 · Latest changes: 5
+Metric series: 164 · Repeated observations: 148 · Latest changes: 5
 
 ## Last run
 
-[inspect](https://github.com/Xalzeroph/.github/actions/runs/50616386888) · 2026-12-20T11:06:40.435840+00:00 · 110/110 worker tasks completed
+[inspect](https://github.com/Xalzeroph/.github/actions/runs/50810474933) · 2026-12-21T13:32:06.819579+00:00 · 121/121 worker tasks completed
 
 ## Submit a task
 

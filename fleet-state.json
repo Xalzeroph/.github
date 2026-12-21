@@ -1,18 +1,18 @@
 {
   "owner": "Xalzeroph",
   "last_run": {
-    "url": "https://github.com/Xalzeroph/.github/actions/runs/50616386888",
+    "url": "https://github.com/Xalzeroph/.github/actions/runs/50810474933",
     "operation": "inspect",
-    "at": "2026-12-20T11:06:40.435840+00:00",
-    "started_at": "2026-12-20T10:59:42.559382+00:00",
+    "at": "2026-12-21T13:32:06.819579+00:00",
+    "started_at": "2026-12-21T13:24:33.192842+00:00",
     "source_sha": "1334a73fe53c5e7644b11e30a622148920003a6f",
-    "expected": 110,
-    "completed": 110,
+    "expected": 121,
+    "completed": 121,
     "missing": 0,
     "unavailable": 0,
     "inventory_unavailable": 0,
     "failure_signature": null,
-    "report_id": "6fe0c662ecdc34daa572f506b0b512fc13674104f2f375cdef8549359dd9860f"
+    "report_id": "46cd3551c66b5644091702ad895d26cea0937f8b322923c826761f5cfc9cbafb"
   },
   "proposals": {
     "9c1f7ca2385a978c84b3a9b8": {
@@ -1056,7 +1056,7 @@
       "material": "e2d7ae4907d5821e9c8d0ff32536f4c56e2b5ddd801733cdde98897e810fd390",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "ac079b91b4589dac318ba5b4": {
@@ -1070,7 +1070,7 @@
       "material": "f5c0a84ebeb15b8944ebb71f75bf8a8587d41574e1fcf7e62325b77078eed554",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "bd083521036daa2bf3e0c225": {
@@ -1083,7 +1083,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "ebe8511df69ceb23710eb80825adf472248b638ecc805e86a1b3babba400dbda",
       "severity": 0,
@@ -1100,7 +1100,7 @@
       "material": "3c02f9d473e6f41498200f04bb82c821c719b691b9ed0a603ce7a2175f356e96",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "a15fa69b46f6f040a5300e59": {
@@ -1113,7 +1113,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "ebe8511df69ceb23710eb80825adf472248b638ecc805e86a1b3babba400dbda",
       "severity": 0,
@@ -1130,7 +1130,7 @@
       "material": "cf48da14fc0a6f1090839c13e4f3f18dc79ddfdb58353c6939937ff3a5a8f7aa",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "114dea699e04b2c6119c5af5": {
@@ -1143,7 +1143,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "6c77d2b058437bd26db0546f1bb158d37be450408884a25ac2406894fb47dde8",
       "severity": 0,
@@ -1160,7 +1160,7 @@
       "material": "3c02f9d473e6f41498200f04bb82c821c719b691b9ed0a603ce7a2175f356e96",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "a8ef4408cb61bedb4aada637": {
@@ -1173,7 +1173,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "ebe8511df69ceb23710eb80825adf472248b638ecc805e86a1b3babba400dbda",
       "severity": 0,
@@ -1190,7 +1190,7 @@
       "material": "e655afd307293574baada62b2488c04fc1a008f15e7fc745ecc46ccc39028579",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "1ad5f6692e90247512a3bbac": {
@@ -1204,7 +1204,7 @@
       "material": "2021b150b3042e02140ce3a23be85d932f29f91e5124910b2da4adb14e29fbe3",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "22f967c4095fb0889f20cf6b": {
@@ -1218,7 +1218,7 @@
       "material": "fe1fd0b5354ce9de5aa62f00d7691cfb6d7a6a69e897d31f687c4751f1c4107a",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "2ba5ad030db27642397b2f6b": {
@@ -1232,7 +1232,7 @@
       "material": "b029cb718123eee3bba52e27d4ecdb4633fdad5b4dbb1a3bef48ec61a44cb2fc",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "fe9f05c4c87f3399daf53f43": {
@@ -1246,7 +1246,7 @@
       "material": "e2b977b168d0ead6a43af8e37a09a3a5f5c412f64d20fe0a98403fd645eed474",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "76cad680e815166118eb40cc": {
@@ -1260,7 +1260,7 @@
       "material": "3e6cbd1be7aca5423e30f7c097311bff2f00ddc987259d4dfb718177451fea85",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "f06d8ce169d39aa02e3dc8f7": {
@@ -1274,7 +1274,7 @@
       "material": "70ec6b4aaaaeaefc12234d4ef39a928223bb298f2e527912cf74046b29f38fe1",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-09T19:21:30.846059+00:00",
       "notice_sequence": 1
     },
@@ -1289,7 +1289,7 @@
       "material": "494acdb4c63a03b7e86c520bc56ae582e877bf2e30230a9500bffd4b75959f65",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "5640e2f491c690100968fc9e": {
@@ -1303,7 +1303,7 @@
       "material": "d8efa76ad3cb5ee31f03802437c37daa8e82caf14d1f2114693d280fcb683fe5",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-09T19:21:30.846059+00:00",
       "notice_sequence": 1
     },
@@ -1318,7 +1318,7 @@
       "material": "9e649c4bc532e52c62aa760644e413f10c46c1197a337fad7b5aeca343332366",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-09T19:21:30.846059+00:00",
       "notice_sequence": 1
     },
@@ -1333,7 +1333,7 @@
       "material": "174d6d8fbae0474a5134c28aec44d774b96f6b617957350ffff10a802668a806",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-09T19:21:30.846059+00:00",
       "notice_sequence": 1
     },
@@ -1348,7 +1348,7 @@
       "material": "5e8ed26009b7cf921667fd09e54abc29b28c5db82212ab586b218c7ff2365fee",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-09T19:21:30.846059+00:00",
       "notice_sequence": 1
     },
@@ -1363,7 +1363,7 @@
       "material": "ae8ed7630fe1a96a3e2216d51ea9d511e25253e5b46020e98038eca873cb817b",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-09T19:21:30.846059+00:00",
       "notice_sequence": 1
     },
@@ -1378,7 +1378,7 @@
       "material": "96e3363bd948c314e88e0febdf07f47ce7bb1cd6ff07aa8e1c4d8cd8ceaaff63",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-09T19:21:30.846059+00:00",
       "notice_sequence": 1
     },
@@ -1393,8 +1393,72 @@
       "material": "4376598fdd33022ccaae171c791f7371116fa3923ca2a8b05a35720832377c22",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
+    },
+    "a400085f15cc917e453fa7d2": {
+      "id": "a400085f15cc917e453fa7d2",
+      "repository": "Xalzeroph/DocxFoundry",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "decision": "open",
+      "material": "46dbe7d1cb52db606c8c6eecfb18057b1f3cfe713245519bd30802dde4d2b419",
+      "severity": 1,
+      "impact": 1,
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
+      "first_seen": "2026-12-21T13:32:06.819579+00:00",
+      "notice_sequence": 1
+    },
+    "1d2676c5817f1533d17fdac9": {
+      "id": "1d2676c5817f1533d17fdac9",
+      "repository": "Xalzeroph/DocxFoundry",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "a400085f15cc917e453fa7d2"
+      ],
+      "state": "proposed",
+      "decision": "open",
+      "material": "641d789f27d89ffb9c5c8b1bcdf05fdf0825af9ecb889b44ffcbcbf62a47b6ba",
+      "severity": 0,
+      "impact": 1,
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
+      "first_seen": "2026-12-21T13:32:06.819579+00:00",
+      "notice_sequence": 1
+    },
+    "0173053fb7a86b65510032b5": {
+      "id": "0173053fb7a86b65510032b5",
+      "repository": "Xalzeroph/DocxFoundry",
+      "role": "security",
+      "operation": "review-advisory",
+      "requires": [],
+      "state": "proposed",
+      "decision": "open",
+      "material": "b199056e2b1a8d4535eec3857bbf1465f75c17eaa81a87e7f5a4d42a52142c1d",
+      "severity": 1,
+      "impact": 1,
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
+      "first_seen": "2026-12-21T13:32:06.819579+00:00",
+      "notice_sequence": 1
+    },
+    "b9dc359012f73b1403313ea5": {
+      "id": "b9dc359012f73b1403313ea5",
+      "repository": "Xalzeroph/DocxFoundry",
+      "role": "dependency",
+      "operation": "investigate-affected-version",
+      "requires": [
+        "0173053fb7a86b65510032b5"
+      ],
+      "state": "proposed",
+      "decision": "open",
+      "material": "a946eee6089828f8e9592c9a1bb63ba9c6117f242333ec3d5a827ab8a9989ae3",
+      "severity": 0,
+      "impact": 1,
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
+      "first_seen": "2026-12-21T13:32:06.819579+00:00",
+      "notice_sequence": 1
     },
     "c3ff4ecbf90386a77b21401c": {
       "id": "c3ff4ecbf90386a77b21401c",
@@ -1407,7 +1471,7 @@
       "material": "b7e867dd8b50a5e51ac6dda2946b46b1b60cfb3fb64b10a2b1590dea993ca826",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1422,7 +1486,7 @@
       "material": "046e071049e72f11a506ecaf0667a3b8a68a8f65c7a8554b7af5cfe7c5798cb1",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1437,7 +1501,7 @@
       "material": "c405988dbbfc880dd17de262a2152216d2a0c483ee15aca768723e19eef088c5",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1452,7 +1516,7 @@
       "material": "6f581f3c19b711a33e8fee08341eb110ca16ac48862107477347d117bc127063",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1467,7 +1531,7 @@
       "material": "0a81876686c8df19a967db46be901c924e58a9d4ccbc721009fe11b2a7ba3810",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1482,7 +1546,7 @@
       "material": "31142f906f078195fd8292a7810ec643b9c2bd9e737303104d76b20a7cc5344a",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1497,7 +1561,7 @@
       "material": "adf2102478726f2b9ad6d3eaea63614e877083f85dcbab9eaab7c90da2e5b427",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1512,7 +1576,7 @@
       "material": "58d0514e2e94a32fef2e4ea0c5cf6e5e27bdfce355a60710c45b178fa4aa173e",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1527,7 +1591,7 @@
       "material": "d0a3611fe403710e0cd5b376207dea33042cd934330f19989bb6aa506ac0607f",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1542,7 +1606,7 @@
       "material": "1f0ece55a2add838856b509b238d8b91df0fed0b8cfb9df0676341dba1dd3c8c",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1557,7 +1621,7 @@
       "material": "7e40d5b51c387bbbadd5fe51f457b34e79439a12831f852848ff75a9915503e9",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1572,7 +1636,7 @@
       "material": "0aaa8d63ea3065696f83f932812c3f2f81d724910bea58d6f069a16f03f5d34e",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1587,7 +1651,7 @@
       "material": "a1594eb46536988630208fe57ddc648baf9c56ec2e5c39081e65619784be8b3f",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1602,7 +1666,7 @@
       "material": "66791a48ca932fe70ac715aefb7ee6939d2ac2974aa3e95477ba492e3e015f5c",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1617,7 +1681,7 @@
       "material": "7d94e51d649bf913a8f4ce6987e799cebd3c55c963ef4f03f9b1828939b0dd3a",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1632,7 +1696,7 @@
       "material": "51977bb3d09d2e17a75283e29f03846ba32255e6dab01192ee06471165aeb8b9",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1647,7 +1711,7 @@
       "material": "c26204e6f4b5e1dd4ae9d5a65067e8501f30901de01aa8073996fa83b5b2dba6",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1662,7 +1726,7 @@
       "material": "a6c411364d85aa2b3c416967c26b551aeb6e833e4f4dadebbf25b9ac1d7bca3a",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1677,7 +1741,7 @@
       "material": "7a9729fb648a9e786143277cf827618faa2121d6844da643e30ec6d8cfc1cb63",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1692,7 +1756,7 @@
       "material": "139f52f224b22f3366d8a7fbabcafbb2f69043ebb7bd7f82f18a2df7e799192a",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1707,7 +1771,7 @@
       "material": "eecba098766361f2a60057b9faa123bd62a08141b8e564ea19bd27b213a92e2b",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1722,7 +1786,7 @@
       "material": "b9b385e0af09aa669a931a9e7149ae4731765b0eb07b011aabc290716b1eb6c2",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1737,7 +1801,7 @@
       "material": "9adf222c13dd0a57f231b1564cf5a42ebfad78180281ccd360eb3ff379be5e6e",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1752,7 +1816,7 @@
       "material": "1b08963d8a82d31fa73824c1f68829cff8af7b922b71550d981cb1720574b5d5",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1767,7 +1831,7 @@
       "material": "98dd13acf044fabef8d5dd097fce9982938c62f4cec8341f0b6611d607db933b",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1782,7 +1846,7 @@
       "material": "f96763a16e7fe282cf39402396e2f66c6647fb3d936a2a8161bc858128d22f98",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1797,7 +1861,7 @@
       "material": "6a2fbdc34c03da37c4cde1ee53da62fd1fb916a2aa4576d177e1b9332d082836",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1812,7 +1876,7 @@
       "material": "162ba6dbd3430a75329778a261e5c2b07357e7c6850de93cf09b975eaf0e1875",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1827,7 +1891,7 @@
       "material": "70c69cd07bd7d78c94ba243e1733b546b617b33bd3968216fea691f558a63b08",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1842,7 +1906,7 @@
       "material": "9b94023ab3653391430c9cb8aa4ebf6f20eebe7bd9926480597ad99ac5cb51ff",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1857,7 +1921,7 @@
       "material": "79dc13ba7909562deffdadd7df228546c61f4fa2ac4d09e8c56b6f61a686f0f2",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1872,7 +1936,7 @@
       "material": "667499fbb9fe65a4002ca0d54281efaa1e3dfd9fabcc7783a11cce5c1c70cb6b",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1887,7 +1951,7 @@
       "material": "1f3e71df329033079c7bca8d2efcb6c86ae9b8907d26a454b330940ab7ea5d32",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1902,7 +1966,7 @@
       "material": "333eb48ba959280a805a7d3d70196112dc056483f4aa130c1f11f61d64a5f366",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-17T11:55:45.832493+00:00",
       "notice_sequence": 1
     },
@@ -1917,7 +1981,7 @@
       "material": "69bc3fa2693d207861ca16ba409fd24db8ace568c0b8b7f2191e251d18449178",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "2cd259e22d071f781eb5b239": {
@@ -1931,7 +1995,7 @@
       "material": "5c03dd707a377d66797a6729cee8957aac68f9bdea4d94bd85728160da5fb7d5",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "2cfce6aef55b49964c87b917": {
@@ -1944,7 +2008,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -1961,7 +2025,7 @@
       "material": "1efe99921246255b39f919d778eff80ca2d336685b534fbc5e628ff1737262d6",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "b28f9b4679b904bffe9327d9": {
@@ -1974,7 +2038,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "911b2ae32630086b47cc32bc4a7f8537b6cf9bd0c7982e393c2dec984999cbf7",
       "severity": 0,
@@ -1991,7 +2055,7 @@
       "material": "2b1b80760a034175df06d4e4e81c7f2052063fbd5c29475847c8acbfc09dfce4",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "60c905c879f284655590ea6a": {
@@ -2004,7 +2068,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "6aeb0fcdfb544822ce0a05afaf603207dec81488dba606bc946cf0ff469608f5",
       "severity": 0,
@@ -2021,7 +2085,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "05c3f64bf6cd4f09625d351c": {
@@ -2034,7 +2098,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2051,7 +2115,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "6d4cf20d14e9db7782b2e71d": {
@@ -2064,7 +2128,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2081,7 +2145,7 @@
       "material": "e5b503020a149205274a466c33aef66514807f1aef92645f2f6a3629488c255f",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "834181d692ea945e6365ef2c": {
@@ -2094,7 +2158,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "51f91cbded2cde95963b728c84cbc9712a3ffe676b725b9de7333cb396d1d96b",
       "severity": 0,
@@ -2111,7 +2175,7 @@
       "material": "fbdabeeafc57e068dbba336b106db1761a7585d5b2772f861c557eb5a859b1a3",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "420d550bbbdc2a57db24ad05": {
@@ -2124,7 +2188,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "72c1b9d1dbd18751c0b3908b47d65fad53113305a4395dfd34c044b27126c130",
       "severity": 0,
@@ -2141,7 +2205,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "5cbb31cd84034fae26b1cf58": {
@@ -2154,7 +2218,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2171,7 +2235,7 @@
       "material": "73891789c7c5e795067802ce88a7731ad7e7a1e8851a431d182184584acac1bb",
       "severity": 4,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "eecf1bf50714ce61b438d484": {
@@ -2184,7 +2248,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "279bdcba25a0408f9c8c087f59cb25788be4611a4ceffd50610b8c8376eb698b",
       "severity": 0,
@@ -2201,7 +2265,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "ec20fc5fea8b160c02dd7390": {
@@ -2214,7 +2278,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2231,7 +2295,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "9719881acc7b25e76736909b": {
@@ -2244,7 +2308,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2261,7 +2325,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "84412914d81f8380ac953a68": {
@@ -2274,7 +2338,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2291,7 +2355,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "6e40b35b8101001d7907eb56": {
@@ -2304,7 +2368,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2321,7 +2385,7 @@
       "material": "a6871425692b88e24fa77bae37312fc6c12d8af972918b0458e8935fd8bcb4a9",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "77d9e22f86542d0de00e9ba4": {
@@ -2334,7 +2398,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "8b350e5d8d56ac3ed5991fd5d3595cafc7f01b441293315738efc4c18ee8b30d",
       "severity": 0,
@@ -2351,7 +2415,7 @@
       "material": "e5b503020a149205274a466c33aef66514807f1aef92645f2f6a3629488c255f",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "fbc7b25176e84d9ffc31b688": {
@@ -2364,7 +2428,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "51f91cbded2cde95963b728c84cbc9712a3ffe676b725b9de7333cb396d1d96b",
       "severity": 0,
@@ -2381,7 +2445,7 @@
       "material": "204221490944264e08f4fe7694dc2dcc41e9ef11d996c941cc9a775d07229d80",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "db2730e298fb1538a4474f88": {
@@ -2394,7 +2458,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "45c2608eb34b6a077eabeb694ceacd0404e59bcb09726797d7b016e7bdf80260",
       "severity": 0,
@@ -2411,7 +2475,7 @@
       "material": "882f13ce427c2beed8821ed51d877eef182036588d95d0f9822dc5b0535c872f",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "e9012396422070c16c43d472": {
@@ -2424,7 +2488,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "e857ffa4947e707d763eba461784957a7ba0d42319211690e9fcacccda5316aa",
       "severity": 0,
@@ -2441,7 +2505,7 @@
       "material": "5c03dd707a377d66797a6729cee8957aac68f9bdea4d94bd85728160da5fb7d5",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "7da88d9d269199ba2d1cb79c": {
@@ -2454,7 +2518,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2471,7 +2535,7 @@
       "material": "48d26b2663b6e981c704e64ec01cbd205d87dfd06ef102aab86814c4b85271c1",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "1bfdf7785a349c3da836d373": {
@@ -2484,7 +2548,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "e857ffa4947e707d763eba461784957a7ba0d42319211690e9fcacccda5316aa",
       "severity": 0,
@@ -2501,7 +2565,7 @@
       "material": "5c03dd707a377d66797a6729cee8957aac68f9bdea4d94bd85728160da5fb7d5",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "644b4a18dc1b90508cda4fd7": {
@@ -2514,7 +2578,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2531,7 +2595,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "000a8ed87d7eb1f0b0b6984e": {
@@ -2544,7 +2608,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2561,7 +2625,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "31834e72fb2388b1aa178a80": {
@@ -2574,7 +2638,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2591,7 +2655,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "3480a9ca355fd3f87f2395a8": {
@@ -2604,7 +2668,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2621,7 +2685,7 @@
       "material": "399052a42e7b74f96d3bf92215d2876628485ef530691b4511a159add67f3613",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "77d1b33e1eef80c0f4a0ac19": {
@@ -2634,7 +2698,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "9647ed5f7a163ce85aa49f139631744c851bf9dc2c910c2c867fcadd2b858f7e",
       "severity": 0,
@@ -2651,7 +2715,7 @@
       "material": "5c03dd707a377d66797a6729cee8957aac68f9bdea4d94bd85728160da5fb7d5",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "2f49c71a9aba20902136c85d": {
@@ -2664,7 +2728,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2681,7 +2745,7 @@
       "material": "68b03f1f8550dc52b8439f488783021a7d9925deb1445c10282725d2ce0676aa",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "c60d6d2563f279d003582318": {
@@ -2694,7 +2758,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "6aeb0fcdfb544822ce0a05afaf603207dec81488dba606bc946cf0ff469608f5",
       "severity": 0,
@@ -2711,7 +2775,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "1f9978521ebb0643116b72e7": {
@@ -2724,7 +2788,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2741,7 +2805,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "f1e833f54d7563e9faf2536e": {
@@ -2754,7 +2818,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2771,7 +2835,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "803abf4f84bab308b68e1ead": {
@@ -2784,7 +2848,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2801,7 +2865,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "14e8e246aa016098456fac55": {
@@ -2814,7 +2878,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2831,7 +2895,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "203b724f0e4f363194a42a39": {
@@ -2844,7 +2908,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2861,7 +2925,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "65138c5ca8ccc9490ba81e77": {
@@ -2874,7 +2938,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2891,7 +2955,7 @@
       "material": "e5b503020a149205274a466c33aef66514807f1aef92645f2f6a3629488c255f",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "0eb937cfa83fb6fd395fd4e3": {
@@ -2904,7 +2968,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "51f91cbded2cde95963b728c84cbc9712a3ffe676b725b9de7333cb396d1d96b",
       "severity": 0,
@@ -2921,7 +2985,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "cced2bac51d3306e5ea47197": {
@@ -2934,7 +2998,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2951,7 +3015,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "01d9579941a53d84383d1cf1": {
@@ -2964,7 +3028,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -2981,7 +3045,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "0bc4af5363e7c425e6df69a3": {
@@ -2994,7 +3058,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -3011,7 +3075,7 @@
       "material": "f1cee91ee0df634c5c6e7f0e0ee99dd031d348fc9be29bff8a413665f0dcfaf3",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-16T01:32:32.757493+00:00",
       "notice_sequence": 1
     },
@@ -3028,7 +3092,7 @@
       "material": "d910b2f454716e9fdd193cceb3656429d63960fcea1f79d933e82e2a63dc3288",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-16T01:32:32.757493+00:00",
       "notice_sequence": 1
     },
@@ -3043,7 +3107,7 @@
       "material": "68b03f1f8550dc52b8439f488783021a7d9925deb1445c10282725d2ce0676aa",
       "severity": 2,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "94470bc32bf2d88ae2b1a37c": {
@@ -3056,7 +3120,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "6aeb0fcdfb544822ce0a05afaf603207dec81488dba606bc946cf0ff469608f5",
       "severity": 0,
@@ -3073,7 +3137,7 @@
       "material": "e31381734d138851d6a4393167865cd1d70161eb2871d7f56f77546b6dccd325",
       "severity": 3,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "e69b3c6d8bb8279a63a415b1": {
@@ -3086,7 +3150,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "e857ffa4947e707d763eba461784957a7ba0d42319211690e9fcacccda5316aa",
       "severity": 0,
@@ -3103,7 +3167,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "77b2d1b22a402eda50924f65": {
@@ -3116,7 +3180,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -3133,7 +3197,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "945e81ca982fc48c8a535a54": {
@@ -3146,7 +3210,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -3163,7 +3227,7 @@
       "material": "6b47908d992b5449abde31743448b6562b38550615bd89a43b4872cf7a863100",
       "severity": 2,
       "impact": 2,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "94243bd478b269679687b23a": {
@@ -3176,7 +3240,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "0f22752301db453d1a25e1f35dd0e6057786b3726b798dfa94f509f696639a55",
       "severity": 0,
@@ -3193,7 +3257,7 @@
       "material": "1ad794940925c3bac3805e0803ee607f9d96c18c75b5c2111fbd3e073443bfdf",
       "severity": 1,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "19b30a4227da6b25078f3d0e": {
@@ -3206,7 +3270,7 @@
       ],
       "state": "proposed",
       "first_seen": "2026-12-07T05:09:01.906210+00:00",
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "decision": "open",
       "material": "090fe8fc1a714339b97014522d25f16c67c2d0f86ddbe111ca4fb0f22896d3a7",
       "severity": 0,
@@ -3223,7 +3287,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "5f71099e3dbc0ddd7baf89a3": {
@@ -3237,7 +3301,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "3a5a885809e4bcfca7b84704": {
@@ -3251,7 +3315,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "ce05b3e7b2396d60a07af850": {
@@ -3265,7 +3329,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "6ae4074f6e92285fb844dfa0": {
@@ -3279,7 +3343,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "98e3ecc3118b2d955bf0b529": {
@@ -3293,7 +3357,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "eb7296cf1c66a68a70bb6838": {
@@ -3307,7 +3371,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "fd28ce52f8beb7b79446b99f": {
@@ -3321,7 +3385,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "22337d2bd4641d63ba9b87a8": {
@@ -3335,7 +3399,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "358c0d8b977b2dc4ed6f8f2b": {
@@ -3349,7 +3413,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "66d7f2f10b4a32fd2fb5d072": {
@@ -3363,7 +3427,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "77c3a87d69d9b7b3bae49580": {
@@ -3377,7 +3441,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "1679cddffee27fc520f4ff39": {
@@ -3391,7 +3455,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "35a34080efc967951b7bea0d": {
@@ -3405,7 +3469,7 @@
       "material": "dba66e2a6cb70f64959b6574cbdad56e27a65181da4840dca0b64c25e2af7c27",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "fd0043003a4d914992967ffc": {
@@ -3419,7 +3483,7 @@
       "material": "4376598fdd33022ccaae171c791f7371116fa3923ca2a8b05a35720832377c22",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "b86c07fa07068c9e51fa3f46": {
@@ -3433,7 +3497,7 @@
       "material": "4376598fdd33022ccaae171c791f7371116fa3923ca2a8b05a35720832377c22",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "9c2b60b68e179efa0f7d3cec": {
@@ -3447,7 +3511,7 @@
       "material": "f45b4093b48bf05bc5205b2635822994d0f0c9029c3dcf688835396a71d8e266",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "c6619f82e0c3c11a0b859e43": {
@@ -3461,7 +3525,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "5aa3c59b98e10e53d847bf05": {
@@ -3475,7 +3539,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-11T22:34:50.005235+00:00",
       "notice_sequence": 1
     },
@@ -3490,7 +3554,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "6886901fba4136b3d44177f6": {
@@ -3504,7 +3568,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-08T17:04:53.899274+00:00",
       "notice_sequence": 1
     },
@@ -3519,7 +3583,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "69d5634749f1b0014dea2b8d": {
@@ -3533,7 +3597,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "0d4677b8885854d0f2f49656": {
@@ -3547,7 +3611,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-09T19:21:30.846059+00:00",
       "notice_sequence": 1
     },
@@ -3562,7 +3626,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-09T19:21:30.846059+00:00",
       "notice_sequence": 1
     },
@@ -3577,7 +3641,7 @@
       "material": "45a758e2a6988d16d0e31d296da9b78fcd09226cf134f80ba4c948b116e0bd80",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-11T22:34:50.005235+00:00",
       "notice_sequence": 1
     },
@@ -3592,7 +3656,7 @@
       "material": "2e1d1cc9d13416d0a8e0a5a3c048cd5328d9afb8a6e8ea9ade3ea0a3250093a0",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-11T22:34:50.005235+00:00",
       "notice_sequence": 1
     },
@@ -3607,7 +3671,7 @@
       "material": "4892ceae2760152e2efd345130cd1d3be83124eebbc667b68a9b96cdf0de3a38",
       "severity": 3,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "8d62859c0e0447ab67a054b3": {
@@ -3623,7 +3687,7 @@
       "material": "422a8a651271f2fde59bb744ea96aca95e696efee532a2d9ca752d6d000ffbf9",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-07T13:50:31.948122+00:00"
     },
     "53a966f88d1a62f4107eda9c": {
@@ -3637,86 +3701,87 @@
       "material": "2e1d1cc9d13416d0a8e0a5a3c048cd5328d9afb8a6e8ea9ade3ea0a3250093a0",
       "severity": 0,
       "impact": 1,
-      "last_seen": "2026-12-20T11:06:40.435840+00:00",
+      "last_seen": "2026-12-21T13:32:06.819579+00:00",
       "first_seen": "2026-12-11T22:34:50.005235+00:00",
       "notice_sequence": 1
     }
   },
   "latest_inspection": {
-    "url": "https://github.com/Xalzeroph/.github/actions/runs/50616386888",
+    "url": "https://github.com/Xalzeroph/.github/actions/runs/50810474933",
     "operation": "inspect",
-    "at": "2026-12-20T11:06:40.435840+00:00",
-    "started_at": "2026-12-20T10:59:42.559382+00:00",
+    "at": "2026-12-21T13:32:06.819579+00:00",
+    "started_at": "2026-12-21T13:24:33.192842+00:00",
     "source_sha": "1334a73fe53c5e7644b11e30a622148920003a6f",
-    "expected": 110,
-    "completed": 110,
+    "expected": 121,
+    "completed": 121,
     "missing": 0,
     "unavailable": 0,
     "inventory_unavailable": 0,
     "failure_signature": null,
-    "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
+    "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
     "workers": {
       "repository": {
-        "assigned": 10,
-        "completed": 10
+        "assigned": 11,
+        "completed": 11
       },
       "code": {
-        "assigned": 10,
-        "completed": 10
+        "assigned": 11,
+        "completed": 11
       },
       "quality": {
-        "assigned": 10,
-        "completed": 10
+        "assigned": 11,
+        "completed": 11
       },
       "security": {
-        "assigned": 10,
-        "completed": 10
+        "assigned": 11,
+        "completed": 11
       },
       "dependency": {
-        "assigned": 10,
-        "completed": 10
+        "assigned": 11,
+        "completed": 11
       },
       "workflow": {
-        "assigned": 10,
-        "completed": 10
+        "assigned": 11,
+        "completed": 11
       },
       "release": {
-        "assigned": 10,
-        "completed": 10
+        "assigned": 11,
+        "completed": 11
       },
       "deploy": {
-        "assigned": 10,
-        "completed": 10
+        "assigned": 11,
+        "completed": 11
       },
       "docs": {
-        "assigned": 10,
-        "completed": 10
+        "assigned": 11,
+        "completed": 11
       },
       "project": {
-        "assigned": 10,
-        "completed": 10
+        "assigned": 11,
+        "completed": 11
       },
       "community": {
-        "assigned": 10,
-        "completed": 10
+        "assigned": 11,
+        "completed": 11
       }
     },
-    "active_repositories": 10,
-    "graph_nodes": 252,
-    "graph_edges": 264,
-    "proposal_count": 175,
-    "new_proposals": 0,
+    "active_repositories": 11,
+    "graph_nodes": 285,
+    "graph_edges": 298,
+    "proposal_count": 179,
+    "new_proposals": 4,
     "project_failure_signals": 3,
     "no_longer_observed": 69,
     "waves": [
-      127,
-      48
+      129,
+      50
     ],
     "repository_roadmap": {
       "waves": [
         [
           "Xalzeroph/AnchorBell",
           "Xalzeroph/Charterion",
+          "Xalzeroph/DocxFoundry",
           "Xalzeroph/LivingVillages",
           "Xalzeroph/MCFig",
           "Xalzeroph/MilkyFrogs",
@@ -3733,1343 +3798,1505 @@
     }
   },
   "notices": {
-    "week": "2026-W51",
+    "week": "2026-W52",
     "failure": null
   },
-  "outbox": {},
+  "outbox": {
+    "57233d37fa25726663e86f92": {
+      "title": "New engineering concern",
+      "body": "Xalzeroph/DocxFoundry \u00b7 security / review-advisory \u00b7 `a400085f15cc917e453fa7d2`\n\n[Latest run](https://github.com/Xalzeroph/.github/actions/runs/50810474933) \u00b7 [Operations console](https://github.com/Xalzeroph/.github/tree/fleet-state)",
+      "problem": "a400085f15cc917e453fa7d2",
+      "created_at": "2026-12-21T13:32:06.819579+00:00"
+    },
+    "76fd64cd2f3ba9861ea6c3da": {
+      "title": "New engineering concern",
+      "body": "Xalzeroph/DocxFoundry \u00b7 security / review-advisory \u00b7 `0173053fb7a86b65510032b5`\n\n[Latest run](https://github.com/Xalzeroph/.github/actions/runs/50810474933) \u00b7 [Operations console](https://github.com/Xalzeroph/.github/tree/fleet-state)",
+      "problem": "0173053fb7a86b65510032b5",
+      "created_at": "2026-12-21T13:32:06.819579+00:00"
+    },
+    "72ea0cdfa537b454e7f72e08": {
+      "title": "Weekly digest",
+      "body": "Worker tasks: 121/121; missing: 0; unavailable: 0; inventory unavailable: 0. Actionable concerns: 179; muted: 0. These are observations, not confirmed root causes.\n\n[Latest run](https://github.com/Xalzeroph/.github/actions/runs/50810474933) \u00b7 [Operations console](https://github.com/Xalzeroph/.github/tree/fleet-state)",
+      "created_at": "2026-12-21T13:32:06.819579+00:00"
+    }
+  },
   "problem_lifecycle_initialized": true,
   "history": {
     "owner": "Xalzeroph",
     "series": {
       "Xalzeroph/AnchorBell|community|open_issues": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/AnchorBell|community|open_pulls": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
-        "mean": 0.14285714285714288,
-        "samples": 14,
+        "mean": 0.13333333333333336,
+        "samples": 15,
         "min": 0,
         "max": 1
       },
       "Xalzeroph/AnchorBell|community|observed_contributors": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 3,
         "mean": 3.0,
-        "samples": 14,
+        "samples": 15,
         "min": 3,
         "max": 3
       },
       "Xalzeroph/AnchorBell|community|observed_contributions": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 674,
-        "mean": 672.1428571428571,
-        "samples": 14,
+        "mean": 672.2666666666667,
+        "samples": 15,
         "min": 661,
         "max": 674
       },
       "Xalzeroph/Charterion|community|open_issues": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Charterion|community|open_pulls": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
-        "mean": 0.14285714285714288,
-        "samples": 14,
+        "mean": 0.13333333333333336,
+        "samples": 15,
         "min": 0,
         "max": 1
       },
       "Xalzeroph/Charterion|community|observed_contributors": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 2,
         "mean": 2.0,
-        "samples": 14,
+        "samples": 15,
         "min": 2,
         "max": 2
       },
       "Xalzeroph/Charterion|community|observed_contributions": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 126,
-        "mean": 125.14285714285715,
-        "samples": 14,
+        "mean": 125.2,
+        "samples": 15,
         "min": 120,
         "max": 126
       },
+      "Xalzeroph/DocxFoundry|community|open_issues": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 0,
+        "mean": 0,
+        "samples": 1,
+        "min": 0,
+        "max": 0
+      },
+      "Xalzeroph/DocxFoundry|community|open_pulls": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 0,
+        "mean": 0,
+        "samples": 1,
+        "min": 0,
+        "max": 0
+      },
+      "Xalzeroph/DocxFoundry|community|observed_contributors": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 1,
+        "mean": 1,
+        "samples": 1,
+        "min": 1,
+        "max": 1
+      },
+      "Xalzeroph/DocxFoundry|community|observed_contributions": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 12,
+        "mean": 12,
+        "samples": 1,
+        "min": 12,
+        "max": 12
+      },
       "Xalzeroph/LivingVillages|community|open_issues": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/LivingVillages|community|open_pulls": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/LivingVillages|community|observed_contributors": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 2,
         "mean": 2.0,
-        "samples": 12,
+        "samples": 13,
         "min": 2,
         "max": 2
       },
       "Xalzeroph/LivingVillages|community|observed_contributions": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 210,
-        "mean": 146.66666666666666,
-        "samples": 12,
+        "mean": 151.53846153846152,
+        "samples": 13,
         "min": 115,
         "max": 210
       },
       "Xalzeroph/MCFig|community|open_issues": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|community|open_pulls": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|community|observed_contributors": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 1,
         "mean": 1.0,
-        "samples": 14,
+        "samples": 15,
         "min": 1,
         "max": 1
       },
       "Xalzeroph/MCFig|community|observed_contributions": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 4,
         "mean": 4.0,
-        "samples": 14,
+        "samples": 15,
         "min": 4,
         "max": 4
       },
       "Xalzeroph/MilkyFrogs|community|open_issues": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|community|open_pulls": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|community|observed_contributors": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 2,
         "mean": 2.0,
-        "samples": 12,
+        "samples": 13,
         "min": 2,
         "max": 2
       },
       "Xalzeroph/MilkyFrogs|community|observed_contributions": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 4,
         "mean": 4.0,
-        "samples": 12,
+        "samples": 13,
         "min": 4,
         "max": 4
       },
       "Xalzeroph/Noetrium|community|open_issues": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Noetrium|community|open_pulls": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Noetrium|community|observed_contributors": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 1,
         "mean": 1.0,
-        "samples": 14,
+        "samples": 15,
         "min": 1,
         "max": 1
       },
       "Xalzeroph/Noetrium|community|observed_contributions": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 1,
         "mean": 1.0,
-        "samples": 14,
+        "samples": 15,
         "min": 1,
         "max": 1
       },
       "Xalzeroph/Structologics|community|open_issues": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Structologics|community|open_pulls": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Structologics|community|observed_contributors": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 1,
         "mean": 1.0,
-        "samples": 14,
+        "samples": 15,
         "min": 1,
         "max": 1
       },
       "Xalzeroph/Structologics|community|observed_contributions": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 36,
         "mean": 36.0,
-        "samples": 14,
+        "samples": 15,
         "min": 36,
         "max": 36
       },
       "Xalzeroph/Xalzeroph|community|open_issues": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 1,
         "mean": 1.0,
-        "samples": 14,
+        "samples": 15,
         "min": 1,
         "max": 1
       },
       "Xalzeroph/Xalzeroph|community|open_pulls": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph|community|observed_contributors": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 1,
         "mean": 1.0,
-        "samples": 14,
+        "samples": 15,
         "min": 1,
         "max": 1
       },
       "Xalzeroph/Xalzeroph|community|observed_contributions": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
-        "last": 512,
-        "mean": 439.6428571428571,
-        "samples": 14,
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 522,
+        "mean": 445.1333333333333,
+        "samples": 15,
         "min": 223,
-        "max": 512
+        "max": 522
       },
       "Xalzeroph/Xalzeroph.github.io|community|open_issues": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph.github.io|community|open_pulls": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph.github.io|community|observed_contributors": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 2,
         "mean": 2.0,
-        "samples": 14,
+        "samples": 15,
         "min": 2,
         "max": 2
       },
       "Xalzeroph/Xalzeroph.github.io|community|observed_contributions": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
-        "last": 259,
-        "mean": 240.21428571428572,
-        "samples": 14,
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 264,
+        "mean": 241.8,
+        "samples": 15,
         "min": 228,
-        "max": 259
+        "max": 264
       },
       "Xalzeroph/math_modeling-agent|community|open_issues": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/math_modeling-agent|community|open_pulls": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/math_modeling-agent|community|observed_contributors": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 1,
         "mean": 1.0,
-        "samples": 14,
+        "samples": 15,
         "min": 1,
         "max": 1
       },
       "Xalzeroph/math_modeling-agent|community|observed_contributions": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 79,
         "mean": 79.0,
-        "samples": 14,
+        "samples": 15,
         "min": 79,
         "max": 79
       },
       "Xalzeroph/AnchorBell|deploy|failed_environments": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Charterion|deploy|failed_environments": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
+        "min": 0,
+        "max": 0
+      },
+      "Xalzeroph/DocxFoundry|deploy|failed_environments": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 0,
+        "mean": 0,
+        "samples": 1,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/LivingVillages|deploy|failed_environments": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|deploy|failed_environments": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|deploy|failed_environments": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Noetrium|deploy|failed_environments": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Structologics|deploy|failed_environments": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph|deploy|failed_environments": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph.github.io|deploy|failed_environments": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/math_modeling-agent|deploy|failed_environments": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/AnchorBell|docs|missing_local_links": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 1,
         "mean": 1.0,
-        "samples": 14,
+        "samples": 15,
         "min": 1,
         "max": 1
       },
       "Xalzeroph/Charterion|docs|missing_local_links": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
+        "min": 0,
+        "max": 0
+      },
+      "Xalzeroph/DocxFoundry|docs|missing_local_links": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 0,
+        "mean": 0,
+        "samples": 1,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/LivingVillages|docs|missing_local_links": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|docs|missing_local_links": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|docs|missing_local_links": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Noetrium|docs|missing_local_links": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Structologics|docs|missing_local_links": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph|docs|missing_local_links": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph.github.io|docs|missing_local_links": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/math_modeling-agent|docs|missing_local_links": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/AnchorBell|project|open_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/AnchorBell|project|closed_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Charterion|project|open_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Charterion|project|closed_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
+        "min": 0,
+        "max": 0
+      },
+      "Xalzeroph/DocxFoundry|project|open_work": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 0,
+        "mean": 0,
+        "samples": 1,
+        "min": 0,
+        "max": 0
+      },
+      "Xalzeroph/DocxFoundry|project|closed_work": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 0,
+        "mean": 0,
+        "samples": 1,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/LivingVillages|project|open_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/LivingVillages|project|closed_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|project|open_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|project|closed_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|project|open_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|project|closed_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Noetrium|project|open_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Noetrium|project|closed_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Structologics|project|open_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Structologics|project|closed_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph|project|open_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph|project|closed_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph.github.io|project|open_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph.github.io|project|closed_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/math_modeling-agent|project|open_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/math_modeling-agent|project|closed_work": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/AnchorBell|quality|head_check_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/AnchorBell|quality|test_paths": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 8,
         "mean": 8.0,
-        "samples": 14,
+        "samples": 15,
         "min": 8,
         "max": 8
       },
       "Xalzeroph/Charterion|quality|head_check_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
-        "mean": 0.14285714285714288,
-        "samples": 14,
+        "mean": 0.13333333333333336,
+        "samples": 15,
         "min": 0,
         "max": 1
       },
       "Xalzeroph/Charterion|quality|test_paths": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 86,
         "mean": 86.0,
-        "samples": 14,
+        "samples": 15,
         "min": 86,
         "max": 86
       },
+      "Xalzeroph/DocxFoundry|quality|head_check_failures": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 0,
+        "mean": 0,
+        "samples": 1,
+        "min": 0,
+        "max": 0
+      },
+      "Xalzeroph/DocxFoundry|quality|test_paths": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 0,
+        "mean": 0,
+        "samples": 1,
+        "min": 0,
+        "max": 0
+      },
       "Xalzeroph/LivingVillages|quality|head_check_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/LivingVillages|quality|test_paths": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|quality|head_check_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|quality|test_paths": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|quality|head_check_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|quality|test_paths": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Noetrium|quality|head_check_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Noetrium|quality|test_paths": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 838,
         "mean": 838.0,
-        "samples": 14,
+        "samples": 15,
         "min": 838,
         "max": 838
       },
       "Xalzeroph/Structologics|quality|head_check_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Structologics|quality|test_paths": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph|quality|head_check_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph|quality|test_paths": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph.github.io|quality|head_check_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
-        "mean": 0.07142857142857144,
-        "samples": 14,
+        "mean": 0.06666666666666668,
+        "samples": 15,
         "min": 0,
         "max": 1
       },
       "Xalzeroph/Xalzeroph.github.io|quality|test_paths": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/math_modeling-agent|quality|head_check_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/math_modeling-agent|quality|test_paths": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/AnchorBell|security|workflow_signals": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/AnchorBell|security|advisory_matches": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 4,
         "mean": 4.0,
-        "samples": 14,
+        "samples": 15,
         "min": 4,
         "max": 4
       },
+      "Xalzeroph/DocxFoundry|security|workflow_signals": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 0,
+        "mean": 0,
+        "samples": 1,
+        "min": 0,
+        "max": 0
+      },
+      "Xalzeroph/DocxFoundry|security|advisory_matches": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 2,
+        "mean": 2,
+        "samples": 1,
+        "min": 2,
+        "max": 2
+      },
       "Xalzeroph/LivingVillages|security|workflow_signals": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/LivingVillages|security|advisory_matches": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|security|workflow_signals": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|security|advisory_matches": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|security|workflow_signals": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|security|advisory_matches": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Noetrium|security|workflow_signals": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 13,
         "mean": 13.0,
-        "samples": 14,
+        "samples": 15,
         "min": 13,
         "max": 13
       },
       "Xalzeroph/Noetrium|security|advisory_matches": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 43,
-        "mean": 42.42857142857143,
-        "samples": 14,
+        "mean": 42.46666666666667,
+        "samples": 15,
         "min": 42,
         "max": 43
       },
       "Xalzeroph/Structologics|security|workflow_signals": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Structologics|security|advisory_matches": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph|security|workflow_signals": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 9,
-        "mean": 8.857142857142858,
-        "samples": 14,
+        "mean": 8.866666666666667,
+        "samples": 15,
         "min": 8,
         "max": 9
       },
       "Xalzeroph/Xalzeroph|security|advisory_matches": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph.github.io|security|workflow_signals": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph.github.io|security|advisory_matches": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 1,
         "mean": 1.0,
-        "samples": 14,
+        "samples": 15,
         "min": 1,
         "max": 1
       },
       "Xalzeroph/math_modeling-agent|security|workflow_signals": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/math_modeling-agent|security|advisory_matches": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/AnchorBell|workflow|latest_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/AnchorBell|workflow|median_elapsed_seconds": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 19.0,
         "mean": 19.0,
-        "samples": 14,
+        "samples": 15,
         "min": 19.0,
         "max": 19.0
       },
       "Xalzeroph/AnchorBell|workflow|median_start_delay_seconds": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0.0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0.0,
         "max": 0.0
       },
       "Xalzeroph/AnchorBell|workflow|sample_successes": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 26,
         "mean": 26.0,
-        "samples": 14,
+        "samples": 15,
         "min": 26,
         "max": 26
       },
       "Xalzeroph/Charterion|workflow|latest_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 1,
         "mean": 1.0,
-        "samples": 14,
+        "samples": 15,
         "min": 1,
         "max": 1
       },
       "Xalzeroph/Charterion|workflow|median_elapsed_seconds": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 9423146.5,
-        "mean": 673162.6785714285,
-        "samples": 14,
+        "mean": 1256494.933333333,
+        "samples": 15,
         "min": 87.0,
         "max": 9423146.5
       },
       "Xalzeroph/Charterion|workflow|median_start_delay_seconds": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0.0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0.0,
         "max": 0.0
       },
       "Xalzeroph/Charterion|workflow|sample_successes": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 91,
         "mean": 91.0,
-        "samples": 14,
+        "samples": 15,
         "min": 91,
         "max": 91
       },
+      "Xalzeroph/DocxFoundry|workflow|latest_failures": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 0,
+        "mean": 0,
+        "samples": 1,
+        "min": 0,
+        "max": 0
+      },
+      "Xalzeroph/DocxFoundry|workflow|median_elapsed_seconds": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 46.5,
+        "mean": 46.5,
+        "samples": 1,
+        "min": 46.5,
+        "max": 46.5
+      },
+      "Xalzeroph/DocxFoundry|workflow|median_start_delay_seconds": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 0.0,
+        "mean": 0.0,
+        "samples": 1,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "Xalzeroph/DocxFoundry|workflow|sample_successes": {
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 10,
+        "mean": 10,
+        "samples": 1,
+        "min": 10,
+        "max": 10
+      },
       "Xalzeroph/LivingVillages|workflow|latest_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/LivingVillages|workflow|sample_successes": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|workflow|latest_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MCFig|workflow|sample_successes": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|workflow|latest_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/MilkyFrogs|workflow|sample_successes": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 12,
+        "samples": 13,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Noetrium|workflow|latest_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 2,
         "mean": 2.0,
-        "samples": 14,
+        "samples": 15,
         "min": 2,
         "max": 2
       },
       "Xalzeroph/Noetrium|workflow|median_elapsed_seconds": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 45.0,
         "mean": 45.0,
-        "samples": 14,
+        "samples": 15,
         "min": 45.0,
         "max": 45.0
       },
       "Xalzeroph/Noetrium|workflow|median_start_delay_seconds": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0.0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0.0,
         "max": 0.0
       },
       "Xalzeroph/Noetrium|workflow|sample_successes": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 2,
         "mean": 2.0,
-        "samples": 14,
+        "samples": 15,
         "min": 2,
         "max": 2
       },
       "Xalzeroph/Structologics|workflow|latest_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Structologics|workflow|sample_successes": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph|workflow|latest_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/Xalzeroph|workflow|median_elapsed_seconds": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
-        "last": 300.0,
-        "mean": 187.92857142857144,
-        "samples": 14,
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 304.0,
+        "mean": 195.66666666666669,
+        "samples": 15,
         "min": 144.0,
-        "max": 300.0
+        "max": 304.0
       },
       "Xalzeroph/Xalzeroph|workflow|median_start_delay_seconds": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0.0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0.0,
         "max": 0.0
       },
       "Xalzeroph/Xalzeroph|workflow|sample_successes": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
-        "last": 99,
-        "mean": 91.21428571428571,
-        "samples": 14,
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 100,
+        "mean": 91.8,
+        "samples": 15,
         "min": 65,
-        "max": 99
+        "max": 100
       },
       "Xalzeroph/Xalzeroph.github.io|workflow|latest_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
-        "mean": 0.07142857142857144,
-        "samples": 14,
+        "mean": 0.06666666666666668,
+        "samples": 15,
         "min": 0,
         "max": 1
       },
       "Xalzeroph/Xalzeroph.github.io|workflow|median_elapsed_seconds": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
-        "last": 23.0,
-        "mean": 19.857142857142854,
-        "samples": 14,
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
+        "last": 24.0,
+        "mean": 20.13333333333333,
+        "samples": 15,
         "min": 14.5,
-        "max": 23.0
+        "max": 24.0
       },
       "Xalzeroph/Xalzeroph.github.io|workflow|median_start_delay_seconds": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0.0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0.0,
         "max": 0.0
       },
       "Xalzeroph/Xalzeroph.github.io|workflow|sample_successes": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 92,
-        "mean": 82.42857142857144,
-        "samples": 14,
+        "mean": 83.06666666666668,
+        "samples": 15,
         "min": 67,
         "max": 92
       },
       "Xalzeroph/math_modeling-agent|workflow|latest_failures": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       },
       "Xalzeroph/math_modeling-agent|workflow|sample_successes": {
-        "snapshot": "08ccd3de45b8a9b593f010597c9fefd70fa002d2178ef88f56b6ee97ad053751",
-        "observed_at": "2026-12-20T11:06:40.435840+00:00",
+        "snapshot": "751982691a3df72d9fece06acd83335ac7a6139a25ad6695f1b08ebb94f7d5f5",
+        "observed_at": "2026-12-21T13:32:06.819579+00:00",
         "last": 0,
         "mean": 0.0,
-        "samples": 14,
+        "samples": 15,
         "min": 0,
         "max": 0
       }
@@ -5079,44 +5306,44 @@
         "repository": "Xalzeroph/Xalzeroph",
         "role": "community",
         "metric": "observed_contributions",
-        "before": 505,
-        "after": 512,
-        "previous_observed_at": "2026-12-19T11:02:35.953735+00:00"
+        "before": 512,
+        "after": 522,
+        "previous_observed_at": "2026-12-20T11:06:40.435840+00:00"
       },
       {
         "repository": "Xalzeroph/Xalzeroph.github.io",
         "role": "community",
         "metric": "observed_contributions",
-        "before": 254,
-        "after": 259,
-        "previous_observed_at": "2026-12-19T11:02:35.953735+00:00"
-      },
-      {
-        "repository": "Xalzeroph/Charterion",
-        "role": "workflow",
-        "metric": "median_elapsed_seconds",
-        "before": 87.0,
-        "after": 9423146.5,
-        "previous_observed_at": "2026-12-19T11:02:35.953735+00:00"
+        "before": 259,
+        "after": 264,
+        "previous_observed_at": "2026-12-20T11:06:40.435840+00:00"
       },
       {
         "repository": "Xalzeroph/Xalzeroph",
         "role": "workflow",
         "metric": "median_elapsed_seconds",
-        "before": 287.0,
-        "after": 300.0,
-        "previous_observed_at": "2026-12-19T11:02:35.953735+00:00"
+        "before": 300.0,
+        "after": 304.0,
+        "previous_observed_at": "2026-12-20T11:06:40.435840+00:00"
       },
       {
         "repository": "Xalzeroph/Xalzeroph",
         "role": "workflow",
         "metric": "sample_successes",
-        "before": 98,
-        "after": 99,
-        "previous_observed_at": "2026-12-19T11:02:35.953735+00:00"
+        "before": 99,
+        "after": 100,
+        "previous_observed_at": "2026-12-20T11:06:40.435840+00:00"
+      },
+      {
+        "repository": "Xalzeroph/Xalzeroph.github.io",
+        "role": "workflow",
+        "metric": "median_elapsed_seconds",
+        "before": 23.0,
+        "after": 24.0,
+        "previous_observed_at": "2026-12-20T11:06:40.435840+00:00"
       }
     ],
-    "observed_at": "2026-12-20T11:06:40.435840+00:00",
+    "observed_at": "2026-12-21T13:32:06.819579+00:00",
     "scope": "rolling statistics of inspection samples; not event history or causal diagnosis"
   },
   "inbox_issue": 1
