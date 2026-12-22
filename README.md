@@ -6,7 +6,7 @@ Live central operations console
 
 ## Latest full inspection
 
-Updated: 2026-12-21T13:32:06.819579+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/50810474933)
+Updated: 2026-12-22T13:00:10.674486+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/51062404342)
 
 **121/121** worker tasks completed · **11** public repositories
 Missing: 0 · Unavailable: 0 · Inventory unavailable: 0
@@ -18,8 +18,8 @@ Engineering graph: 285 nodes, 298 edges
 | repository | 11 | 11 | 47 |
 | code | 11 | 11 | 0 |
 | quality | 11 | 11 | 0 |
-| security | 11 | 11 | 72 |
-| dependency | 11 | 11 | 51 |
+| security | 11 | 11 | 77 |
+| dependency | 11 | 11 | 56 |
 | workflow | 11 | 11 | 6 |
 | release | 11 | 11 | 1 |
 | deploy | 11 | 11 | 0 |
@@ -27,9 +27,9 @@ Engineering graph: 285 nodes, 298 edges
 | project | 11 | 11 | 0 |
 | community | 11 | 11 | 0 |
 
-## Proposed work (179)
+## Proposed work (189)
 
-New: 4 · No longer observed: 69
+New: 10 · No longer observed: 69
 Observed CI/deployment failure signals: 3
 
 Proposed work is not completed maintenance. A missing signal is not proof of a fix.
@@ -38,20 +38,20 @@ Proposed work is not completed maintenance. A missing signal is not proof of a f
 
 | Role | Operation | Proposals |
 | --- | --- | ---: |
-| dependency | investigate-affected-version | 50 |
+| dependency | investigate-affected-version | 55 |
 | dependency | review-lock-graph-resolution | 1 |
 | docs | repair-relative-link | 1 |
 | docs | review-research-artifact-linkage | 1 |
 | release | review-release-version | 1 |
 | repository | review-deleted-branch-recovery | 47 |
-| security | review-advisory | 50 |
+| security | review-advisory | 55 |
 | security | review-workflow-signal | 22 |
 | workflow | investigate-failed-run | 3 |
 | workflow | review-workflow-optimization | 3 |
 
 ## Persistent problem memory
 
-Actionable: **179** · Muted: **0** · Not currently observed: 69 · Confirmed recoveries: 1
+Actionable: **189** · Muted: **0** · Not currently observed: 69 · Confirmed recoveries: 1
 
 Decisions are remembered across runs. Missing evidence is not proof of a repair.
 Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accept`, `/fleet decision ID snooze YYYY-MM-DD`, or `/fleet decision ID resume`.
@@ -83,8 +83,10 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `fe9f05c4c87f3399daf53f43` | Xalzeroph/Charterion | repository / review-deleted-branch-recovery | proposed | open |
 | `7431f1f9624725a98e1f8f10` | Xalzeroph/Charterion | workflow / investigate-failed-run | proposed | open |
 | `1d2676c5817f1533d17fdac9` | Xalzeroph/DocxFoundry | dependency / investigate-affected-version | proposed | open |
+| `5f41c7c19d4610f0ea618b36` | Xalzeroph/DocxFoundry | dependency / investigate-affected-version | proposed | open |
 | `b9dc359012f73b1403313ea5` | Xalzeroph/DocxFoundry | dependency / investigate-affected-version | proposed | open |
 | `0173053fb7a86b65510032b5` | Xalzeroph/DocxFoundry | security / review-advisory | proposed | open |
+| `56b24f9fc7bb9154a6b8a9e5` | Xalzeroph/DocxFoundry | security / review-advisory | proposed | open |
 | `a400085f15cc917e453fa7d2` | Xalzeroph/DocxFoundry | security / review-advisory | proposed | open |
 | `0982098873a306f8b2874c1e` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
 | `2107562631f442496c2a0916` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
@@ -120,6 +122,8 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `e834e0c8648c1884f55ed59e` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
 | `e8d218c10bff8c8dc3622b62` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
 | `f7d25e980b44cc6e17022bf6` | Xalzeroph/LivingVillages | repository / review-deleted-branch-recovery | proposed | open |
+| `a86c3e5f9fac8b70dc982f97` | Xalzeroph/MilkyFrogs | dependency / investigate-affected-version | proposed | open |
+| `32cd0419aff6c9298309cf5b` | Xalzeroph/MilkyFrogs | security / review-advisory | proposed | open |
 | `000a8ed87d7eb1f0b0b6984e` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `01d9579941a53d84383d1cf1` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `05c3f64bf6cd4f09625d351c` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
@@ -134,6 +138,7 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `2dc38f6ea67b2b51847f9c57` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `2f49c71a9aba20902136c85d` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `31834e72fb2388b1aa178a80` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
+| `31fe502ff30659a23810e706` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `3480a9ca355fd3f87f2395a8` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `420d550bbbdc2a57db24ad05` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `5cbb31cd84034fae26b1cf58` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
@@ -141,6 +146,7 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `644b4a18dc1b90508cda4fd7` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `65138c5ca8ccc9490ba81e77` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `6d4cf20d14e9db7782b2e71d` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
+| `6d56bf54529c7a43a26114f8` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `6e40b35b8101001d7907eb56` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `77b2d1b22a402eda50924f65` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
 | `77d1b33e1eef80c0f4a0ac19` | Xalzeroph/Noetrium | dependency / investigate-affected-version | proposed | open |
@@ -169,6 +175,7 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `0dd6dc00d29d74c39c3156bd` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `0e186246b1876e740fc4e142` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `1759314f2afb4f9da68f5381` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
+| `2089c1fbb4b546e7865e9e9b` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `24d877f6a37525986e7f8322` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `25802968728d5ba8488516f1` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `266f76304153437268dea93c` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
@@ -183,6 +190,7 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `54f119dd39ad9b4b2808658f` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `59892c1f4c1bf29e7f65f046` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `5ee6ef2bbb516121e3d7fb20` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
+| `6083bef297ef810255b3eb21` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `62591fef809c676254aa276f` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `6d104f8238a0a5c3db0e18cb` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
 | `6ea9aea1d3228f1af8235ed9` | Xalzeroph/Noetrium | security / review-advisory | proposed | open |
@@ -223,7 +231,9 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `b86c07fa07068c9e51fa3f46` | Xalzeroph/Noetrium | workflow / investigate-failed-run | proposed | open |
 | `fd0043003a4d914992967ffc` | Xalzeroph/Noetrium | workflow / investigate-failed-run | proposed | open |
 | `35a34080efc967951b7bea0d` | Xalzeroph/Noetrium | workflow / review-workflow-optimization | proposed | open |
+| `bb761fe0273d474a2e0f840d` | Xalzeroph/Xalzeroph | dependency / investigate-affected-version | proposed | open |
 | `9c2b60b68e179efa0f7d3cec` | Xalzeroph/Xalzeroph | docs / review-research-artifact-linkage | proposed | open |
+| `5a047be27e9770a7f2e67c88` | Xalzeroph/Xalzeroph | security / review-advisory | proposed | open |
 | `0d4677b8885854d0f2f49656` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `57a9c43aae3711b04c664c77` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `5aa3c59b98e10e53d847bf05` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
@@ -244,11 +254,11 @@ Readiness waves: 11 · Unresolved repositories: 0
 
 ## Durable observation history
 
-Metric series: 164 · Repeated observations: 148 · Latest changes: 5
+Metric series: 164 · Repeated observations: 164 · Latest changes: 8
 
 ## Last run
 
-[inspect](https://github.com/Xalzeroph/.github/actions/runs/50810474933) · 2026-12-21T13:32:06.819579+00:00 · 121/121 worker tasks completed
+[inspect](https://github.com/Xalzeroph/.github/actions/runs/51062404342) · 2026-12-22T13:00:10.674486+00:00 · 121/121 worker tasks completed
 
 ## Submit a task
 
