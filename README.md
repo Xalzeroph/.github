@@ -6,31 +6,31 @@ Live central operations console
 
 ## Latest full inspection
 
-Updated: 2026-12-25T12:36:08.853920+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/51785188026)
+Updated: 2026-12-26T11:56:05.627634+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/51943522237)
 
 **121/121** worker tasks completed · **11** public repositories
 Missing: 0 · Unavailable: 0 · Inventory unavailable: 0
 
-Engineering graph: 285 nodes, 298 edges
+Engineering graph: 283 nodes, 296 edges
 
 | Worker | Assigned | Completed | Proposed work |
 | --- | ---: | ---: | ---: |
 | repository | 11 | 11 | 47 |
 | code | 11 | 11 | 0 |
-| quality | 11 | 11 | 0 |
+| quality | 11 | 11 | 2 |
 | security | 11 | 11 | 77 |
 | dependency | 11 | 11 | 56 |
-| workflow | 11 | 11 | 6 |
+| workflow | 11 | 11 | 7 |
 | release | 11 | 11 | 1 |
 | deploy | 11 | 11 | 0 |
 | docs | 11 | 11 | 2 |
 | project | 11 | 11 | 0 |
 | community | 11 | 11 | 0 |
 
-## Proposed work (189)
+## Proposed work (192)
 
-New: 0 · No longer observed: 69
-Observed CI/deployment failure signals: 3
+New: 3 · No longer observed: 69
+Observed CI/deployment failure signals: 4
 
 Proposed work is not completed maintenance. A missing signal is not proof of a fix.
 
@@ -42,16 +42,18 @@ Proposed work is not completed maintenance. A missing signal is not proof of a f
 | dependency | review-lock-graph-resolution | 1 |
 | docs | repair-relative-link | 1 |
 | docs | review-research-artifact-linkage | 1 |
+| quality | review-failed-checks | 1 |
+| quality | review-head-quality-failures | 1 |
 | release | review-release-version | 1 |
 | repository | review-deleted-branch-recovery | 47 |
 | security | review-advisory | 55 |
 | security | review-workflow-signal | 22 |
-| workflow | investigate-failed-run | 3 |
+| workflow | investigate-failed-run | 4 |
 | workflow | review-workflow-optimization | 3 |
 
 ## Persistent problem memory
 
-Actionable: **189** · Muted: **0** · Not currently observed: 69 · Confirmed recoveries: 1
+Actionable: **192** · Muted: **0** · Not currently observed: 69 · Confirmed recoveries: 1
 
 Decisions are remembered across runs. Missing evidence is not proof of a repair.
 Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accept`, `/fleet decision ID snooze YYYY-MM-DD`, or `/fleet decision ID resume`.
@@ -233,6 +235,8 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `35a34080efc967951b7bea0d` | Xalzeroph/Noetrium | workflow / review-workflow-optimization | proposed | open |
 | `bb761fe0273d474a2e0f840d` | Xalzeroph/Xalzeroph | dependency / investigate-affected-version | proposed | open |
 | `9c2b60b68e179efa0f7d3cec` | Xalzeroph/Xalzeroph | docs / review-research-artifact-linkage | proposed | open |
+| `88ad9490d73912c6b5b8b3a6` | Xalzeroph/Xalzeroph | quality / review-failed-checks | proposed | open |
+| `7fae678611f72d8768a28c97` | Xalzeroph/Xalzeroph | quality / review-head-quality-failures | proposed | open |
 | `5a047be27e9770a7f2e67c88` | Xalzeroph/Xalzeroph | security / review-advisory | proposed | open |
 | `0d4677b8885854d0f2f49656` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `57a9c43aae3711b04c664c77` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
@@ -243,6 +247,7 @@ Use an owner Issue title: `/fleet decision ID ignore`, `/fleet decision ID accep
 | `a21c765cdd4e75ac2301857e` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `bd086ed592aa196a7e3652cd` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
 | `c6619f82e0c3c11a0b859e43` | Xalzeroph/Xalzeroph | security / review-workflow-signal | proposed | open |
+| `cdd0ca31650da9dd731dbb77` | Xalzeroph/Xalzeroph | workflow / investigate-failed-run | proposed | open |
 | `01cf1067fbd2257b67585b1c` | Xalzeroph/Xalzeroph | workflow / review-workflow-optimization | proposed | open |
 | `8d62859c0e0447ab67a054b3` | Xalzeroph/Xalzeroph.github.io | dependency / investigate-affected-version | proposed | open |
 | `04e35711c1b0f1ae6371f32f` | Xalzeroph/Xalzeroph.github.io | security / review-advisory | proposed | open |
@@ -254,11 +259,11 @@ Readiness waves: 11 · Unresolved repositories: 0
 
 ## Durable observation history
 
-Metric series: 164 · Repeated observations: 164 · Latest changes: 4
+Metric series: 164 · Repeated observations: 164 · Latest changes: 9
 
 ## Last run
 
-[inspect](https://github.com/Xalzeroph/.github/actions/runs/51785188026) · 2026-12-25T12:36:08.853920+00:00 · 121/121 worker tasks completed
+[inspect](https://github.com/Xalzeroph/.github/actions/runs/51943522237) · 2026-12-26T11:56:05.627634+00:00 · 121/121 worker tasks completed
 
 ## Submit a task
 
