@@ -6,12 +6,12 @@ Live central operations console
 
 ## Latest full inspection
 
-Updated: 2026-12-26T11:56:05.627634+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/51943522237)
+Updated: 2026-12-27T12:02:56.242808+00:00 · [Run](https://github.com/Xalzeroph/.github/actions/runs/52104905570)
 
 **121/121** worker tasks completed · **11** public repositories
 Missing: 0 · Unavailable: 0 · Inventory unavailable: 0
 
-Engineering graph: 283 nodes, 296 edges
+Engineering graph: 302 nodes, 316 edges
 
 | Worker | Assigned | Completed | Proposed work |
 | --- | ---: | ---: | ---: |
@@ -29,7 +29,7 @@ Engineering graph: 283 nodes, 296 edges
 
 ## Proposed work (192)
 
-New: 3 · No longer observed: 69
+New: 0 · No longer observed: 69
 Observed CI/deployment failure signals: 4
 
 Proposed work is not completed maintenance. A missing signal is not proof of a fix.
@@ -259,11 +259,11 @@ Readiness waves: 11 · Unresolved repositories: 0
 
 ## Durable observation history
 
-Metric series: 164 · Repeated observations: 164 · Latest changes: 9
+Metric series: 164 · Repeated observations: 164 · Latest changes: 2
 
 ## Last run
 
-[inspect](https://github.com/Xalzeroph/.github/actions/runs/51943522237) · 2026-12-26T11:56:05.627634+00:00 · 121/121 worker tasks completed
+[inspect](https://github.com/Xalzeroph/.github/actions/runs/52104905570) · 2026-12-27T12:02:56.242808+00:00 · 121/121 worker tasks completed
 
 ## Submit a task
 
